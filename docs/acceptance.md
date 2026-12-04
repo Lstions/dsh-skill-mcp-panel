@@ -100,6 +100,10 @@ cd skill-mcp-panel && node test/all.mjs  # 任一套件红 → 整体 exit 1
 | **F6.3** | 失败后声明仍持久化 | 声明数组 | `verify f63` · `still declared` | 仍在 | **PASS** |
 | **F6.3** | **正常 server 不受影响**（防矫枉过正） | 活体 fixture | `verify f63` · `control` | `applied` + 工具存在 | **PASS** |
 | **F6.5** | 删除后工具从注册表消失 | 活体注册表复读 | `verify f63` | 工具为空 | **PASS** |
+| **F6.14** | 重新注册（本插件声明的行） | 真实 Cordis + 真实 stdio 子进程 | `mcp-live` · `a new generation published the tool` | `applied`，工具恰好一份且为新一代 | **PASS** |
+| **F6.14** | 重新注册（外层行） | 真实 `fiber.restart()` | `mcp-live` · `an external server can be re-registered live` | `applied`，`declared=false` 不变 | **PASS** |
+| **F6.14** | 关闭的行不得被悄悄连上 | 离线 ctx + fiber | `mcp-inventory` · `a disabled outer row is refused` | `refused`，restart 次数 0 | **PASS** |
+| **F6.14** | 没有可重启 fiber 时如实拒绝 | 离线 ctx | `mcp-inventory` · `a fiberless row is refused` | `refused` + 提示重启宿主 | **PASS** |
 | **N4** | 跨源 `Origin` 被拒 | 真实 handler | `verify n4` | 403 | **PASS** |
 | **N4** | 非 JSON content-type 被拒 | 3 种类型 | `verify n4` | 全部 403 | **PASS** |
 | **N4** | 同源 JSON **不被误拒**（对照） | 真实 handler | `verify n4` · `control` | 200 | **PASS** |

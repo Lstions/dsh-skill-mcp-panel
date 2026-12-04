@@ -76,7 +76,7 @@ function makeLoader(rows, options = {}) {
 			return rows.map((row) => ({
 				id: row.id,
 				options: { name: row.name, config: row.config, disabled: row.disabled, group: row.group },
-				fiber: row.phase === undefined ? undefined : { state: row.phase }
+				fiber: row.fiber ?? (row.phase === undefined ? undefined : { state: row.phase })
 			}))
 		},
 		async import(spec) {
@@ -211,6 +211,114 @@ section('external loader rows are discovered and marked declared=false')
 	check('disposed fiber maps to phase null', inventory.servers[0].phase, null)
 }
 
+// ---------------------------------------------------------------------------
+section('mcp.reregister: refusals and the two reconnect paths')
+
+{
+	// A nameless or unknown target never reaches a mount.
+	const { manager } = makeManager({ tools: makeTools([]), loader: makeLoader([]) })
+	check('a nameless re-register is refused', (await manager.apply({ kind: OP.MCP_REREGISTER })).status, STATUS.REFUSED)
+	check('an unknown server is refused', (await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'nope' })).status, STATUS.REFUSED)
+}
+
+{
+	// A disabled outer row is not restarted behind the user's back.
+	let restarted = 0
+	const fiber = { state: 2, async restart() { restarted += 1 } }
+	const loader = makeLoader([
+		{ id: 'o1', name: '@deepseek-ai/dsh-mcp-client', config: { serverName: 'off', transport: 'stdio' }, disabled: true, phase: 2, fiber }
+	])
+	const { manager } = makeManager({ tools: makeTools([]), loader })
+	const outcome = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'off' })
+	check('a disabled outer row is refused', outcome.status, STATUS.REFUSED)
+	check('the disabled row was not restarted', restarted, 0)
+}
+
+{
+	// The outer path: restarting the row's OWN fiber is what re-registers tools.
+	// No composition file is involved — the fiber re-applies in memory.
+	const tools = makeTools([])
+	let restarts = 0
+	const fiber = {
+		state: 2,
+		async restart() {
+			restarts += 1
+			tools.add('mcp__outer__ping')
+		}
+	}
+	const loader = makeLoader([
+		{ id: 'o2', name: '@deepseek-ai/dsh-mcp-client', config: { serverName: 'outer', transport: 'stdio' }, phase: 2, fiber }
+	])
+	const { manager } = makeManager({ tools, loader })
+	const outcome = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'outer' })
+	check('an outer row is re-registered through its fiber', outcome.status, STATUS.APPLIED)
+	check('the fiber was restarted exactly once', restarts, 1)
+	check('the tool is visible afterwards', tools.schemas().map((schema) => schema.name), ['mcp__outer__ping'])
+	check('the detail states the count', outcome.detail.includes('1 tool'), true)
+}
+
+{
+	// A row without a fiber cannot be restarted here. Saying so beats pretending.
+	const loader = makeLoader([
+		{ id: 'o3', name: '@deepseek-ai/dsh-mcp-client', config: { serverName: 'fiberless', transport: 'stdio' }, phase: 2 }
+	])
+	const { manager } = makeManager({ tools: makeTools([]), loader })
+	const outcome = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'fiberless' })
+	check('a fiberless row is refused', outcome.status, STATUS.REFUSED)
+	check('the refusal names the server', outcome.detail.includes('"fiberless"'), true)
+	check('the refusal says to restart the host', outcome.detail.includes('restart the host'), true)
+}
+
+{
+	// A restart that throws is reported, never swallowed into a fake success.
+	const fiber = { state: 2, async restart() { throw new Error('boom') } }
+	const loader = makeLoader([
+		{ id: 'o4', name: '@deepseek-ai/dsh-mcp-client', config: { serverName: 'broken', transport: 'stdio' }, phase: 2, fiber }
+	])
+	const { manager } = makeManager({ tools: makeTools([]), loader })
+	const outcome = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'broken' })
+	check('a failing restart is refused', outcome.status, STATUS.REFUSED)
+	check('the detail carries the reason', outcome.detail.includes('boom'), true)
+}
+
+{
+	// A declared server is unmounted and mounted again through the client module.
+	const tools = makeTools([])
+	let mounts = 0
+	const declared = [{ serverName: 'decl', enabled: true, config: { transport: 'stdio', command: 'node', args: [], env: {}, cwd: '' } }]
+	const { manager } = makeManager({
+		tools,
+		declared,
+		loader: makeLoader([]),
+		onMount: (config, registry, registered) => {
+			mounts += 1
+			const name = 'mcp__decl__ping'
+			registry.add(name)
+			registered.push(name)
+		}
+	})
+	const outcome = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'decl' })
+	check('a declared server is re-mounted', outcome.status, STATUS.APPLIED)
+	check('the mount happened exactly once', mounts, 1)
+	check('the tool is registered', tools.schemas().map((schema) => schema.name), ['mcp__decl__ping'])
+	check('the detail states the count', outcome.detail.includes('1 tool'), true)
+}
+
+{
+	// Re-registering a DISABLED declaration would silently connect a server the
+	// user switched off, so it is refused instead.
+	let mounts = 0
+	const declared = [{ serverName: 'offdecl', enabled: false, config: { transport: 'stdio', command: 'node', args: [], env: {}, cwd: '' } }]
+	const { manager } = makeManager({
+		tools: makeTools([]),
+		declared,
+		loader: makeLoader([]),
+		onMount: () => { mounts += 1 }
+	})
+	const outcome = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'offdecl' })
+	check('a disabled declaration is refused', outcome.status, STATUS.REFUSED)
+	check('a disabled declaration is not mounted', mounts, 0)
+}
 // ---------------------------------------------------------------------------
 section('tool counts come from ctx.tools, not from configuration')
 

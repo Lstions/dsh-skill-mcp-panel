@@ -2,7 +2,7 @@
 
 > 供 `lib/client.js` 直接落地为 `ctx.locale.register("skill-mcp-panel", { zh, en })`。
 >
-> **两个字典的键集合完全一致**：各 **139** 个键（本文件末尾有计数校验证）。
+> **两个字典的键集合完全一致**：各 **141** 个键（本文件末尾有计数校验证）。
 > 键名用点分层级；`{name}` / `{provider}` / `{count}` / `{reason}` 是插值占位，
 > 由 `t(key, params)` 替换 —— 不要把它们写死进译文。
 
@@ -115,6 +115,8 @@
 | `mcp.confirmRemove` | 确定删除「{name}」？ | Remove “{name}”? |
 | `mcp.toggle.enable` | 启用「{name}」 | Enable “{name}” |
 | `mcp.toggle.disable` | 关闭「{name}」 | Disable “{name}” |
+| `mcp.reregister` | 重新注册工具 | Re-register tools |
+| `mcp.reregister.hint` | 重新连接该服务器并重新注册它的工具，无需重启宿主 | Reconnect this server and register its tools again, without restarting the host |
 | `mcp.field.serverName` | 名称 | Name |
 | `mcp.field.transport` | 传输方式 | Transport |
 | `mcp.field.command` | 命令 | Command |
@@ -195,6 +197,7 @@ conflicts.policy, conflicts.policy.firstWins, conflicts.policy.error, conflicts.
 conflicts.loser, conflicts.resolvable, conflicts.unresolvable,
 conflicts.explain.firstWins, conflicts.explain.error, mcp.count, mcp.add, mcp.edit,
 mcp.remove, mcp.cancel, mcp.confirmRemove, mcp.toggle.enable, mcp.toggle.disable,
+mcp.reregister, mcp.reregister.hint,
 mcp.field.serverName, mcp.field.transport, mcp.field.command, mcp.field.args,
 mcp.field.env, mcp.field.cwd, mcp.field.url, mcp.field.headers, mcp.field.timeout,
 mcp.field.failOnStartup, mcp.target, mcp.phase, mcp.tools.count, mcp.tools.none,

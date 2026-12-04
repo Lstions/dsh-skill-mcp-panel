@@ -295,7 +295,7 @@ function makeFetch(state, options = {}) {
       // per op: the page must render every row, so the double models that shape.
       if (op.kind === 'mcp.preview' && Array.isArray(options.previewResults)) results.push(...options.previewResults)
       else if (op.kind === 'mcp.import' && Array.isArray(options.importResults)) results.push(...options.importResults)
-      else results.push({ kind: op.kind, ok: true, status: options.status ?? 'applied', detail: 'ok', target: op.name })
+      else results.push({ kind: op.kind, ok: true, status: options.status ?? 'applied', detail: options.detail ?? 'ok', target: op.name })
     }
     const next = makeState({ revision: state.revision + 1 })
     if (options.status === 'applied') {
@@ -1198,6 +1198,53 @@ function makeLocale(active = 'en') {
   check('every tool row is rendered inside it', collect(lists[0], isType('li')).length, 1)
 }
 
+// ─ 20c. MCP 可以重新注册工具：行级常显，提交 mcp.reregister ─────────────────
+// 连接断开、重试预算耗尽、generation swap 回滚，都会让一行「在、但零工具」。
+// 重新注册就是把这个行重新连上并重新发布工具；外层行同样必须能救（它的客户端
+// 放弃重试正是最常见的零工具原因）。
+{
+  const page = await mountPage(makeState(), { detail: '"github" was re-registered; 2 tool(s) are registered.' })
+  const controls = buttons(page.tree).filter((node) => textOf(node) === 'Re-register tools')
+  check('every enabled server offers a re-register control', controls.length, 2)
+  const github = controls.find((node) => node.props['aria-label']?.endsWith(': github'))
+  check(
+    'the control names the server it acts on',
+    github?.props['aria-label'],
+    'Reconnect this server and register its tools again, without restarting the host: github',
+  )
+  check('the control explains what it does', github?.props.title, 'Reconnect this server and register its tools again, without restarting the host')
+  github.props.onClick()
+  await page.settle()
+  const posted = page.fetchImpl.calls.filter((call) => call.input === '/skill-mcp-panel/apply').pop()
+  const body = JSON.parse(posted.init.body)
+  check('re-registering writes an mcp.reregister op', body.ops[0].kind, 'mcp.reregister')
+  check('the op names the server', body.ops[0].serverName, 'github')
+  // 主机返回的 detail 必须可见：重连后到底注册了几个工具，只有它说得清。
+  check('the host detail is shown with the outcome', allText(page.tree).includes('2 tool(s) are registered'), true)
+
+  // 外层行的编辑/删除被禁用，但恢复操作必须可用。
+  check('an outer-layer server offers the same recovery', controls.some((node) => node.props['aria-label']?.endsWith(': outer')), true)
+
+  // 关掉的服务器不是恢复目标：重新注册不应悄悄把它连上。
+  const off = {
+    rowId: null,
+    serverName: 'off',
+    transport: 'stdio',
+    target: 'x',
+    enabled: false,
+    declared: true,
+    note: '',
+    phase: null,
+    toolCount: 0,
+    tools: [],
+    addressable: true,
+    readOnlyReason: null,
+    editable: true,
+    config: {},
+  }
+  const disabled = await mountPage(makeState({ mcp: { servers: [off], managerAvailable: true, mcpClientAvailable: true } }))
+  check('a disabled server offers no re-register control', buttons(disabled.tree).some((node) => textOf(node) === 'Re-register tools'), false)
+}
 // ─ 21. 插件详情页的组件必须能真正渲染 ─────────────────────────────────────
 // 这是本轮真正漏掉的覆盖。用户从「主页 → Plugins → Installed → 本插件」进入的
 // 是 plugins.detail.section，它由**另一个注册闭包**渲染。那个组件里出现

@@ -292,6 +292,16 @@ async function boot(overrides = {}) {
   check('an unknown operation kind is refused', unknown.body.results[0].status, STATUS.REFUSED)
   checkTrue('the refusal names the kind', /nope\.nope/.test(unknown.body.results[0].detail))
 
+  // A known MCP kind must reach the MCP manager. There is no MCP client in this
+  // harness, so the manager's answer is a refusal that names the server — the
+  // proof is that the ROUTE accepted the kind, not that the server existed.
+  const reregister = await booted.request(ROUTE_APPLY, {
+    method: 'POST', headers: json, body: JSON.stringify({ ops: [{ kind: 'mcp.reregister', serverName: 'nope' }] }),
+  })
+  check('mcp.reregister is routed to the MCP manager', reregister.body.results[0].kind, 'mcp.reregister')
+  checkTrue('the refusal names the server', /nope/.test(reregister.body.results[0].detail))
+  checkFalse('it is not rejected as an unknown kind', /not an MCP operation|Unknown operation/.test(reregister.body.results[0].detail))
+
   const empty = await booted.request(ROUTE_APPLY, { method: 'POST', headers: json, body: JSON.stringify({ ops: [] }) })
   check('an empty batch succeeds with no results', [empty.status, empty.body.results], [200, []])
   check('every refusal echoed the state back', Array.isArray(noOps.body.state.skills), true)

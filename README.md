@@ -53,7 +53,7 @@ duplicate of itself.
 From the npm registry (the normal flow):
 
 ```sh
-dsh plugin --profile web add @lstions/dsh-skill-mcp-panel@1.11.0
+dsh plugin --profile web add @lstions/dsh-skill-mcp-panel@1.12.0
 # then restart the profile
 ```
 
@@ -85,7 +85,7 @@ cat ~/.dsh/profiles/web/package.json
 
 | Spec | Result |
 |---|---|
-| `@lstions/dsh-skill-mcp-panel@1.11.0` | from the registry — installs and auto-selects the bundle |
+| `@lstions/dsh-skill-mcp-panel@1.12.0` | from the registry — installs and auto-selects the bundle |
 | `/abs/path` or `file:/abs/path` | local checkout, same behaviour |
 | `https://github.com/<owner>/<repo>.git` | pnpm clones it; needs credentials/network |
 | `git@github.com:<owner>/<repo>.git` | **broken in `dsh`** — see below |
@@ -255,8 +255,10 @@ sections:
   Cordis layer inserted. Each row shows transport, target, the user's note, live
   phase, tool count and registered tool names (counted from the real tool
   registry, never inferred from configuration). Servers this plugin declared can be added, edited,
-  removed and toggled; rows from an outer layer can only be toggled, and a row
-  the harness itself manages is shown read-only with the reason.
+  removed and toggled; rows from an outer layer can be toggled, and a row
+  the harness itself manages is shown read-only with the reason. Every enabled
+  row — owned or outer — also gets **Re-register tools**, which reconnects it and
+  republishes its tools without restarting the host.
 
   "Every layer" means **Cordis/DSH composition layers only** — bundle, profile,
   preset, session plugin. This section is deliberately scoped to the harness: it
@@ -472,6 +474,15 @@ Two honesty requirements, both tested:
   only the in-memory instance; the persisted config keeps the user's value).
 - **A tool-less server is not a failed server.** A server that legitimately
   exposes no tools is reported as connected, not as broken.
+- **Re-registration is a reconnect, not a host restart.** `mcp.reregister` is
+  the recovery action for a row that is present but shows zero tools: a
+  connection that died, a client that exhausted its retry budget, or a
+  generation swap that rolled back. A server this plugin owns is unmounted and
+  mounted again; an outer row is restarted through **its own fiber**
+  (`fiber.restart()`), which disposes and re-applies the plugin in memory with
+  the same config — no composition file is rewritten. A row with no live fiber
+  is refused with "restart the host instead", and a disabled row is never
+  connected behind the user's back.
 
 ## Management HTTP channel
 
@@ -493,8 +504,8 @@ Every write is fenced:
   content type without a preflight it will not pass.
 - **`writeAccess`** may be tightened to `loopback` in configuration.
 
-The MCP operations are `mcp.toggle`, `mcp.add`, `mcp.configure`,
-`mcp.preview`, `mcp.import` and `mcp.remove`. `mcp.preview` (inspect without
+The MCP operations are `mcp.toggle`, `mcp.reregister`, `mcp.add`,
+`mcp.configure`, `mcp.preview`, `mcp.import` and `mcp.remove`. `mcp.preview` (inspect without
 writing) and `mcp.import` answer with **one result per server** in document
 order; every other kind answers with one result.
 
@@ -710,7 +721,7 @@ Node.js ≥ 20.13 for `fs.watch(..., { recursive: true })`, plus
 Releases are semver and every released version has a `vX.Y.Z` git tag pointing at
 the exact commit; [CHANGELOG.md](CHANGELOG.md) records what changed.
 
-**Referenceable versions start at `1.4.0`; the current version is `1.11.0`.**
+**Referenceable versions start at `1.4.0`; the current version is `1.12.0`.**
 Before `1.4.0`, this repository published some version numbers twice with
 different content:
 

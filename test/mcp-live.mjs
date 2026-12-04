@@ -64,6 +64,24 @@ function findAnchor() {
 			return candidate
 		} catch {}
 	}
+	// A pnpm install whose packages live under `store/v11/links` (the layout a
+	// global `dsh` install produces on this machine) has no `.pnpm` directory
+	// under the global store root. The package's own entry is then the anchor:
+	// its package.json exports itself, so `createRequire(entry).resolve(name)`
+	// resolves through self-reference.
+	const linksRoot = '/home/sun/.local/share/pnpm/store/v11/links/@deepseek-ai/dsh-mcp-client'
+	try {
+		for (const version of readdirSync(linksRoot)) {
+			for (const hash of readdirSync(join(linksRoot, version))) {
+				const entry = join(linksRoot, version, hash, 'node_modules', '@deepseek-ai', 'dsh-mcp-client', 'lib', 'index.js')
+				if (!existsSync(entry)) continue
+				try {
+					createRequire(entry).resolve(MCP_CLIENT_MODULE)
+					return entry
+				} catch {}
+			}
+		}
+	} catch {}
 	return undefined
 }
 
@@ -73,8 +91,12 @@ class ToolRegistry extends Service {
 	constructor(ctx) {
 		super(ctx, 'tools')
 		this.definitions = new Map()
+		// Counted so a re-registration can be proven to have published a NEW
+		// generation instead of leaving the previous one untouched.
+		this.registerCount = 0
 	}
 	register(definition) {
+		this.registerCount += 1
 		this.definitions.set(definition.name, definition)
 		return () => this.definitions.delete(definition.name)
 	}
@@ -108,7 +130,7 @@ ctx.provide('loader', {
 		externalRows.map((row) => ({
 			id: row.id,
 			options: { name: row.name, config: row.config, disabled: row.disabled },
-			fiber: row.phase === undefined ? undefined : { state: row.phase }
+			fiber: row.fiber ?? (row.phase === undefined ? undefined : { state: row.phase })
 		})),
 	async import(name) {
 		const path = createRequire(anchor).resolve(name)
@@ -203,6 +225,21 @@ const unchanged = await manager.apply({ kind: OP.MCP_TOGGLE, serverName: 'live',
 check('a redundant toggle is unchanged', unchanged.status, STATUS.UNCHANGED)
 
 // ---------------------------------------------------------------------------
+section('live re-register: a declared server reconnects and re-registers its tools')
+
+// The same recovery action for a server this plugin owns: the old generation is
+// disposed first (one live instance per serverName), then a fresh mount
+// publishes the tools again. The declaration is not rewritten.
+const declaredRegistry = ctx.get('tools')
+const beforeDeclaredReregistration = declaredRegistry.registerCount
+const reregisteredLive = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'live' })
+check('re-register reports applied', reregisteredLive.status, STATUS.APPLIED)
+check('the detail states the tool count', reregisteredLive.detail.includes('1 tool'), true)
+check('the tool is registered exactly once', ctx.get('tools').schemas().filter((schema) => schema.name === 'mcp__live__ping').length, 1)
+check('a new generation published the tool', declaredRegistry.registerCount - beforeDeclaredReregistration, 1)
+check('the declaration was not rewritten', declared[0].enabled, true)
+
+// ---------------------------------------------------------------------------
 section('live configure: the old instance is disposed, not leaked')
 
 const reconfigured = await manager.apply({ kind: OP.MCP_CONFIGURE, serverName: 'live', config: stdioConfig() })
@@ -237,10 +274,11 @@ const externalConfig = {
 	env: {},
 	cwd: ''
 }
-// The row an outer layer's composition would carry for this server.
-externalRows.push({ id: 'outer-row-1', name: MCP_CLIENT_MODULE, config: externalConfig, phase: 2 })
 const externalFiber = ctx.plugin(module2.default ?? module2, externalConfig)
 await externalFiber
+// The row an outer layer's composition would carry for this server. It carries
+// the REAL fiber, which is what `mcp.reregister` restarts for an outer row.
+externalRows.push({ id: 'outer-row-1', name: MCP_CLIENT_MODULE, config: externalConfig, phase: 2, fiber: externalFiber })
 // Give the external instance's first tools/list a moment to land.
 for (let i = 0; i < 100 && !ctx.get('tools').get('mcp__external__ping'); i += 1) {
 	await new Promise((r) => setTimeout(r, 25))
@@ -257,6 +295,19 @@ check('the manager did not claim ownership', declared.length, 0)
 const refusedRemove = await manager.apply({ kind: OP.MCP_REMOVE, serverName: 'external' })
 check('an external server cannot be removed by this plugin', refusedRemove.status, STATUS.REFUSED)
 check('the external server is still live', Boolean(ctx.get('tools').get('mcp__external__ping')), true)
+
+// Re-registration is the recovery action for an outer row whose tools vanished.
+// Its OWN fiber is restarted in memory: the client disposes and re-applies with
+// the same config, publishing a fresh tool generation without touching any
+// composition file.
+const outerRegistry = ctx.get('tools')
+const beforeOuterReregistration = outerRegistry.registerCount
+const reregisteredExternal = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'external' })
+check('an external server can be re-registered live', reregisteredExternal.status, STATUS.APPLIED)
+check('the detail states the tool count', reregisteredExternal.detail.includes('1 tool'), true)
+check('the tool is registered exactly once', ctx.get('tools').schemas().filter((schema) => schema.name === 'mcp__external__ping').length, 1)
+check('a new generation published the tool', outerRegistry.registerCount - beforeOuterReregistration, 1)
+check('the row is still an outer row', (await manager.describe()).servers.find((server) => server.serverName === 'external').declared, false)
 
 // ---------------------------------------------------------------------------
 section('live add of a server with a missing command: refused before it is saved')
