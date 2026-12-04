@@ -43,6 +43,15 @@ jobs:
           node test/client.mjs
           node test/ui-page.mjs
       - name: Publish (OIDC, no token)
-        run: pnpm publish --no-git-checks --access public
-        env:
-          NODE_AUTH_TOKEN: ''
+        shell: bash
+        run: |
+          set +e
+          echo "node $(node --version) / npm $(npm --version 2>/dev/null || echo missing) / pnpm $(pnpm --version 2>/dev/null || echo missing)"
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then echo "OIDC request URL: present"; else echo "OIDC request URL: missing"; fi
+          pnpm publish --no-git-checks --access public 2>&1 | tee /tmp/publish.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            msg=$(tail -n 25 /tmp/publish.log | sed -e 's/%/%25/g' -e 's/\r/%0D/g' | tr '\n' ' ' | cut -c1-1500)
+            echo "::error title=npm publish failed::$msg"
+            exit "$status"
+          fi
