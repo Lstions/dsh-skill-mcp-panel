@@ -349,6 +349,43 @@ section('tool counts come from ctx.tools, not from configuration')
 }
 
 {
+	// `dsh-tools` 0.2.3 replaced `schemas()` with the scope-aware `visible()`;
+	// its candidates ARE the definitions. A panel that only knew `schemas()`
+	// showed every connected server as "无工具" on such a host.
+	const visibleRegistry = {
+		definitions: new Map([
+			['mcp__local-tools__ping', { name: 'mcp__local-tools__ping', description: 'Ping the local tool' }],
+			['mcp__other__foreign', { name: 'mcp__other__foreign', description: 'Foreign tool' }]
+		]),
+		visible() {
+			return this.definitions
+		}
+	}
+	const { manager } = makeManager({ tools: visibleRegistry, declared: [STDIO_DECL], loader: makeLoader([]) })
+	const inventory = await manager.describe()
+	check('visible()-style registry counts tools', inventory.servers[0].toolCount, 1)
+	check('visible()-style registry keeps the description', inventory.servers[0].tools[0].description, 'Ping the local tool')
+}
+
+{
+	// `names()` + `registered()` is the other 0.2.3 lookup family.
+	const namedRegistry = {
+		names() {
+			return { restrictable: new Set(), known: new Set(['mcp__local-tools__a', 'mcp__other__b']) }
+		},
+		registered(name) {
+			return name === 'mcp__local-tools__a' ? { name, description: 'Tool A' } : undefined
+		},
+		get() {
+			throw new Error('root registry unavailable')
+		}
+	}
+	const { manager } = makeManager({ tools: namedRegistry, declared: [STDIO_DECL], loader: makeLoader([]) })
+	const inventory = await manager.describe()
+	check('names()/registered()-style registry counts tools', inventory.servers[0].toolCount, 1)
+}
+
+{
 	// No `tools` service at all.
 	const { manager } = makeManager({ tools: undefined, declared: [STDIO_DECL], loader: makeLoader([]) })
 	const inventory = await manager.describe()

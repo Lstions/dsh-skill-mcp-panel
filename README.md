@@ -53,7 +53,7 @@ duplicate of itself.
 From the npm registry (the normal flow):
 
 ```sh
-dsh plugin --profile web add @lstions/dsh-skill-mcp-panel@1.12.0
+dsh plugin --profile web add @lstions/dsh-skill-mcp-panel@1.12.1
 # then restart the profile
 ```
 
@@ -85,7 +85,7 @@ cat ~/.dsh/profiles/web/package.json
 
 | Spec | Result |
 |---|---|
-| `@lstions/dsh-skill-mcp-panel@1.12.0` | from the registry — installs and auto-selects the bundle |
+| `@lstions/dsh-skill-mcp-panel@1.12.1` | from the registry — installs and auto-selects the bundle |
 | `/abs/path` or `file:/abs/path` | local checkout, same behaviour |
 | `https://github.com/<owner>/<repo>.git` | pnpm clones it; needs credentials/network |
 | `git@github.com:<owner>/<repo>.git` | **broken in `dsh`** — see below |
@@ -721,7 +721,7 @@ Node.js ≥ 20.13 for `fs.watch(..., { recursive: true })`, plus
 Releases are semver and every released version has a `vX.Y.Z` git tag pointing at
 the exact commit; [CHANGELOG.md](CHANGELOG.md) records what changed.
 
-**Referenceable versions start at `1.4.0`; the current version is `1.12.0`.**
+**Referenceable versions start at `1.4.0`; the current version is `1.12.1`.**
 Before `1.4.0`, this repository published some version numbers twice with
 different content:
 
