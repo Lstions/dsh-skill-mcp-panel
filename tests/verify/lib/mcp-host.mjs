@@ -10,32 +10,20 @@
  * assertions read a live registry, which is the only way to prove that
  * add/remove changes what the model can actually call.
  */
-import { Context, Service } from '../../../node_modules/@deepseek-ai/cordis/lib/index.js'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
-import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { findResolvingAnchor, importDeploymentPackage } from '../../../test/deployment.mjs'
+
+// Cordis itself comes from the running deployment: a Context from another
+// version would not mount these plugin classes the way the host does.
+const { Context, Service } = await importDeploymentPackage('@deepseek-ai/cordis')
 
 const MCP_CLIENT_MODULE = '@deepseek-ai/dsh-mcp-client'
 
 /** Locate a host anchor able to resolve the MCP client package. */
 export function findAnchor() {
-  const storeRoot = '/home/sun/.local/share/pnpm/global/v11'
-  if (!existsSync(storeRoot)) return undefined
-  for (const store of readdirSync(storeRoot)) {
-    const pnpm = join(storeRoot, store, 'node_modules', '.pnpm')
-    if (!existsSync(pnpm)) continue
-    for (const entry of readdirSync(pnpm)) {
-      if (!entry.startsWith('@deepseek-ai+cordis-plugin-loader@')) continue
-      const lib = join(pnpm, entry, 'node_modules', '@deepseek-ai', 'cordis-plugin-loader', 'lib', 'index.js')
-      if (!existsSync(lib)) continue
-      try {
-        createRequire(lib).resolve(MCP_CLIENT_MODULE)
-        return lib
-      } catch {}
-    }
-  }
-  return undefined
+  return findResolvingAnchor(MCP_CLIENT_MODULE)
 }
 
 /** The real tool registry contract, matching dsh-tools' published surface. */
@@ -52,8 +40,8 @@ class ToolRegistry extends Service {
   get(name) {
     return this.definitions.get(name)
   }
-  schemas() {
-    return [...this.definitions.values()].map(({ name, description, parameters }) => ({ name, description, parameters }))
+  getAll() {
+    return [...this.definitions.values()]
   }
 }
 
@@ -90,7 +78,7 @@ export async function makeHost() {
     externalRows,
     skip: anchor === undefined ? `${MCP_CLIENT_MODULE} is not resolvable from any host anchor on this machine` : undefined,
     /** Public tool names currently in the live registry. */
-    toolNames: (prefix) => ctx.get('tools').schemas().map((s) => s.name).filter((n) => prefix === undefined || n.startsWith(prefix)),
+    toolNames: (prefix) => ctx.get('tools').getAll().map((s) => s.name).filter((n) => prefix === undefined || n.startsWith(prefix)),
   }
 }
 

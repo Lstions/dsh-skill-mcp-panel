@@ -106,7 +106,9 @@ client.apply({
     inject: (_key, callback) => callback(),
     register: (registration, component) => {
       registrations.push(registration)
-      if (registration.name === 'settings.plugins.tab') pageComponent = component
+      // The Plugins-page tab is the current host surface; the legacy Settings tab
+      // is registered too and shares this component.
+      if (registration.name === 'plugins.tab' || registration.name === 'settings.plugins.tab') pageComponent = component
       return () => {}
     },
   },
@@ -120,15 +122,20 @@ client.apply({
   },
 })
 
-// 三个入口 + 一个侧边栏图标：详情页、设置页、侧边栏主面板、侧边栏图标行。
-check('four registrations are claimed', registrations.length, 4)
+// 插件详情页 + 插件页标签 + 旧设置页标签 + 侧边栏主面板 + 侧边栏图标行。
+check('five registrations are claimed', registrations.length, 5)
 check(
   'the plugin detail section is claimed (Home → Plugins → Installed)',
   registrations.some((r) => r.name === 'plugins.detail.section'),
   true,
 )
 check(
-  'the settings tab is claimed (Settings → Plugins)',
+  'the Plugins-page tab is claimed (the current host surface)',
+  registrations.some((r) => r.name === 'plugins.tab'),
+  true,
+)
+check(
+  'the legacy settings tab is still claimed for older hosts',
   registrations.some((r) => r.name === 'settings.plugins.tab'),
   true,
 )
@@ -141,7 +148,7 @@ check('the sidebar row id matches the main panel key', sidebarRow?.id, mainPanel
 checkTrue('the sidebar row supplies a localized label', typeof sidebarRow?.label === 'function')
 check('the sidebar row sits after the built-in panels', sidebarRow?.order, 40)
 checkFalse('no registration targets the removed settings.plugin.item slot', registrations.some((r) => r.name === 'settings.plugin.item'))
-const tab = registrations.find((r) => r.name === 'settings.plugins.tab')
+const tab = registrations.find((r) => r.name === 'plugins.tab')
 check('the tab id is the settings namespace', tab?.id, 'skill-mcp-panel')
 checkTrue('the tab supplies a localized label', typeof tab?.label === 'function')
 check('the tab declares its locale namespace', tab?.locale, 'skill-mcp-panel')

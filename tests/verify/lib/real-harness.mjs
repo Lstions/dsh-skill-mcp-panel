@@ -3,31 +3,16 @@
  * never depends on a hand-rolled fake that could agree with a wrong
  * implementation.
  *
- * The store path carries a pnpm hash and changes on reinstall, so every package
- * is discovered by glob. Nothing here is hard-coded to one hash.
+ * Every package comes from the RUNNING deployment (the profile's installation),
+ * never from this repo's own node_modules: the repo pins old peer versions.
  */
-import { readdirSync, existsSync } from 'node:fs'
-import { join } from 'node:path'
-
-const STORE = '/home/sun/.local/share/pnpm/global/v11'
+import { resolvePackage } from '../../../test/deployment.mjs'
 
 /** Find a pnpm store package dir by name, newest store entry first. */
 function findPackage(name) {
-  if (!existsSync(STORE)) throw new Error(`pnpm store missing: ${STORE}`)
-  const stores = readdirSync(STORE).sort()
-  for (const store of stores.reverse()) {
-    const pnpmDir = join(STORE, store, 'node_modules', '.pnpm')
-    if (!existsSync(pnpmDir)) continue
-    const match = readdirSync(pnpmDir)
-      .filter((entry) => entry.startsWith(`@deepseek-ai+${name}@`))
-      .sort()
-      // Prefer an entry whose peer set includes cordis, then the shortest name.
-      .sort((a, b) => a.length - b.length)[0]
-    if (match === undefined) continue
-    const lib = join(pnpmDir, match, 'node_modules', '@deepseek-ai', name, 'lib', 'index.js')
-    if (existsSync(lib)) return lib
-  }
-  throw new Error(`cannot locate @deepseek-ai/${name} in the pnpm store under ${STORE}`)
+  const entry = resolvePackage(`@deepseek-ai/${name}`)
+  if (entry !== undefined) return entry
+  throw new Error(`cannot locate @deepseek-ai/${name} in the running deployment; set DSH_PROFILE_DIR to its profile`)
 }
 
 let cached
@@ -122,6 +107,7 @@ export function settle(ms = 40) {
 export async function bootRealSkillTool() {
   const { cordis, skill } = await loadReal()
   const toolsMod = await import(findPackage('dsh-tools'))
+  const registryMod = await import(findPackage('dsh-tool-registry-native'))
   const toolSkillMod = await import(findPackage('dsh-tool-skill'))
 
   const ctx = new cordis.Context()
@@ -133,6 +119,9 @@ export async function bootRealSkillTool() {
   ctx.provide('workingDirectory', { get: () => process.cwd(), on: () => () => {}, set: () => {} })
   ctx.plugin(skill.default ?? skill)
   ctx.plugin(toolsMod.default ?? toolsMod)
+  // 0.3.0 routes tool reads through the scope's selected ROOT registry; without
+  // one, ctx.tools.get('skill') throws TOOL_REGISTRY_UNAVAILABLE.
+  ctx.plugin(registryMod.default ?? registryMod)
   await settle(90)
   ctx.plugin(toolSkillMod.default ?? toolSkillMod)
   await settle(260)

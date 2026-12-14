@@ -11,7 +11,7 @@
  * denominator it measured, plus the state endpoint's P95 over a warm cache.
  */
 import { createServer } from 'node:http'
-import { mkdtemp, mkdir, writeFile, rm, readdir, readFile, realpath } from 'node:fs/promises'
+import { mkdtemp, mkdir, writeFile, rm, readdir, readFile, realpath, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir, homedir } from 'node:os'
 import { apply } from '../lib/index.js'
@@ -447,12 +447,10 @@ const modelNames = async (booted) =>
 // later run into a red that said nothing about the plugin.
 //
 // The tree is taken from SKILL_MCP_PANEL_TEST_TREE when set (so the section can
-// be pointed at a large collection), then the configured machine root
-// (/home/sun/workspace/dsh-plugins/skills), then the legacy ~/.agents/skills.
+// be pointed at a large collection), then the user's own ~/.agents/skills.
 {
   const candidates = [
     process.env.SKILL_MCP_PANEL_TEST_TREE,
-    '/home/sun/workspace/dsh-plugins/skills',
     join(homedir(), '.agents', 'skills'),
   ].filter((entry) => typeof entry === 'string' && entry !== '')
 
@@ -464,10 +462,24 @@ const modelNames = async (booted) =>
       } catch {
         return 0
       }
-      if (entries.some((entry) => entry.isFile() && entry.name === 'SKILL.md')) return 1
+      // A skill directory is one holding SKILL.md. Symlinked entries are stat'ed
+      // (followed), because that is how the plugin's fs service reads a tree.
+      for (const entry of entries) {
+        if (entry.name !== 'SKILL.md') continue
+        try {
+          if ((await stat(join(dir, entry.name))).isFile()) return 1
+        } catch {}
+      }
       let total = 0
       for (const entry of entries) {
-        if (entry.isDirectory()) total += await walk(join(dir, entry.name))
+        if (entry.name === 'SKILL.md') continue
+        let info
+        try {
+          info = await stat(join(dir, entry.name))
+        } catch {
+          continue
+        }
+        if (info.isDirectory()) total += await walk(join(dir, entry.name))
       }
       return total
     }

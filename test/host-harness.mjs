@@ -19,72 +19,28 @@ import { readdir, readFile, realpath, stat } from 'node:fs/promises'
 import { existsSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { importDeploymentPackage } from './deployment.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
-
-/** Every pnpm global store on this machine, newest first. */
-function stores() {
-  const root = join(process.env.HOME ?? '/home/sun', '.local/share/pnpm/global/v11')
-  if (!existsSync(root)) return []
-  return readdirSync(root)
-    .map((name) => join(root, name, 'node_modules/.pnpm'))
-    .filter((path) => existsSync(path))
-}
 
 /**
  * Resolve one `@deepseek-ai/dsh-*` package from the live deployment.
  *
- * Tries, in order: a normal bare import (works when the package is a real
- * dependency), the profile's `node_modules`, then every pnpm store on the
- * machine. Throws with the paths it looked in, so a failure is diagnosable
- * rather than mysterious.
+ * The running deployment is the profile's installation, not this repo's own
+ * pnpm tree: the repo pins old peer versions, so a bare import here would
+ * silently test the wrong package. `./deployment.mjs` owns that resolution.
  *
  * @param {string} specifier - e.g. `@deepseek-ai/dsh-skill`.
  * @param {string} [entry] - entry file below the package root.
  * @returns {Promise<object>} the imported module namespace.
  */
 export async function loadDeploymentPackage(specifier, entry = 'lib/index.js') {
-  const tried = []
-  try {
-    return await import(specifier)
-  } catch (error) {
-    tried.push(`${specifier} (bare): ${error.code ?? error.message}`)
-  }
-
-  const profileDirs = [
-    join(process.env.DSH_PROFILE_DIR ?? join(process.env.HOME ?? '/home/sun', '.dsh/profiles/web')),
-    join(process.env.HOME ?? '/home/sun', '.dsh/profiles'),
-  ]
-  const wanted = specifier.replace('@deepseek-ai/', '')
-  for (const base of profileDirs) {
-    const candidate = join(base, 'node_modules', specifier, entry)
-    tried.push(candidate)
-    if (existsSync(candidate)) return await import(pathToFileURL(candidate).href)
-  }
-
-  for (const store of stores()) {
-    let entries = []
-    try {
-      entries = readdirSync(store)
-    } catch {
-      continue
-    }
-    const match = entries
-      .filter((name) => name.startsWith(`@deepseek-ai+${wanted}@`))
-      .sort()
-      .pop()
-    if (match === undefined) continue
-    const candidate = join(store, match, 'node_modules', specifier, entry)
-    tried.push(candidate)
-    if (existsSync(candidate)) return await import(pathToFileURL(candidate).href)
-  }
-
-  throw new Error(`test harness could not resolve ${specifier}. Looked in:\n  ${tried.join('\n  ')}`)
+  return await importDeploymentPackage(specifier, entry)
 }
 
-/** Cordis itself resolves normally (it is a real dependency of this package). */
+/** Cordis itself must come from the same installation as the plugins. */
 export async function loadCordis() {
-  return await import('@deepseek-ai/cordis')
+  return await importDeploymentPackage('@deepseek-ai/cordis')
 }
 
 /**

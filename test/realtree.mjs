@@ -2,11 +2,13 @@
  * Run the real provider against real skill roots and report what it finds.
  * Usage: node test/realtree.mjs [root ...]
  */
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import { apply } from '../lib/index.js'
 import { makeFsService, makeCtx } from './harness.mjs'
 
 const roots = process.argv.slice(2)
-if (roots.length === 0) roots.push('/home/sun/.agents/skills')
+if (roots.length === 0) roots.push(join(homedir(), '.agents', 'skills'))
 
 const harness = makeCtx(makeFsService())
 apply(harness.ctx, { roots })

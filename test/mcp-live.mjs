@@ -15,7 +15,10 @@
  *
  * Usage: node test/mcp-live.mjs
  */
-import { Context, Service } from '@deepseek-ai/cordis'
+import { findResolvingAnchor, importDeploymentPackage } from './deployment.mjs'
+
+// Cordis must come from the deployment that owns the MCP client package.
+const { Context, Service } = await importDeploymentPackage('@deepseek-ai/cordis')
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { existsSync, readdirSync } from 'node:fs'
@@ -45,44 +48,7 @@ const FIXTURE = resolve(import.meta.dirname, 'mcp-fixture-server.mjs')
  * the install's hoisted `.pnpm/node_modules`.
  */
 function findAnchor() {
-	const candidates = []
-	const storeRoot = '/home/sun/.local/share/pnpm/global/v11'
-	if (existsSync(storeRoot)) {
-		for (const store of readdirSync(storeRoot)) {
-			const pnpm = join(storeRoot, store, 'node_modules', '.pnpm')
-			if (!existsSync(pnpm)) continue
-			for (const entry of readdirSync(pnpm)) {
-				if (!entry.startsWith('@deepseek-ai+cordis-plugin-loader@')) continue
-				const lib = join(pnpm, entry, 'node_modules', '@deepseek-ai', 'cordis-plugin-loader', 'lib', 'index.js')
-				if (existsSync(lib)) candidates.push(lib)
-			}
-		}
-	}
-	for (const candidate of candidates) {
-		try {
-			createRequire(candidate).resolve(MCP_CLIENT_MODULE)
-			return candidate
-		} catch {}
-	}
-	// A pnpm install whose packages live under `store/v11/links` (the layout a
-	// global `dsh` install produces on this machine) has no `.pnpm` directory
-	// under the global store root. The package's own entry is then the anchor:
-	// its package.json exports itself, so `createRequire(entry).resolve(name)`
-	// resolves through self-reference.
-	const linksRoot = '/home/sun/.local/share/pnpm/store/v11/links/@deepseek-ai/dsh-mcp-client'
-	try {
-		for (const version of readdirSync(linksRoot)) {
-			for (const hash of readdirSync(join(linksRoot, version))) {
-				const entry = join(linksRoot, version, hash, 'node_modules', '@deepseek-ai', 'dsh-mcp-client', 'lib', 'index.js')
-				if (!existsSync(entry)) continue
-				try {
-					createRequire(entry).resolve(MCP_CLIENT_MODULE)
-					return entry
-				} catch {}
-			}
-		}
-	} catch {}
-	return undefined
+	return findResolvingAnchor(MCP_CLIENT_MODULE)
 }
 
 /** The real tool registry contract: register/get/schemas, exactly as dsh-tools. */
@@ -103,8 +69,8 @@ class ToolRegistry extends Service {
 	get(name) {
 		return this.definitions.get(name)
 	}
-	schemas() {
-		return [...this.definitions.values()].map(({ name, description, parameters }) => ({ name, description, parameters }))
+	getAll() {
+		return [...this.definitions.values()]
 	}
 }
 
@@ -171,7 +137,7 @@ section('restart: a persisted declaration comes back, and the switch can move')
 	check('restoreDeclared exists', typeof restartManager.restoreDeclared, 'function')
 	const outcomes = await restartManager.restoreDeclared()
 	check('restore mounted the persisted server', outcomes.map((item) => item.mounted), [true])
-	check('its tool reached the registry', ctx.get('tools').schemas().map((s) => s.name), ['mcp__restart__ping'])
+	check('its tool reached the registry', ctx.get('tools').getAll().map((s) => s.name), ['mcp__restart__ping'])
 	const restored = await restartManager.describe()
 	check('phase is active after restore', restored.servers[0].phase, 'active')
 	check('toolCount is real, not inferred', restored.servers[0].toolCount, 1)
@@ -181,12 +147,12 @@ section('restart: a persisted declaration comes back, and the switch can move')
 	const off = await restartManager.apply({ kind: OP.MCP_TOGGLE, serverName: 'restart', enabled: false })
 	check('a switch showing enabled really turns it off', off.status, STATUS.APPLIED)
 	check('the declaration was persisted as disabled', restartDeclared[0].enabled, false)
-	check('the tool left the registry', ctx.get('tools').schemas().length, 0)
+	check('the tool left the registry', ctx.get('tools').getAll().length, 0)
 
 	// And the reverse direction restores it, so the row is not stuck either way.
 	const backOn = await restartManager.apply({ kind: OP.MCP_TOGGLE, serverName: 'restart', enabled: true })
 	check('turning it back on reconnects', backOn.status, STATUS.APPLIED)
-	check('the tool is registered again', ctx.get('tools').schemas().map((s) => s.name), ['mcp__restart__ping'])
+	check('the tool is registered again', ctx.get('tools').getAll().map((s) => s.name), ['mcp__restart__ping'])
 	await restartManager.dispose()
 }
 
@@ -196,7 +162,7 @@ section('live add: the server mounts and its tools reach the real registry')
 const added = await manager.apply({ kind: OP.MCP_ADD, serverName: 'live', config: stdioConfig() })
 check('add reports applied', added.status, STATUS.APPLIED)
 check('the declaration was persisted', declared.length, 1)
-check('the tool really registered', ctx.get('tools').schemas().map((s) => s.name), ['mcp__live__ping'])
+check('the tool really registered', ctx.get('tools').getAll().map((s) => s.name), ['mcp__live__ping'])
 check('the result states the tool count', added.detail.includes('1 tool'), true)
 
 const inventory = await manager.describe()
@@ -212,7 +178,7 @@ section('live toggle off/on: tools really leave and return')
 
 const off = await manager.apply({ kind: OP.MCP_TOGGLE, serverName: 'live', enabled: false })
 check('disable reports applied', off.status, STATUS.APPLIED)
-check('the tool is gone from the registry', ctx.get('tools').schemas().length, 0)
+check('the tool is gone from the registry', ctx.get('tools').getAll().length, 0)
 check('the declaration was persisted as disabled', declared[0].enabled, false)
 const describedOff = await manager.describe()
 check('toolCount follows the registry down', describedOff.servers[0].toolCount, 0)
@@ -220,7 +186,7 @@ check('enabled=false is reported', describedOff.servers[0].enabled, false)
 
 const on = await manager.apply({ kind: OP.MCP_TOGGLE, serverName: 'live', enabled: true })
 check('re-enable reports applied', on.status, STATUS.APPLIED)
-check('the tool is back', ctx.get('tools').schemas().map((s) => s.name), ['mcp__live__ping'])
+check('the tool is back', ctx.get('tools').getAll().map((s) => s.name), ['mcp__live__ping'])
 const unchanged = await manager.apply({ kind: OP.MCP_TOGGLE, serverName: 'live', enabled: true })
 check('a redundant toggle is unchanged', unchanged.status, STATUS.UNCHANGED)
 
@@ -235,7 +201,7 @@ const beforeDeclaredReregistration = declaredRegistry.registerCount
 const reregisteredLive = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'live' })
 check('re-register reports applied', reregisteredLive.status, STATUS.APPLIED)
 check('the detail states the tool count', reregisteredLive.detail.includes('1 tool'), true)
-check('the tool is registered exactly once', ctx.get('tools').schemas().filter((schema) => schema.name === 'mcp__live__ping').length, 1)
+check('the tool is registered exactly once', ctx.get('tools').getAll().filter((schema) => schema.name === 'mcp__live__ping').length, 1)
 check('a new generation published the tool', declaredRegistry.registerCount - beforeDeclaredReregistration, 1)
 check('the declaration was not rewritten', declared[0].enabled, true)
 
@@ -247,7 +213,7 @@ check('configure reports applied', reconfigured.status, STATUS.APPLIED)
 // Exactly one registration: a leaked old instance would leave the name occupied
 // and the MCP client reserves a serverName per scope, so a second live mount
 // would have failed outright.
-check('exactly one tool after reconfiguration', ctx.get('tools').schemas().map((s) => s.name), ['mcp__live__ping'])
+check('exactly one tool after reconfiguration', ctx.get('tools').getAll().map((s) => s.name), ['mcp__live__ping'])
 
 // ---------------------------------------------------------------------------
 section('live remove: the old instance is disposed and its tools disappear')
@@ -255,7 +221,7 @@ section('live remove: the old instance is disposed and its tools disappear')
 const removed = await manager.apply({ kind: OP.MCP_REMOVE, serverName: 'live' })
 check('remove reports applied', removed.status, STATUS.APPLIED)
 check('the declaration is gone', declared.length, 0)
-check('the tool is gone from the registry', ctx.get('tools').schemas().map((s) => s.name), [])
+check('the tool is gone from the registry', ctx.get('tools').getAll().map((s) => s.name), [])
 const afterRemove = await manager.describe()
 check('describe no longer lists it', afterRemove.servers.some((s) => s.serverName === 'live'), false)
 
@@ -305,7 +271,7 @@ const beforeOuterReregistration = outerRegistry.registerCount
 const reregisteredExternal = await manager.apply({ kind: OP.MCP_REREGISTER, serverName: 'external' })
 check('an external server can be re-registered live', reregisteredExternal.status, STATUS.APPLIED)
 check('the detail states the tool count', reregisteredExternal.detail.includes('1 tool'), true)
-check('the tool is registered exactly once', ctx.get('tools').schemas().filter((schema) => schema.name === 'mcp__external__ping').length, 1)
+check('the tool is registered exactly once', ctx.get('tools').getAll().filter((schema) => schema.name === 'mcp__external__ping').length, 1)
 check('a new generation published the tool', outerRegistry.registerCount - beforeOuterReregistration, 1)
 check('the row is still an outer row', (await manager.describe()).servers.find((server) => server.serverName === 'external').declared, false)
 
@@ -328,7 +294,7 @@ section('live add of a server with a missing command: refused before it is saved
 	check('the refusal names the command', outcome.detail.includes('/nonexistent/definitely-not-a-binary-xyz'), true)
 	check('the refusal says it does not exist', outcome.detail.includes('does not exist'), true)
 	check('nothing is persisted for a missing command', declared.length, before)
-	check('the refused server contributed no tools', ctx.get('tools').schemas().some((s) => s.name.startsWith('mcp__dead__')), false)
+	check('the refused server contributed no tools', ctx.get('tools').getAll().some((s) => s.name.startsWith('mcp__dead__')), false)
 }
 
 section('live add of a server that starts and dies: restart-required, WITH the cause')
@@ -399,7 +365,7 @@ section('live import: a pasted document mounts a real child process')
 	check('the live server is applied', results[0].status, STATUS.APPLIED)
 	check('the disabled server is declared without connecting', results[1].status, STATUS.APPLIED)
 	check('the live server really registered its tool', Boolean(ctx.get('tools').get('mcp__pasted-one__ping')), true)
-	check('the disabled server registered nothing', ctx.get('tools').schemas().some((s) => s.name.startsWith('mcp__pasted-two__')), false)
+	check('the disabled server registered nothing', ctx.get('tools').getAll().some((s) => s.name.startsWith('mcp__pasted-two__')), false)
 	check('both declarations are stored', declared.length, before + 2)
 	const stored = declared.find((item) => item.serverName === 'pasted-one')
 	check('the pasted env reached the stored config', stored.config.env.IMPORT_PROBE, 'yes')
@@ -436,7 +402,7 @@ section('live import: a pasted document mounts a real child process')
 
 	const cleanupLive = await manager.apply({ kind: OP.MCP_REMOVE, serverName: 'pasted-one' })
 	check('the imported server can be removed', cleanupLive.status, STATUS.APPLIED)
-	check('its tool left the registry', ctx.get('tools').schemas().some((s) => s.name.startsWith('mcp__pasted-one__')), false)
+	check('its tool left the registry', ctx.get('tools').getAll().some((s) => s.name.startsWith('mcp__pasted-one__')), false)
 	await manager.apply({ kind: OP.MCP_REMOVE, serverName: 'pasted-two' })
 }
 
@@ -445,7 +411,7 @@ section('live dispose: every owned mount is released')
 
 await manager.dispose()
 await externalFiber.dispose()
-check('dispose released the owned tools', ctx.get('tools').schemas().some((s) => s.name.startsWith('mcp__live__')), false)
+check('dispose released the owned tools', ctx.get('tools').getAll().some((s) => s.name.startsWith('mcp__live__')), false)
 
 console.log(`\n${failures === 0 ? 'ALL PASSED' : `${failures} CHECK(S) FAILED`}`)
 process.exit(failures === 0 ? 0 : 1)

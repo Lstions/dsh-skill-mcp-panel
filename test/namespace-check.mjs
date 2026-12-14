@@ -34,12 +34,13 @@
  * Run directly:
  *   node test/namespace-check.mjs
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Config } from '../lib/index.js'
 import { makeChecker } from './harness.mjs'
+import { resolvePackage } from './deployment.mjs'
 
 const { results, check } = makeChecker()
 const PACKAGE = 'dsh-settings'
@@ -52,36 +53,12 @@ const PACKAGE = 'dsh-settings'
  * never falls back to a bare specifier: that would resolve against THIS file's
  * location and silently test a stale copy instead of the deployment's.
  */
-function locate(packageName) {
-  const profileDir = process.env.DSH_PROFILE_DIR ?? join(homedir(), '.dsh', 'profiles', 'web')
-  const literal = [
-    join(profileDir, 'node_modules', '@deepseek-ai', packageName, 'lib', 'index.js'),
-    join(profileDir, '..', 'node_modules', '@deepseek-ai', packageName, 'lib', 'index.js'),
-  ]
-  for (const candidate of literal) {
-    // `existsSync` follows symlinks, so a dangling farm entry correctly fails here.
-    if (existsSync(candidate)) return candidate
-  }
-  const root = process.env.DSH_PNPM_STORE ?? join(homedir(), '.local', 'share', 'pnpm', 'global', 'v11')
-  if (!existsSync(root)) return undefined
-  for (const store of readdirSync(root)) {
-    const pnpm = join(root, store, 'node_modules', '.pnpm')
-    if (!existsSync(pnpm)) continue
-    for (const entry of readdirSync(pnpm)) {
-      if (!entry.startsWith(`@deepseek-ai+${packageName}@`)) continue
-      const lib = join(pnpm, entry, 'node_modules', '@deepseek-ai', packageName, 'lib', 'index.js')
-      if (existsSync(lib)) return lib
-    }
-  }
-  return undefined
-}
-
-const settingsPath = locate(PACKAGE)
+const settingsPath = resolvePackage(`@deepseek-ai/${PACKAGE}`)
 if (settingsPath === undefined) {
   // NOT a skip. The package is part of every 0.1.7 deployment, so its absence
   // means the check cannot run and must not be reported as success.
   console.log(`FAIL  could not locate @deepseek-ai/${PACKAGE} in this deployment`)
-  console.log('      looked in the profile, its parent, and the pnpm content store')
+  console.log('      looked through the profile farm anchors and the pnpm store')
   console.log('      set DSH_PROFILE_DIR to the profile that owns this deployment')
   process.exit(1)
 }

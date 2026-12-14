@@ -4,7 +4,7 @@
  *
  * Two independent claims:
  *
- *  F4.4  `/home/sun/.agents/skills` is a symlink to `/home/sun/.hermes/skills`.
+ *  F4.4  the machine's `~/.agents/skills` is a symlink to `~/.hermes/skills`.
  *        Both roots are configured. A path-text implementation would report all
  *        ~135 skills as duplicates. Identity-based dedupe reports them once.
  *        This is asserted on the REAL symlink, not a synthetic one, so it also
@@ -15,12 +15,16 @@
  *        A conflict panel that disagrees with the registry is worse than none.
  */
 import { realpathSync, existsSync, lstatSync, readdirSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import { bootRealSkills, registerProvider, candidate, settle } from '../lib/real-harness.mjs'
 import { loadState, readStateSkills } from '../lib/plugin-under-test.mjs'
 import { runRealProvider, countSkillFiles } from '../lib/real-provider.mjs'
 
-const USER_ROOT = '/home/sun/.hermes/skills'
-const ALIAS_ROOT = '/home/sun/.agents/skills'
+// The machine's own roots; the case is about the SYMLINK relationship, not one
+// developer's layout, so a machine without that layout blocks instead of failing.
+const USER_ROOT = process.env.SKILL_MCP_PANEL_USER_ROOT ?? join(homedir(), '.hermes', 'skills')
+const ALIAS_ROOT = process.env.SKILL_MCP_PANEL_ALIAS_ROOT ?? join(homedir(), '.agents', 'skills')
 
 export const meta = { id: 'f44', requirement: 'F4.2 + F4.4', title: 'symlink alias is not a conflict; conflict winners match the registry' }
 
@@ -28,7 +32,9 @@ export async function run(report) {
   // ---- Part 1: the real symlink ------------------------------------------
   const isLink = existsSync(ALIAS_ROOT) && lstatSync(ALIAS_ROOT).isSymbolicLink()
   report.observe('alias root', `${ALIAS_ROOT} isSymbolicLink=${isLink} -> ${existsSync(ALIAS_ROOT) ? realpathSync(ALIAS_ROOT) : 'MISSING'}`)
-  report.assert('precondition: the alias really is a symlink to the user root', isLink && realpathSync(ALIAS_ROOT) === realpathSync(USER_ROOT))
+  if (!isLink || realpathSync(ALIAS_ROOT) !== realpathSync(USER_ROOT)) {
+    report.blocked(`${ALIAS_ROOT} is not a symlink to ${USER_ROOT} on this machine, so the alias proof has no subject`)
+  }
 
   // The alias/identity proof needs a non-empty real tree: with zero skills the
   // ratio "duplicates < skills" is 0 < 0 and says nothing. Blocked, not failed.
@@ -36,7 +42,7 @@ export async function run(report) {
     report.blocked(`${USER_ROOT} holds no SKILL.md, so the alias/conflict proof has no denominator`)
   }
   const provider = await runRealProvider(
-    [ALIAS_ROOT, USER_ROOT, '/home/sun/.dsh/skills'],
+    [ALIAS_ROOT, USER_ROOT, join(homedir(), '.dsh', 'skills')],
     { maxDepth: 4, includeHidden: false, duplicatePolicy: 'first-wins' },
     report,
   )

@@ -356,7 +356,10 @@ async function mountPage(state, options = {}) {
       inject: (_key, callback) => callback(),
       register: (registration, component) => {
         registrations.push(registration)
-        if (registration.name === 'settings.plugins.tab') captured = { registration, component }
+        // The Plugins-page tab is the current host surface; the legacy Settings tab
+        // shares this component and is kept for hosts that still declare it.
+        if (registration.name === 'plugins.tab') captured = { registration, component }
+        if (registration.name === 'settings.plugins.tab' && captured === undefined) captured = { registration, component }
         // ALSO keep the plugin-detail component. It renders through a different
         // closure than the tab, so a crash inside it — a ReferenceError, say — is
         // INVISIBLE to every tab-based assertion: the host only reports
@@ -375,7 +378,7 @@ async function mountPage(state, options = {}) {
     },
   })
 
-  if (captured === undefined) throw new Error('the bundle registered no component for slot "settings.plugins.tab"')
+  if (captured === undefined) throw new Error('the bundle registered no component for slot "plugins.tab"')
 
   // Reads made by `apply` itself (the card's constructor) are not the page's;
   // only reads from here on belong to the page under test.
@@ -474,7 +477,7 @@ function makeLocale(active = 'en') {
 // ─ 1. registration contract ───────────────────────────────────────────────
 {
   const page = await mountPage(makeState())
-  check('registers the page in settings.plugins.tab', page.registration.name, 'settings.plugins.tab')
+  check('registers the page in plugins.tab', page.registration.name, 'plugins.tab')
   check('the tab id is the settings namespace', page.registration.id, 'skill-mcp-panel')
   check('the tab carries a localized label', typeof page.registration.label, 'function')
   check('the tab declares its locale namespace', page.registration.locale, 'skill-mcp-panel')
@@ -486,15 +489,20 @@ function makeLocale(active = 'en') {
   //   settings.plugins.tab     the entry inside Settings → Plugins
   // An earlier version also claimed `settings.plugin.item`, which 0.1.7 removed;
   // a claim on a slot nothing offers is inert, so that must stay absent.
-  // 三个入口 + 一个侧边栏图标行：详情页、设置页、侧边栏主面板、侧边栏图标。
-  check('four slots are claimed', page.registrations.length, 4)
+  // 详情页 + 插件页标签 + 旧设置页标签 + 侧边栏主面板 + 侧边栏图标行。
+  check('five slots are claimed', page.registrations.length, 5)
   check(
     'the plugin detail section is claimed (the Plugins page entry)',
     page.registrations.some((r) => r.name === 'plugins.detail.section'),
     true,
   )
   check(
-    'the settings tab is claimed (the Settings entry)',
+    'the Plugins-page tab is claimed (the current entry)',
+    page.registrations.some((r) => r.name === 'plugins.tab'),
+    true,
+  )
+  check(
+    'the legacy settings tab is still claimed for older hosts',
     page.registrations.some((r) => r.name === 'settings.plugins.tab'),
     true,
   )

@@ -15,7 +15,10 @@
  *
  * Usage: node test/mcp-probe.mjs [loaderAnchorPath]
  */
-import { Context, Service } from '@deepseek-ai/cordis'
+import { findResolvingAnchor, importDeploymentPackage } from './deployment.mjs'
+
+// Cordis must come from the deployment that owns the MCP client package.
+const { Context, Service } = await importDeploymentPackage('@deepseek-ai/cordis')
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { existsSync, readdirSync } from 'node:fs'
@@ -31,28 +34,7 @@ const serverPath = resolve(import.meta.dirname, 'mcp-fixture-server.mjs')
  */
 function findAnchor(explicit) {
 	if (explicit !== undefined) return explicit
-	const candidates = []
-	// The real Loader module: `import(name)` resolves from the loader package's
-	// own location, which reaches the install's hoisted `.pnpm/node_modules`.
-	const storeRoot = '/home/sun/.local/share/pnpm/global/v11'
-	if (existsSync(storeRoot)) {
-		for (const store of readdirSync(storeRoot)) {
-			const pnpm = join(storeRoot, store, 'node_modules', '.pnpm')
-			if (!existsSync(pnpm)) continue
-			for (const entry of readdirSync(pnpm)) {
-				if (!entry.startsWith('@deepseek-ai+cordis-plugin-loader@')) continue
-				const lib = join(pnpm, entry, 'node_modules', '@deepseek-ai', 'cordis-plugin-loader', 'lib', 'index.js')
-				if (existsSync(lib)) candidates.push(lib)
-			}
-		}
-	}
-	for (const candidate of candidates) {
-		try {
-			createRequire(candidate).resolve(SPEC)
-			return candidate
-		} catch {}
-	}
-	return undefined
+	return findResolvingAnchor(SPEC)
 }
 
 const anchor = findAnchor(process.argv[2])

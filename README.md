@@ -53,7 +53,7 @@ duplicate of itself.
 From the npm registry (the normal flow):
 
 ```sh
-dsh plugin --profile web add @lstions/dsh-skill-mcp-panel@1.12.1
+dsh plugin --profile web add @lstions/dsh-skill-mcp-panel@1.13.0
 # then restart the profile
 ```
 
@@ -85,7 +85,7 @@ cat ~/.dsh/profiles/web/package.json
 
 | Spec | Result |
 |---|---|
-| `@lstions/dsh-skill-mcp-panel@1.12.1` | from the registry — installs and auto-selects the bundle |
+| `@lstions/dsh-skill-mcp-panel@1.13.0` | from the registry — installs and auto-selects the bundle |
 | `/abs/path` or `file:/abs/path` | local checkout, same behaviour |
 | `https://github.com/<owner>/<repo>.git` | pnpm clones it; needs credentials/network |
 | `git@github.com:<owner>/<repo>.git` | **broken in `dsh`** — see below |
@@ -721,7 +721,7 @@ Node.js ≥ 20.13 for `fs.watch(..., { recursive: true })`, plus
 Releases are semver and every released version has a `vX.Y.Z` git tag pointing at
 the exact commit; [CHANGELOG.md](CHANGELOG.md) records what changed.
 
-**Referenceable versions start at `1.4.0`; the current version is `1.12.1`.**
+**Referenceable versions start at `1.4.0`; the current version is `1.13.0`.**
 Before `1.4.0`, this repository published some version numbers twice with
 different content:
 
@@ -753,14 +753,14 @@ is patch — then add the CHANGELOG section and tag the commit.
 
 ## DSH version compatibility
 
-DSH refuses to **enable** a plugin whose `peerDependencies` reject the running
-version. The Plugin Manager lists it as 异常 / *incompatible* and says running it
-"may cause crashes or data loss" — which reads like a code break but is often
-only how the range was written.
+DSH refuses to **install or enable** a plugin whose declared DSH requirements
+reject the running version. The Plugin Manager lists it as 异常 / *incompatible*
+and says running it "may cause crashes or data loss" — which reads like a code
+break but is often only how the range was written.
 
-The check is `evaluatePluginCompatibility` in `@deepseek-ai/dsh-app-boot`. It
-looks **only** at peers named `@deepseek-ai/dsh` or `@deepseek-ai/dsh-*`, and
-tests each range against the running version with
+The check is `evaluatePluginCompatibility` in `@deepseek-ai/dsh-app-boot`. A
+plugin's own `engines.dsh` range decides alone; otherwise every peer named
+`@deepseek-ai/dsh` or `@deepseek-ai/dsh-*` is tested. Ranges are evaluated with
 `semver.satisfies(runtime, range, { includePrerelease: true })`.
 
 ### Why `^0.1.7-alpha.1` broke on DSH 0.2.0
@@ -770,25 +770,30 @@ means `>=0.1.7-alpha.1 <0.2.0`. So it can never accept `0.2.0-rc.1`, and the
 plugin was flagged incompatible on an upgrade where **every API it uses was
 still present and unchanged**.
 
-This plugin therefore declares an explicit range:
+This plugin therefore declares an explicit `engines.dsh`:
 
 ```json
-"peerDependencies": {
-  "@deepseek-ai/dsh-settings": ">=0.1.7-alpha.1 <0.3.0"
-}
+"engines.dsh": ">=0.1.7-alpha.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.3.1-0"
 ```
 
 `0.1.7` is the floor because 0.1.6 and earlier use the removed `installSection`
-API; `<0.3.0` is the ceiling because nothing beyond 0.2.x has been verified. Both
-ends are deliberate — a range wider than what was actually tested is worse than
-no range, because it converts a clear refusal into a crash.
+API. The ceiling is the **verified** 0.3.0 line, not all of 0.3.x: 0.3.1 and later
+stay refused until they are checked. Both ends are deliberate — a range wider
+than what was actually tested is worse than no range, because it converts a
+clear refusal into a crash.
+
+The optional `@deepseek-ai/dsh-settings` peer is documented separately for pnpm
+(`>=0.1.7-alpha.1 <0.4.0-0`); the compatibility verdict uses `engines.dsh`.
 
 | DSH | accepted | why |
 |---|---|---|
 | ≤ 0.1.6 | no | `installSection` was the only registration path there; removed in 0.1.7 |
 | 0.1.7 (alpha / rc) | yes | verified against the real packages |
 | 0.2.0-rc.1 | yes | every API re-checked against the 0.2.0 sources |
-| ≥ 0.3.0 | no | not yet verified |
+| 0.2.2-rc.1 / 0.2.2 | yes | settings, skills, and web-server routes re-checked |
+| 0.3.0-alpha.1 | yes | install, skill switches, a live MCP mount, and both page surfaces verified on a deployment |
+| 0.3.0-rc.1 / 0.3.0 | yes | same 0.3.0 range; accepted without a separate deployment run |
+| ≥ 0.3.1 | no | not yet verified |
 
 ### Verifying on a new DSH
 

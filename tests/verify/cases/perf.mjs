@@ -17,6 +17,8 @@
  * cannot distinguish "consistently 40ms" from "two 900ms spikes".
  */
 import { existsSync, readdirSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import { loadState, hasModule } from '../lib/plugin-under-test.mjs'
 import { runRealProvider, countSkillFiles } from '../lib/real-provider.mjs'
 import { createWebServerHarness, makeRequest } from '../lib/http-harness.mjs'
@@ -26,6 +28,9 @@ import { registerProvider, bootRealSkills, candidate, settle } from '../lib/real
 const WARMUP = 10
 const SAMPLES = 60
 
+const USER_ROOT = process.env.SKILL_MCP_PANEL_USER_ROOT ?? join(homedir(), '.hermes', 'skills')
+const ALIAS_ROOT = process.env.SKILL_MCP_PANEL_ALIAS_ROOT ?? join(homedir(), '.agents', 'skills')
+
 export const meta = { id: 'perf', requirement: 'N5', title: 'state endpoint P95 under real scale' }
 
 export async function run(report) {
@@ -33,8 +38,8 @@ export async function run(report) {
   // N5 is a latency budget measured over the REAL catalog; an empty real tree
   // makes the payload trivially fast, and the "payload really contains the full
   // catalog" guard exists precisely to refuse that measurement. Blocked.
-  if (countSkillFiles('/home/sun/.hermes/skills') === 0) {
-    report.blocked('/home/sun/.hermes/skills holds no SKILL.md, so there is no real-scale payload to time')
+  if (countSkillFiles(USER_ROOT) === 0) {
+    report.blocked(`${USER_ROOT} holds no SKILL.md, so there is no real-scale payload to time`)
   }
 
   // Preferred measurement: the real HTTP handler, because that is what N5 names.
@@ -52,7 +57,7 @@ async function measureOverHttp(report) {
   report.observe('state builder export', typeof stateModule.createStateBuilder)
 
   const provider = await runRealProvider(
-    ['/home/sun/.agents/skills', '/home/sun/.hermes/skills', '/home/sun/.dsh/skills'],
+    [ALIAS_ROOT, USER_ROOT, join(homedir(), '.dsh', 'skills')],
     { maxDepth: 4, includeHidden: false, duplicatePolicy: 'first-wins' },
     report,
   )
@@ -119,8 +124,8 @@ async function measureOverHttp(report) {
     report.observe('payload skills in the measured response', payloadSkills)
     report.assert(
       'N5: the measured payload really contains the full catalog (a fast empty response would prove nothing)',
-      payloadSkills >= 100,
-      `payloadSkills=${payloadSkills} — expected the real tree's ~135; a much smaller number means the timing measures an empty document`,
+      payloadSkills === provider.skills.length,
+      `payloadSkills=${payloadSkills} vs the catalog's ${provider.skills.length}; a mismatch means the timing measures a different document`,
     )
 
     const timings = []
@@ -149,7 +154,7 @@ async function measureStateBuilder(report) {
   }
 
   const provider = await runRealProvider(
-    ['/home/sun/.agents/skills', '/home/sun/.hermes/skills', '/home/sun/.dsh/skills'],
+    [ALIAS_ROOT, USER_ROOT, join(homedir(), '.dsh', 'skills')],
     { maxDepth: 4, includeHidden: false, duplicatePolicy: 'first-wins' },
     report,
   )
