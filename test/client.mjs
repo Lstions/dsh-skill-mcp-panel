@@ -97,6 +97,18 @@ checkFalse(
   'the stylesheet dropped the removed card layout class',
   styleTags[0].textContent.includes('.skn_card{'),
 )
+checkTrue(
+  'the stylesheet uses the current warning token',
+  styleTags[0].textContent.includes('--dsw-alias-state-warn-primary'),
+)
+checkFalse(
+  'the stylesheet dropped the removed warning token',
+  styleTags[0].textContent.includes('--dsw-alias-state-warning-primary'),
+)
+checkTrue(
+  'the stylesheet carries the detail-section surface spacing',
+  styleTags[0].textContent.includes('.skn_pageDetail'),
+)
 
 // ── 4. the one surface registers into the one slot the host offers ───────
 const registrations = []

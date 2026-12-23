@@ -11,6 +11,7 @@
 
 | 版本 | 日期 | 提交 | 内容 |
 |---|---|---|---|
+| 1.14.0 | 2026-12-23 | 见下 | 适配 DSH 0.4.0 插件页 UI 改版：`engines.dsh` 扩到 0.4.0 线；详情/标签/面板三种版式分别适配，控件与标签样式改用当前 Host tokens |
 | 1.13.0 | 2026-12-14 | 见下 | 适配 DSH 0.3.0：兼容性门禁放行（`engines.dsh` 扩到 0.3.0 线）、入口迁移到插件页 `plugins.tab`、MCP 工具数改读 `getAll()`、测试改为对照运行中的部署 |
 | 1.12.1 | 2026-12-06 | 见下 | 工具数读取兼容 DSH 0.2.3 的注册表 API（`visible()`/`names()`），修复高版本宿主上所有 MCP 行显示「无工具」 |
 | 1.12.0 | 2026-12-04 | 见下 | MCP「重新注册工具」（`mcp.reregister`）：声明行重挂、外层行 fiber 重启，工具数取自真实注册表 |
@@ -54,6 +55,42 @@
 版本号补 tag，只会把歧义固化成「官方发布」。历史保留原样，在此如实记录。
 
 `test/version-check.mjs` 会阻止这件事再次发生：同一个版本号在下方出现两次即测试失败。
+
+## [1.14.0] - 2026-12-23
+
+### 适配 DSH 0.4.0 插件页 UI 改版
+
+- **0.4.0 线可以安装并启用**：`engines.dsh` 增加 `>=0.4.0-alpha.1 <0.5.0-0`
+  （0.1.7–0.3.0 各段保留），`@deepseek-ai/dsh-settings` peer 上限同步到
+  `<0.5.0-0`。此前在 0.4.0-alpha.1 上整个 bundle 被判不兼容而跳过，
+  插件页里的一切入口都不会出现。
+- **三种入口版式分别适配宿主新 UI**：
+  - `plugins.detail.section` 在 0.4.0 不再由宿主包 `.detailSections` 间距容器，
+    条目需要自己画分节样式。bundle 详情页现在带 32px 顶部间距、l3 顶部分隔线与
+    32px 内边距；row 详情页仍由宿主容器负责间距，不重复边框；标题字号对齐
+    当前 Host 的分节标题（14px/20px/500）。
+  - `plugins.tab` 的宿主标题栏已经显示标签名，标签页内不再重复大标题和分隔线，
+    改为一句说明 + 刷新按钮的紧凑工具行（对齐 Discover 标签页的做法）。
+  - 侧边栏主面板保留整宽页面壳；旧宿主的 `settings.plugins.tab` 保留原设置页版式。
+- **样式对齐当前 Host 控件与 tokens**：
+  - 按钮改用 Host 当前的 outline/primary 尺寸与 token：36px 主按钮、28px 小按钮，
+    `--dsw-radius-*` 圆角、`--dsw-alias-button-primary-fill/hover`、
+    `--dsw-alias-interactive-bg-hover/active`，禁用态用透明度；
+    hover 规则包进 `@media (hover:hover)`，触屏不再滞留 hover 态。
+  - 输入框改用 `--dsw-alias-bg-layer-1` 背景、`--dsw-radius-md`、业务色聚焦边框；
+    触屏指针下字号 16px。
+  - 状态标签改用与 Host Tag 一致的胶囊形与 10%/12% 色调背景；
+    `--dsw-alias-state-warning-primary` 已不存在，改用
+    `--dsw-alias-state-warn-primary`（这个旧 token 从引入起就没生效过）；
+    错误文本/invalid 边框改用 `--dsw-alias-state-error-primary`。
+  - 卡片/表单/工具列表的边框与圆角统一用 Host 的 l3 边框和 radius tokens。
+- **入口文案跟随页面结构**：`entryMode` 的两档改为「侧边栏 + 插件页」/
+  「仅插件页」，提示说明关闭侧边栏入口后仍可从插件页标签与本插件详情页进入。
+- 门禁同步：兼容版本表加入 0.4.0-alpha.1（明确拒绝 0.3.1 空档与 0.5.0）；
+  UI 测试断言标签页不再重复标题、bundle 详情页自己画分节间距、row 详情页不重复；
+  客户端样式测试断言新警告 token 与详情版式类存在、旧警告 token 已移除。
+
+---
 
 ## [1.13.0] - 2026-12-14
 

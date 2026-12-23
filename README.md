@@ -53,7 +53,7 @@ duplicate of itself.
 From the npm registry (the normal flow):
 
 ```sh
-dsh plugin --profile web add @lstions/dsh-skill-mcp-panel@1.13.0
+dsh plugin --profile web add @lstions/dsh-skill-mcp-panel@1.14.0
 # then restart the profile
 ```
 
@@ -85,7 +85,7 @@ cat ~/.dsh/profiles/web/package.json
 
 | Spec | Result |
 |---|---|
-| `@lstions/dsh-skill-mcp-panel@1.13.0` | from the registry — installs and auto-selects the bundle |
+| `@lstions/dsh-skill-mcp-panel@1.14.0` | from the registry — installs and auto-selects the bundle |
 | `/abs/path` or `file:/abs/path` | local checkout, same behaviour |
 | `https://github.com/<owner>/<repo>.git` | pnpm clones it; needs credentials/network |
 | `git@github.com:<owner>/<repo>.git` | **broken in `dsh`** — see below |
@@ -163,19 +163,21 @@ evict a module from Node's cache.
 | **Per-skill switches** | Turn a skill off so neither the model nor a user command can reach it | Management page |
 | **Duplicate reporting** | Shows every contested name with its winner and all losers | Management page |
 | **MCP management** | Lists servers from every layer; add, edit, remove, enable, disable | Management page |
-| **Discovery settings** | Roots, depth, rank, duplicate policy, hidden/flat handling, watch | Card **and** page |
+| **Discovery settings** | Roots, depth, rank, duplicate policy, hidden/flat handling, watch | Management page |
 
 ## Settings UI
 
-The plugin contributes the **same management page** to **two** slots, so it is
-reachable from both entry points the harness offers:
+The plugin contributes its management page to the current Plugins page surfaces
+and to the sidebar, while keeping the legacy settings slot for older hosts:
 
 | Where the user goes | Slot | What it is |
 |---|---|---|
-| **Home → Plugins → Installed → this plugin** | `plugins.detail.section` | The plugin's own detail page — the primary entry. |
-| **Settings → Plugins → Skills & MCP** | `settings.plugins.tab` | The same page as a settings tab. |
+| **Plugins → Skills & MCP tab** | `plugins.tab` | The same page as a tab in the Plugins page header. Since DSH 0.4.0 the host header names the tab, so the page renders a compact toolbar rather than repeating the title. |
+| **Plugins → Installed → this plugin** | `plugins.detail.section` | The plugin's own detail section. Since DSH 0.4.0 the host no longer wraps this slot in a spacing container, so on the bundle page the section draws its own top divider and spacing. |
+| **Sidebar → Skills & MCP** | `main` + `sidebar.panellist` | A full-width main panel with its own sidebar icon, controlled by `entryMode`. |
+| **Settings → Plugins (legacy hosts)** | `settings.plugins.tab` | Kept for hosts up to 0.2.2-rc.2; DSH 0.3.0+ declares no such slot, so it stays dormant there. |
 
-Both render one component; it reads and writes through this plugin's **own HTTP
+All surfaces render one component; it reads and writes through this plugin's **own HTTP
 channel** (`/skill-mcp-panel/state`, `/skill-mcp-panel/apply`).
 
 `plugins.detail.section` receives no `only` filter — it renders once on **every**
@@ -601,8 +603,10 @@ lib/state.js        the state document: skills, conflicts, roots, masking
 lib/http.js         the two management endpoints and their write gate
 lib/mcp.js          MCP server inventory, toggling and lifecycle
 lib/contract.js     frozen wire contract shared by every surface and the tests
-lib/client.js       browser half: the management page, registered into BOTH
-                    plugins.detail.section (Home → Plugins) and settings.plugins.tab
+lib/client.js       browser half: the management page, registered into the
+                    sidebar main panel (main + sidebar.panellist), the Plugins page
+                    tab (plugins.tab), the plugin detail section
+                    (plugins.detail.section), and legacy settings.plugins.tab
 locale/*.json       display title/description for the Plugins list (en + zh)
 icon.svg            the plugin icon shown in the Plugins list
 docs/               requirements, UX notes, the zh/en copy table, acceptance record
@@ -721,7 +725,7 @@ Node.js ≥ 20.13 for `fs.watch(..., { recursive: true })`, plus
 Releases are semver and every released version has a `vX.Y.Z` git tag pointing at
 the exact commit; [CHANGELOG.md](CHANGELOG.md) records what changed.
 
-**Referenceable versions start at `1.4.0`; the current version is `1.13.0`.**
+**Referenceable versions start at `1.4.0`; the current version is `1.14.0`.**
 Before `1.4.0`, this repository published some version numbers twice with
 different content:
 
@@ -773,17 +777,18 @@ still present and unchanged**.
 This plugin therefore declares an explicit `engines.dsh`:
 
 ```json
-"engines.dsh": ">=0.1.7-alpha.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.3.1-0"
+"engines.dsh": ">=0.1.7-alpha.1 <0.3.0-0 || >=0.3.0-alpha.1 <0.3.1-0 || >=0.4.0-alpha.1 <0.5.0-0"
 ```
 
 `0.1.7` is the floor because 0.1.6 and earlier use the removed `installSection`
-API. The ceiling is the **verified** 0.3.0 line, not all of 0.3.x: 0.3.1 and later
-stay refused until they are checked. Both ends are deliberate — a range wider
-than what was actually tested is worse than no range, because it converts a
-clear refusal into a crash.
+API. The ceilings are the **verified** 0.3.0 and 0.4.0 lines, not every
+0.3.x or 0.5.x release: 0.3.1 (the gap between the 0.3.0 and 0.4.0 lines) and
+0.5.0 and later stay refused until they are checked. Both ends are deliberate —
+a range wider than what was actually tested is worse than no range, because it
+converts a clear refusal into a crash.
 
 The optional `@deepseek-ai/dsh-settings` peer is documented separately for pnpm
-(`>=0.1.7-alpha.1 <0.4.0-0`); the compatibility verdict uses `engines.dsh`.
+(`>=0.1.7-alpha.1 <0.5.0-0`); the compatibility verdict uses `engines.dsh`.
 
 | DSH | accepted | why |
 |---|---|---|
@@ -793,7 +798,9 @@ The optional `@deepseek-ai/dsh-settings` peer is documented separately for pnpm
 | 0.2.2-rc.1 / 0.2.2 | yes | settings, skills, and web-server routes re-checked |
 | 0.3.0-alpha.1 | yes | install, skill switches, a live MCP mount, and both page surfaces verified on a deployment |
 | 0.3.0-rc.1 / 0.3.0 | yes | same 0.3.0 range; accepted without a separate deployment run |
-| ≥ 0.3.1 | no | not yet verified |
+| 0.3.1 | no | gap between the 0.3.0 and 0.4.0 lines; not verified |
+| 0.4.0-alpha.1 | yes | plugin page UI re-checked: tab, detail section, sidebar panel, MCP inventory and HTTP routes verified on the source checkout |
+| ≥ 0.5.0 | no | not yet verified |
 
 ### Verifying on a new DSH
 

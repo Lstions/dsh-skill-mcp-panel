@@ -1,5 +1,6 @@
 /**
- * Offline test for the MANAGEMENT PAGE (`settings.plugins.tab`).
+ * Offline test for the MANAGEMENT PAGE (plugins.tab, plugins.detail.section, main,
+ * and the legacy settings.plugins.tab slot).
  *
  * The page exists because DSH serves durable settings only to a loopback page:
  * `dsh-client-ui-settings` resolves `persistence = ctx.remote.$host.isLoopback
@@ -565,7 +566,9 @@ function makeLocale(active = 'en') {
 {
   const page = await mountPage(makeState())
   const text = allText(page.tree)
-  check('N3 render: the page head is present', text.includes('Skill & MCP management'), true)
+  check('N3 render: the page intro is present', text.includes('Manage nested skill discovery'), true)
+  check('N3 render: the refresh control is present', text.includes('Refresh'), true)
+  check('N3 render: the tab surface leaves the title to the host header', text.includes('Skill & MCP management'), false)
   check('N3 render: the skills section is present', text.includes('Skills'), true)
   check('N3 render: the skill count comes from the host', text.includes('4 skills'), true)
   // Rows live inside collapsed groups by design, so reach one the way a user
@@ -1282,17 +1285,17 @@ function makeLocale(active = 'en') {
   check('the detail component renders without throwing', thrown === undefined, true)
   if (thrown !== undefined) console.log('      threw: ' + String(thrown?.message ?? thrown))
   check('the detail render shows the management section', allText(tree).includes('Skill & MCP management'), true)
+  check('the bundle detail section draws its own top separation', String(tree?.props?.className ?? '').includes('skn_pageDetail'), true)
 
   // 别的插件的详情页不能被我们占位。
   check('another package detail page renders nothing from this plugin', render({ kind: 'bundle', pkg: { name: '@deepseek-ai/dsh-base', rows: [] } }), null)
   // 官方插件详情页的 subject 形状不同：{kind:'item', id}。
   check('an official plugin detail page renders nothing from this plugin', render({ kind: 'item', id: 'some-official-plugin' }), null)
-  // row 详情页（{kind:'row', pkg, row}）属于本包时必须渲染。
-  check(
-    "this plugin's row detail page renders the management section",
-    allText(render({ kind: 'row', pkg: { name: '@lstions/dsh-skill-mcp-panel' }, row: { rowId: 'skill-mcp-panel' } })).includes('Skill & MCP management'),
-    true,
-  )
+  // row 详情页（{kind:'row', pkg, row}）属于本包时必须渲染；宿主仍包着间距容器，
+  // 所以 row 表面不再重复 bundle 详情页的分节边框。
+  const rowTree = render({ kind: 'row', pkg: { name: '@lstions/dsh-skill-mcp-panel' }, row: { rowId: 'skill-mcp-panel' } })
+  check("this plugin's row detail page renders the management section", allText(rowTree).includes('Skill & MCP management'), true)
+  check('the row detail section leaves spacing to the host wrapper', String(rowTree?.props?.className ?? '').includes('skn_pageDetail'), false)
   // 没有 subject（某些宿主路径不传）时也不能崩，按本插件处理。
   check('a detail render without a subject does not throw', allText(render(undefined)).includes('Skill & MCP management'), true)
 }

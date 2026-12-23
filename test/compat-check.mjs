@@ -97,9 +97,16 @@ check('evaluatePluginCompatibility is exported', typeof evaluatePluginCompatibil
 // 0.3.0-rc.1 与 0.3.0 由同一段范围覆盖，按维护者决定纳入支持；它们与
 // 0.3.0-alpha.1 只差同一 minor 线的后续发布，但没有单独在 rc.1 部署上跑过，
 // 所以与已在部署上逐项核对的版本分开记录。
-const SUPPORTED = ['0.1.7-alpha.1', '0.1.7-rc.2', '0.2.0-rc.1', '0.2.2-rc.1', '0.2.2', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0']
-// 已知不支持：0.1.6 及更早用的是 installSection（0.1.7 已移除）；0.3.1 及以后尚未验证。
-const UNSUPPORTED = ['0.1.6-alpha.2', '0.3.1']
+// 0.4.0-alpha.1（2026-12-23 在真实部署上逐项核对）：
+//   engines.dsh 扩到 0.4.0 线；插件页改版后 plugins.tab / plugins.detail.section /
+//   main / sidebar.panellist 仍由宿主声明，旧 settings.plugins.tab 保留给旧宿主。
+//   plugins.detail.section 不再由宿主包间距容器，改由条目自己画分节间距；
+//   Host 控件与标签的圆角/色调 tokens 更新，警告色 token 改为
+//   --dsw-alias-state-warn-primary（旧 --dsw-alias-state-warning-primary 已不存在）。
+const SUPPORTED = ['0.1.7-alpha.1', '0.1.7-rc.2', '0.2.0-rc.1', '0.2.2-rc.1', '0.2.2', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0', '0.4.0-alpha.1']
+// 已知不支持：0.1.6 及更早用的是 installSection（0.1.7 已移除）；
+// 0.3.1 是 0.3.0 与 0.4.0 之间的空档、0.5.0 及以后尚未验证。
+const UNSUPPORTED = ['0.1.6-alpha.2', '0.3.1', '0.5.0']
 
 for (const runtime of SUPPORTED) {
   const issue = evaluatePluginCompatibility(manifest, {}, runtime)
