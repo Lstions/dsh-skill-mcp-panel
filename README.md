@@ -820,4 +820,4 @@ verified list disagree.
 
 ## License
 
-MIT
+[MIT + NO CLAUDE](./LICENSE) — standard MIT with an additional clause prohibiting use by or for Claude or Anthropic. See [LICENSE](./LICENSE).
