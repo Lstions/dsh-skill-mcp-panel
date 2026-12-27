@@ -109,6 +109,30 @@ checkTrue(
   'the stylesheet carries the detail-section surface spacing',
   styleTags[0].textContent.includes('.skn_pageDetail'),
 )
+checkTrue(
+  'the detail conflict link aligns flush left with its hint',
+  styleTags[0].textContent.includes('align-items:flex-start') && styleTags[0].textContent.includes('.skn_detailConflict .skn_linkButton{padding-left:0}'),
+)
+checkTrue(
+  'the custom checkbox draws an 18px token-styled box',
+  styleTags[0].textContent.includes('.skn_checkBox{position:relative;display:inline-flex') && styleTags[0].textContent.includes('width:18px;height:18px') && styleTags[0].textContent.includes('border:1.5px solid color-mix(in srgb,var(--dsw-alias-label-primary) 46%,transparent)') && styleTags[0].textContent.includes('background:var(--dsw-alias-brand-primary)'),
+)
+checkTrue(
+  'the native checkbox input covers the hit label invisibly',
+  styleTags[0].textContent.includes('.skn_checkHit .skn_rowCheck,.skn_checkHit .skn_selectAll,.skn_compactSelectAll .skn_selectAll{position:absolute;inset:0;width:100%;height:100%') && styleTags[0].textContent.includes('opacity:0'),
+)
+checkTrue(
+  'the compact text hides without hiding the visual box',
+  styleTags[0].textContent.includes('.skn_compactSelectAll > span:not(.skn_checkBox){display:none}'),
+)
+checkTrue(
+  'narrow coarse rows tighten padding for six visible rows',
+  styleTags[0].textContent.includes('.skn_skillTable tbody tr.skn_skillRow{padding:8px 4px}'),
+)
+checkFalse(
+  'the old native checkbox sizing rules are gone',
+  /.skn_rowCheck,[^{]*\.skn_selectAll\{width:/.test(styleTags[0].textContent) || styleTags[0].textContent.includes('.skn_checkHit .skn_rowCheck,.skn_checkHit .skn_selectAll{width:24px'),
+)
 
 // ── 4. the one surface registers into the one slot the host offers ───────
 const registrations = []

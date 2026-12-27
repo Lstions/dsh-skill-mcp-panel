@@ -49,6 +49,8 @@
     "LICENSE"
   ],
   "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "check:client": "node scripts/build-client.mjs --check",
     "test": "node test/all.mjs",
     "test:tree": "node test/realtree.mjs"
   },
@@ -79,5 +81,8 @@
   "publishConfig": {
     "access": "public",
     "tag": "latest"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }
