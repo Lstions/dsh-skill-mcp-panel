@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180" font-family="PingFang SC, Microsoft YaHei, system-ui, sans-serif">
+  <rect width="1600" height="1180" fill="#e9ecf1"/>
+  <text x="32" y="42" font-size="20" font-weight="600" fill="#0f1115">技能页新概念 · 共享组件与设置模式（A/B 共用；PM 决策对齐）</text>
+  <text x="32" y="66" font-size="12" fill="#61666b">左：设置全页模式（齿轮打开 / 隐藏插件内 tabs 与子导航 / 返回记忆来源页）；右：行状态、通知撤销、批量确认、冲突预览、390 移动端。</text>
+  <!-- ============ LEFT: settings mode ============ -->
+  <rect x="32" y="86" width="768" height="1070" rx="16" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="52" y="104" width="86" height="30" rx="10" fill="#ffffff" stroke="#d9dde3"/><text x="68" y="124" font-size="12" fill="#0f1115">← 返回技能</text>
+  <text x="154" y="126" font-size="20" font-weight="600" fill="#0f1115">来源与设置</text>
+  <circle cx="666" cy="116" r="4" fill="#f59e0b"/><text x="678" y="120" font-size="11" fill="#61666b">草稿已保留</text>
+  <text x="52" y="154" font-size="11" fill="#61666b">设置模式：页头 [⚙ 来源与设置] 打开（设置页隐藏该按钮）；隐藏本组件页面 tabs 与子导航（宿主外层 tab 保留）；← 返回技能 / ← 返回 MCP 回进入前页面。</text>
+  <!-- health card -->
+  <rect x="52" y="170" width="728" height="110" rx="12" fill="#f7f9fc" stroke="#d9dde3"/>
+  <text x="68" y="194" font-size="13" font-weight="600" fill="#0f1115">健康检查</text>
+  <rect x="68" y="206" width="660" height="60" rx="10" fill="#fdeeee" stroke="#e7a9a9"/>
+  <text x="82" y="228" font-size="12" font-weight="500" fill="#8f1c1c">技能文件无法读取，已跳过（1 项）</text>
+  <text x="82" y="246" font-size="10" font-family="monospace" fill="#61666b">/home/bcat/.hermes/skills/openclaw-imports/self-improving/SKILL.md</text>
+  <rect x="538" y="220" width="78" height="26" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="550" y="237" font-size="11" fill="#0f1115">原始信息 ▸</text>
+  <rect x="622" y="220" width="88" height="26" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="634" y="237" font-size="11" fill="#0f1115">复制路径</text>
+  <!-- source editor -->
+  <rect x="52" y="292" width="728" height="272" rx="12" fill="#ffffff" stroke="#d9dde3"/>
+  <text x="68" y="316" font-size="13" font-weight="600" fill="#0f1115">来源目录</text>
+  <text x="68" y="334" font-size="11" fill="#61666b">顺序决定同名冲突胜者；用 ↑ ↓ 调整、移除、添加；至少保留 1 项；保存前校验绝对路径（/ 或 X:/）与重复。</text>
+  <g font-size="11">
+  <rect x="68" y="346" width="696" height="36" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="80" y="368" font-size="12" fill="#81858c">⋮⋮</text><text x="104" y="368" font-size="11" font-family="monospace" fill="#0f1115">/home/bcat/.hermes/skills</text><rect x="424" y="354" width="72" height="20" rx="10" fill="#e8f7ee" stroke="#a6dcb9"/><text x="434" y="368" font-size="10" fill="#145a31">200 技能</text><text x="528" y="368" font-size="11" fill="#61666b">存在</text><text x="666" y="368" font-size="12" fill="#61666b">↑  ↓  ✕</text>
+  <rect x="68" y="388" width="696" height="36" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="80" y="410" font-size="12" fill="#81858c">⋮⋮</text><text x="104" y="410" font-size="11" font-family="monospace" fill="#0f1115">…/.sandbox/fixtures/skills-a</text><rect x="424" y="396" width="60" height="20" rx="10" fill="#e8f7ee" stroke="#a6dcb9"/><text x="434" y="410" font-size="10" fill="#145a31">2 技能</text><text x="528" y="410" font-size="11" fill="#61666b">存在</text><text x="666" y="410" font-size="12" fill="#61666b">↑  ↓  ✕</text>
+  <rect x="68" y="430" width="696" height="36" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="80" y="452" font-size="12" fill="#81858c">⋮⋮</text><text x="104" y="452" font-size="11" font-family="monospace" fill="#0f1115">…/.sandbox/fixtures/skills-b</text><rect x="424" y="438" width="60" height="20" rx="10" fill="#e8f7ee" stroke="#a6dcb9"/><text x="434" y="452" font-size="10" fill="#145a31">2 技能</text><text x="528" y="452" font-size="11" fill="#61666b">存在</text><text x="666" y="452" font-size="12" fill="#61666b">↑  ↓  ✕</text>
+  </g>
+  <rect x="68" y="474" width="460" height="28" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="82" y="493" font-size="11" font-family="monospace" fill="#81858c">/绝对路径/到/skills</text><rect x="536" y="474" width="72" height="28" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="548" y="493" font-size="11" fill="#0f1115">添加</text><text x="620" y="493" font-size="10" fill="#81858c">非空 / 绝对路径 / 去尾斜杠查重</text>
+  <rect x="68" y="514" width="696" height="36" rx="8" fill="#fdf7ea" stroke="#f2d7a8"/><text x="82" y="537" font-size="11" fill="#7a4a12">● 未保存的修改（草稿留在 store；离开设置/切页保留并提示「已保留」；刷新丢失；beforeunload 守卫）</text>
+  <rect x="540" y="516" width="120" height="30" rx="9" fill="#0f1115"/><text x="554" y="536" font-size="10.5" fill="#ffffff" font-weight="500">保存来源目录</text>
+  <rect x="670" y="516" width="92" height="30" rx="9" fill="#ffffff" stroke="#d9dde3"/><text x="692" y="536" font-size="11" fill="#0f1115">取消</text>
+  <!-- conflict policy + discovery rules -->
+  <rect x="52" y="576" width="728" height="250" rx="12" fill="#ffffff" stroke="#d9dde3"/>
+  <text x="68" y="600" font-size="13" font-weight="600" fill="#0f1115">发现规则 · 同名冲突 · 高级选项</text>
+  <text x="68" y="626" font-size="11" fill="#61666b">最大深度</text><rect x="180" y="612" width="120" height="30" rx="9" fill="#ffffff" stroke="#d9dde3"/><text x="192" y="632" font-size="11" fill="#0f1115">4</text>
+  <text x="68" y="662" font-size="11" fill="#61666b">同名冲突策略</text><rect x="180" y="648" width="260" height="30" rx="9" fill="#ffffff" stroke="#d9dde3"/><text x="192" y="668" font-size="11" fill="#0f1115">先到先得（先出现的文件获胜）▾</text><text x="460" y="668" font-size="10" fill="#61666b">查看 1 处同名冲突</text>
+  <rect x="322" y="706" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/><text x="344" y="718" font-size="11" fill="#61666b">包含隐藏目录（如 .archive）</text>
+  <rect x="500" y="706" width="14" height="14" rx="3" fill="#0f1115"/><path d="M503 713l3 3 5-6" stroke="#ffffff" stroke-width="1.5" fill="none"/><text x="522" y="718" font-size="11" fill="#61666b">包含来源目录平铺技能文件</text>
+  <text x="68" y="696" font-size="10" fill="#61666b">简单字段：最大值/复选仅值变化即写；数字仅值变化且 blur/Enter 才写；不整体回滚。</text>
+  <rect x="68" y="732" width="696" height="34" rx="8" fill="#f7f9fc" stroke="#d9dde3"/><text x="82" y="754" font-size="11" fill="#61666b">▸ 高级（默认折叠）：watch / watchDebounceMs · providerName · rank · writeAccess；恢复默认仅除 roots 外 9 个可 unset 字段显式显示</text>
+  <text x="68" y="792" font-size="10" fill="#81858c">写回规则：下拉/复选仅值变化时立即写；文本/数字仅值变化且 blur/Enter 提交；未修改字段失焦/聚焦 0 次 /apply；来源目录仅「保存来源目录」写（一次 config.set roots，取消还原）。</text>
+  <!-- page entry -->
+  <rect x="52" y="838" width="728" height="88" rx="12" fill="#ffffff" stroke="#d9dde3"/>
+  <text x="68" y="862" font-size="13" font-weight="600" fill="#0f1115">页面入口</text>
+  <text x="68" y="886" font-size="11" fill="#61666b">入口位置</text><rect x="160" y="872" width="240" height="30" rx="9" fill="#ffffff" stroke="#d9dde3"/><text x="172" y="892" font-size="11" fill="#0f1115">侧边栏 + 插件页（推荐）▾</text>
+  <text x="420" y="892" font-size="10" fill="#61666b">页面入口只在此处（不在技能/冲突/MCP 页脚重复）；切换立即写；[⚙ 来源与设置] 在所有表面可用，无需兜底卡</text>
+  <text x="52" y="952" font-size="10" fill="#81858c">未保存草稿：设置按钮圆点 + aria-label；离开设置/切页保留并提示「来源目录的修改尚未保存，已为你保留。」；刷新丢失；beforeunload 守卫；保存成功焦点留保存按钮（aria-disabled 非 disabled）；成功通知「来源目录已保存」+[撤销]（恢复旧 roots，与冲突换源共享 roots 一层撤销）。</text>
+  <rect x="52" y="972" width="728" height="160" rx="12" fill="#f7f9fc" stroke="#d9dde3"/>
+  <text x="68" y="996" font-size="12" font-weight="600" fill="#0f1115">设置模式说明（不是第三子视图 / 不做第三顶栏）</text>
+  <text x="68" y="1018" font-size="11" fill="#3f4a5a">· Skills 子导航只剩 技能清单 | 冲突(n)；页头 [⚙ 来源与设置] 按钮进入全页模式（设置页隐藏该按钮自身）。</text>
+  <text x="68" y="1038" font-size="11" fill="#3f4a5a">· 从技能/冲突/MCP 页进入；← 返回技能 / ← 返回 MCP 回到进入前页面（记忆来源页）；返回后焦点回来源与设置按钮；页脚无入口卡。</text>
+  <text x="68" y="1058" font-size="11" fill="#3f4a5a">· 区块顺序：健康检查（含 MCP 清单错误；无问题显示未发现问题）→ 来源目录 → 发现规则 → 同名冲突 → 页面入口 → 高级折叠；错误本地化标题+原始信息折叠+复制路径；未知格式回退通用标题+原文。</text>
+  <text x="68" y="1078" font-size="11" fill="#3f4a5a">· 来源目录：↑↓/移除/添加 + 保存/取消 + 校验（非空、绝对路径 / 或 X:/、去尾斜杠查重、至少 1 项）；draft 留 store；服务器变更提示重新载入/保留我的修改。</text>
+  <text x="68" y="1098" font-size="11" fill="#3f4a5a">· 设置页遵循亮/暗主题、Host tokens、390 单列、保存/取消/返回焦点规则；未改值失焦 0 次 /apply；聚焦/复选/文本失焦不写。</text>
+
+  <!-- ============ RIGHT: shared components ============ -->
+  <!-- row states -->
+  <rect x="824" y="86" width="744" height="238" rx="12" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="840" y="110" font-size="13" font-weight="600" fill="#0f1115">行状态与行内展开（技能清单）</text>
+  <text x="840" y="128" font-size="10" fill="#81858c">原生 table 行：复选(44) | 名称按钮+同名冲突 chip+2 行描述 | 状态 | 来源短标签+分类第二行 | 开关(44)。状态：已启用 / 已关闭 / 关闭未生效。</text>
+  <!-- state 1 -->
+  <rect x="840" y="138" width="712" height="44" rx="8" fill="#ffffff" stroke="#eef0f3"/>
+  <rect x="852" y="154" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/>
+  <text x="880" y="156" font-size="12" font-weight="600" fill="#0f1115">xag-tita</text><rect x="952" y="144" width="48" height="18" rx="9" fill="#e8f7ee" stroke="#a6dcb9"/><text x="960" y="157" font-size="10" fill="#145a31">已启用</text>
+  <text x="880" y="172" font-size="10" fill="#61666b">读写极飞 Tita… · 来源 .hermes/skills · 分类 xag</text>
+  <rect x="1492" y="150" width="36" height="20" rx="10" fill="#0f1115"/><circle cx="1518" cy="160" r="8" fill="#ffffff"/>
+  <!-- state 2 conflict + disabled -->
+  <rect x="840" y="188" width="712" height="44" rx="8" fill="#ffffff" stroke="#eef0f3"/>
+  <rect x="852" y="204" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/>
+  <text x="880" y="206" font-size="12" font-weight="600" fill="#0f1115">sandbox-conflict-demo</text><rect x="1042" y="194" width="48" height="18" rx="9" fill="#f5f6f7" stroke="#d9dde3"/><text x="1050" y="207" font-size="10" fill="#61666b">已关闭</text><rect x="1096" y="194" width="66" height="18" rx="9" fill="#fdf1e3" stroke="#f2b36b"/><text x="1104" y="207" font-size="10" fill="#7a4a12">同名冲突</text>
+  <text x="880" y="222" font-size="10" fill="#61666b">同名冲突=非交互徽章（任何冲突行）；点击名称按钮展开详情，详情给 [查看冲突] 进冲突子页高亮；开关 checked=false</text>
+  <rect x="1492" y="200" width="36" height="20" rx="10" fill="#c9ced6" stroke="#bfc4ca"/><circle cx="1502" cy="210" r="8" fill="#ffffff"/>
+  <!-- state 3 ineffective -->
+  <rect x="840" y="238" width="712" height="44" rx="8" fill="#ffffff" stroke="#eef0f3"/>
+  <rect x="852" y="254" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/>
+  <text x="880" y="256" font-size="12" font-weight="600" fill="#0f1115">delta</text><rect x="924" y="244" width="66" height="18" rx="9" fill="#fdf1e3" stroke="#f2b36b"/><text x="932" y="257" font-size="10" fill="#7a4a12">关闭未生效</text>
+  <text x="880" y="272" font-size="10" fill="#61666b">行内无说明行；解释只在展开详情：仍由 skill-filesystem 提供。该技能由更近的注册表层提供，本插件无法关闭它。开关可操作，点击=取消关闭记录→已启用；aria-label「取消关闭“delta”」</text>
+  <rect x="1492" y="250" width="36" height="20" rx="10" fill="#c9ced6" stroke="#bfc4ca"/><circle cx="1502" cy="260" r="8" fill="#ffffff"/>
+  <!-- expanded detail -->
+  <rect x="840" y="288" width="712" height="26" rx="6" fill="#f7f9fc"/>
+  <text x="852" y="305" font-size="10" fill="#61666b">▸ 展开详情 tr.skn-detail-row&gt;td[colspan=5]（仅展开时渲染）：路径 /home/bcat/.hermes/skills/xag/xag-tita/SKILL.md [复制路径] [复制技能名] · 来源目录 /home/bcat/.hermes/skills · 分类 xag · 提供方 nested-filesystem · 优先级 300（次要）· 模型/用户可调用 是/是 · 同名冲突：共 K 个文件，当前生效此文件 [查看冲突] · 关闭未生效解释</text>
+  <!-- notification + bulk confirm -->
+  <rect x="824" y="336" width="744" height="178" rx="12" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="840" y="360" font-size="13" font-weight="600" fill="#0f1115">通知条 / 撤销 / 批量栏 / 关闭确认</text>
+  <rect x="840" y="372" width="712" height="36" rx="10" fill="#e8f7ee" stroke="#a6dcb9"/>
+  <text x="852" y="395" font-size="11" fill="#145a31" font-weight="500">✓ 已关闭「xag-tita」</text><text x="1030" y="395" font-size="10" fill="#3b5b48">sticky 内容顶部 · 不自动消失 · 一层撤销共享（单条/批量/roots：含冲突换源+来源目录保存）</text>
+  <rect x="1440" y="378" width="52" height="24" rx="8" fill="#ffffff" stroke="#a6dcb9"/><text x="1454" y="394" font-size="11" fill="#145a31">撤销</text><rect x="1500" y="378" width="28" height="24" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="1510" y="394" font-size="11" fill="#61666b">×</text>
+  <rect x="840" y="418" width="344" height="36" rx="10" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="852" y="441" font-size="11" font-weight="500" fill="#0f1115">已选 12 / 当前筛选 206</text><text x="960" y="441" font-size="10" fill="#61666b">启用所选（12）（无确认） · 关闭所选（12）（→确认） · 清除选择 · 位于工具条与表格之间</text>
+  <rect x="840" y="462" width="712" height="42" rx="10" fill="#fdf7ea" stroke="#f2d7a8"/>
+  <text x="852" y="480" font-size="11" font-weight="500" fill="#7a4a12">关闭所选 12 个技能？2 个已是关闭状态，将跳过。不改 SKILL.md 可撤销</text>
+  <text x="852" y="496" font-size="10" fill="#61666b">同位置 inline 确认条（不是 modal，非底部）；默认焦点「取消」；Enter 不默认确认；Esc 取消回焦关闭所选；pending aria-disabled（不丢焦点）；确认后清空选择、焦点移通知条撤销</text>
+  <rect x="1396" y="470" width="72" height="28" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="1412" y="489" font-size="11" fill="#0f1115">取消</text><rect x="1476" y="470" width="72" height="28" rx="8" fill="#0f1115"/><text x="1484" y="489" font-size="9.5" fill="#ffffff">确认关闭 12 个</text>
+  <!-- conflict preview -->
+  <rect x="824" y="528" width="744" height="248" rx="12" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="840" y="552" font-size="13" font-weight="600" fill="#0f1115">冲突卡片与「改用此文件」预览</text>
+  <rect x="840" y="564" width="712" height="200" rx="10" fill="#ffffff" stroke="#d9dde3"/>
+  <text x="854" y="586" font-size="13" font-weight="600" fill="#0f1115">sandbox-conflict-demo</text><rect x="1042" y="572" width="66" height="18" rx="9" fill="#fdf1e3" stroke="#f2b36b"/><text x="1050" y="585" font-size="10" fill="#7a4a12">同名冲突</text>
+  <text x="854" y="606" font-size="11" fill="#61666b">当前策略：先出现的文件获胜。仅可解（resolvable + first-wins + 本插件 provider + 同 rank + root 有效）才显示「改用此文件」；不可解只解释+打开设置。</text>
+  <rect x="854" y="616" width="44" height="18" rx="9" fill="#e8f7ee" stroke="#a6dcb9"/><text x="862" y="629" font-size="10" fill="#145a31">生效</text><text x="906" y="629" font-size="10" font-family="monospace" fill="#61666b">…/fixtures/skills-a/sandbox-conflict-demo/SKILL.md · nested-filesystem</text>
+  <rect x="854" y="640" width="54" height="18" rx="9" fill="#f5f6f7" stroke="#d9dde3"/><text x="862" y="653" font-size="10" fill="#61666b">被覆盖</text><text x="916" y="653" font-size="10" font-family="monospace" fill="#61666b">…/fixtures/skills-b/sandbox-conflict-demo/SKILL.md</text><rect x="1310" y="638" width="110" height="24" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="1322" y="654" font-size="10" fill="#0f1115">改用此文件</text>
+  <rect x="854" y="670" width="684" height="104" rx="8" fill="#f7f9fc" stroke="#d9dde3"/>
+  <text x="866" y="690" font-size="11" font-weight="600" fill="#1c4fa8">改用「fixtures-b」的文件？将把来源目录 fixtures-b 移到第 1 位（当前第 3 位）；该顺序对所有同名技能生效。</text>
+  <text x="866" y="708" font-size="10" fill="#3f4a5a">调整后，由 fixtures-b/…/sandbox-conflict-demo/SKILL.md 生效（本插件 nested-filesystem）。</text>
+  <text x="866" y="724" font-size="10" fill="#3f4a5a">还会改变其他 K 处同名冲突的结果：…（无则「不会影响其他同名冲突。」）；全局顺序提示：fixtures-b → hermes → fixtures-a。</text>
+  <text x="866" y="742" font-size="10" fill="#61666b">默认焦点「取消」；Esc 取消回焦「改用此文件」；预览打开期间锁定其他预览；确认→1 次 config.set roots；成功通知「已将 fixtures-b 移到最前」+撤销；失败保留预览+内联错误+焦点错误行。</text>
+  <rect x="1310" y="744" width="72" height="26" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="1326" y="761" font-size="10" fill="#0f1115">取消</text><rect x="1390" y="744" width="82" height="26" rx="8" fill="#0f1115"/><text x="1402" y="761" font-size="10" fill="#ffffff">确认调整</text>
+  <!-- mobile 390 -->
+  <rect x="824" y="792" width="744" height="342" rx="12" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="840" y="816" font-size="13" font-weight="600" fill="#0f1115">390px 移动端（同一概念 A 的紧凑变体）</text>
+  <rect x="840" y="828" width="232" height="286" rx="22" fill="#ffffff" stroke="#bfc4ca" stroke-width="2"/>
+  <text x="856" y="858" font-size="13" font-weight="600" fill="#0f1115">技能</text><rect x="1016" y="842" width="42" height="26" rx="8" fill="#ffffff" stroke="#d9dde3"/><text x="1028" y="859" font-size="12" fill="#61666b">⚙</text>
+  <rect x="852" y="872" width="208" height="26" rx="8" fill="#f7f9fc" stroke="#d9dde3"/><text x="862" y="890" font-size="8.5" fill="#61666b">全部 206 · 已启用 205 · 已关闭 1 · 未生效 0</text>
+  <rect x="852" y="904" width="208" height="30" rx="9" fill="#ffffff" stroke="#9fb2cf"/><text x="862" y="924" font-size="10" fill="#61666b">🔍 搜索名称、描述、分类…</text>
+  <text x="860" y="951" font-size="8" fill="#61666b">⚠ 1 处同名冲突   ⚠ 1 个技能文件无法读取（告警 chip 在健康摘要条内，仅&gt;0）</text>
+  <rect x="852" y="968" width="208" height="50" rx="9" fill="#ffffff" stroke="#eef0f3"/><rect x="860" y="982" width="12" height="12" rx="3" fill="#ffffff" stroke="#bfc4ca"/><text x="880" y="982" font-size="10" font-weight="600" fill="#0f1115">xag-tita</text><rect x="928" y="972" width="40" height="15" rx="8" fill="#e8f7ee" stroke="#a6dcb9"/><text x="934" y="983" font-size="8" fill="#145a31">已启用</text><text x="880" y="998" font-size="8" fill="#61666b">读写极飞 Tita…</text><text x="880" y="1010" font-size="8" fill="#61666b">分类 xag（来源/分类在卡片隐藏，详情可见）</text><rect x="1018" y="982" width="32" height="18" rx="9" fill="#0f1115"/><circle cx="1040" cy="991" r="7" fill="#ffffff"/>
+  <rect x="852" y="1022" width="208" height="50" rx="9" fill="#ffffff" stroke="#eef0f3"/><rect x="860" y="1036" width="12" height="12" rx="3" fill="#ffffff" stroke="#bfc4ca"/><text x="880" y="1036" font-size="10" font-weight="600" fill="#0f1115">sandbox-conflict-demo</text><rect x="968" y="1026" width="44" height="15" rx="8" fill="#fdf1e3" stroke="#f2b36b"/><text x="974" y="1037" font-size="8" fill="#7a4a12">同名冲突</text><text x="880" y="1052" font-size="8" fill="#61666b">Sandbox fixture…</text><text x="880" y="1064" font-size="8" fill="#61666b">（已关闭；同名冲突 chip 在名称旁）</text><rect x="1018" y="1036" width="32" height="18" rx="9" fill="#0f1115"/><circle cx="1040" cy="1045" r="7" fill="#ffffff"/>
+  <rect x="852" y="1080" width="208" height="24" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="862" y="1096" font-size="8.5" fill="#0f1115">已选 1 / 当前筛选 206  [启用] [关闭] [清除]</text>
+  <text x="1092" y="852" font-size="11" font-weight="600" fill="#0f1115">390 规则</text>
+  <text x="1092" y="874" font-size="10" fill="#3f4a5a">· ≤500 容器卡片式行：复选行首 | 第一行 名称+状态+开关 | 第二行 描述 2 行；来源/分类隐藏仅详情可见；命中 ≥44。</text>
+  <text x="1092" y="896" font-size="10" fill="#3f4a5a">· 状态分段在健康摘要条内横向滚动（仍 1 个 Tab stop）；工具条=搜索+分类/来源下拉（换行）；清除筛选激活时显示。</text>
+  <text x="1092" y="918" font-size="10" fill="#3f4a5a">· 批量栏 fixed bottom + safe-area（桌面位于工具条与表格之间）；确认条同位置替换；通知条 sticky 顶部。</text>
+  <text x="1092" y="940" font-size="10" fill="#3f4a5a">· 无横向溢出（docSW = 390）；亮/暗主题正常；仅 Host alias tokens。</text>
+  <text x="1092" y="962" font-size="10" fill="#3f4a5a">· 设置页单列；来源目录路径可换行；返回技能/返回 MCP 文案随来源页；目标 ≥44。</text>
+  <text x="1092" y="984" font-size="10" fill="#3f4a5a">· 行开关视觉 36×20、命中 44×44；四选择器/按钮命中 ≥44；每行 3 个 Tab 停靠。</text>
+  <text x="1092" y="1006" font-size="10" fill="#3f4a5a">· 亮/暗主题由 Host body[data-ds-dark-theme] 翻转；仅 alias tokens。</text>
+  <!-- footer note -->
+  <text x="840" y="1136" font-size="10" fill="#61666b">批量结果（spec §4.4）：refused=失败留选；applied+ok=false 未生效计入已处理、移出选择、可撤销（取消关闭记录）。</text>
+  <text x="840" y="1150" font-size="10" fill="#61666b">通知：关闭类 resultPartialIneffective→resultPartial→resultIneffective→resultOk；启用 resultEnabled(ok)/resultPartialEnabled(warn，已启用…，不得出现已关闭)；详见 §2.2/§6。</text>
+  <text x="840" y="1168" font-size="10" fill="#81858c">注：SVG 为设计示意（颜色为宿主语义近色），实现以 Host tokens 为准；详见 docs/design/skills-page-concepts.md。</text>
+</svg>

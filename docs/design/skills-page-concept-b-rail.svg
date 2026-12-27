@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" font-family="PingFang SC, Microsoft YaHei, system-ui, sans-serif">
+  <rect width="1600" height="1060" fill="#e9ecf1"/>
+  <text x="32" y="42" font-size="20" font-weight="600" fill="#0f1115">技能页新概念 B · 左栏智能视图 + 列表工作台（备选对照，未采纳为默认）</text>
+  <text x="32" y="66" font-size="12" fill="#61666b">对照用：分类/来源成为左栏导航维度，右侧仍是平铺库存；960px tab 列宽紧张、390 需折叠为筛选抽屉，复杂度高。</text>
+  <rect x="0" y="0" width="280" height="1060" fill="#f3f4f6"/>
+  <text x="28" y="40" font-size="12" fill="#61666b">DSH 宿主侧栏（仅示意）</text>
+  <rect x="24" y="64" width="232" height="34" rx="8" fill="#eef1f5"/><text x="40" y="86" font-size="13" font-weight="500" fill="#0f1115">技能与 MCP</text>
+  <!-- page -->
+  <rect x="300" y="0" width="1120" height="1060" fill="#ffffff"/>
+  <!-- header -->
+  <text x="324" y="48" font-size="20" font-weight="600" fill="#0f1115">技能与 MCP 管理</text>
+  <text x="324" y="70" font-size="11" fill="#61666b">查看来源与状态，批量整理技能开关。</text>
+  <rect x="1210" y="26" width="56" height="30" rx="10" fill="#ffffff" stroke="#d9dde3"/><text x="1226" y="46" font-size="11" fill="#0f1115">刷新</text>
+  <rect x="1274" y="26" width="114" height="30" rx="10" fill="#ffffff" stroke="#d9dde3"/><text x="1284" y="46" font-size="11" fill="#0f1115">⚙ 来源与设置</text>
+  <!-- primary tabs -->
+  <text x="324" y="104" font-size="14" font-weight="500" fill="#0f1115">技能</text><line x1="324" y1="114" x2="354" y2="114" stroke="#0f1115" stroke-width="2"/>
+  <text x="382" y="104" font-size="14" fill="#61666b">MCP</text><line x1="324" y1="114" x2="1388" y2="114" stroke="#e5e8ec"/>
+  <text x="324" y="138" font-size="12" font-weight="600" fill="#0f1115">技能清单</text><line x1="324" y1="148" x2="374" y2="148" stroke="#0f1115" stroke-width="2"/>
+  <text x="404" y="138" font-size="12" fill="#61666b">冲突</text><rect x="440" y="125" width="20" height="18" rx="9" fill="#fdf1e3" stroke="#f2b36b"/><text x="446" y="138" font-size="10" fill="#7a4a12">1</text>
+  <line x1="324" y1="148" x2="1388" y2="148" stroke="#e5e8ec"/>
+  <!-- rail -->
+  <rect x="324" y="164" width="212" height="820" rx="12" fill="#f7f9fc" stroke="#d9dde3"/>
+  <text x="340" y="188" font-size="11" fill="#61666b" font-weight="600">智能视图</text>
+  <rect x="334" y="198" width="192" height="30" rx="8" fill="#eef4fd" stroke="#b7cbef"/><text x="346" y="218" font-size="12" fill="#0f1115" font-weight="500">全部技能</text><text x="500" y="218" font-size="11" fill="#61666b">206</text>
+  <text x="346" y="246" font-size="12" fill="#61666b">需关注</text><text x="500" y="246" font-size="11" fill="#61666b">2</text>
+  <text x="346" y="270" font-size="12" fill="#61666b">已启用</text><text x="500" y="270" font-size="11" fill="#61666b">205</text>
+  <text x="346" y="294" font-size="12" fill="#61666b">已关闭</text><text x="500" y="294" font-size="11" fill="#61666b">1</text>
+  <text x="346" y="318" font-size="12" fill="#61666b">关闭未生效</text><text x="500" y="318" font-size="11" fill="#61666b">0</text>
+  <text x="346" y="342" font-size="12" fill="#61666b">同名冲突</text><text x="500" y="342" font-size="11" fill="#61666b">1</text>
+  <line x1="340" y1="360" x2="520" y2="360" stroke="#e5e8ec"/>
+  <text x="340" y="382" font-size="11" fill="#61666b" font-weight="600">分类</text>
+  <text x="346" y="404" font-size="12" fill="#61666b">xag</text><text x="500" y="404" font-size="11" fill="#61666b">18</text>
+  <text x="346" y="426" font-size="12" fill="#61666b">(根目录)</text><text x="500" y="426" font-size="11" fill="#61666b">13</text>
+  <text x="346" y="448" font-size="12" fill="#61666b">creative</text><text x="500" y="448" font-size="11" fill="#61666b">7</text>
+  <text x="346" y="470" font-size="12" fill="#61666b">mlops/training</text><text x="500" y="470" font-size="11" fill="#61666b">6</text>
+  <text x="346" y="492" font-size="12" fill="#61666b">.archive（折叠）</text><text x="500" y="492" font-size="11" fill="#61666b">109</text>
+  <text x="346" y="520" font-size="11" fill="#81858c">…其余 22 类（可滚动）</text>
+  <line x1="340" y1="538" x2="520" y2="538" stroke="#e5e8ec"/>
+  <text x="340" y="560" font-size="11" fill="#61666b" font-weight="600">来源</text>
+  <circle cx="349" cy="580" r="3" fill="#22c55e"/><text x="360" y="584" font-size="12" fill="#61666b">hermes</text><text x="500" y="584" font-size="11" fill="#61666b">200</text>
+  <circle cx="349" cy="602" r="3" fill="#22c55e"/><text x="360" y="606" font-size="12" fill="#61666b">fixtures-a</text><text x="500" y="606" font-size="11" fill="#61666b">2</text>
+  <circle cx="349" cy="624" r="3" fill="#22c55e"/><text x="360" y="628" font-size="12" fill="#61666b">fixtures-b</text><text x="500" y="628" font-size="11" fill="#61666b">2</text>
+  <text x="340" y="666" font-size="10" fill="#81858c">（窄容器 &lt;1100：左栏折叠为「视图 chips + 筛选抽屉」）</text>
+  <!-- main area -->
+  <rect x="552" y="172" width="340" height="34" rx="10" fill="#ffffff" stroke="#9fb2cf" stroke-width="1.5"/><text x="566" y="194" font-size="11.5" fill="#61666b">搜索名称、描述、分类、来源或路径</text>
+  <rect x="904" y="172" width="92" height="34" rx="10" fill="#ffffff" stroke="#d9dde3"/><text x="914" y="194" font-size="11" fill="#0f1115">全部分类 ▾</text><rect x="1004" y="172" width="112" height="34" rx="10" fill="#ffffff" stroke="#d9dde3"/><text x="1014" y="194" font-size="11" fill="#0f1115">全部来源 ▾</text>
+  <text x="1128" y="194" font-size="10" fill="#61666b">（清除筛选仅激活时显示）</text>
+  <line x1="552" y1="218" x2="1388" y2="218" stroke="#e5e8ec"/>
+  <rect x="552" y="230" width="836" height="28" fill="#ffffff"/>
+  <rect x="562" y="238" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/>
+  <text x="600" y="249" font-size="11" fill="#61666b">技能（名称 + 描述 + 同名冲突标记）</text>
+  <text x="1120" y="249" font-size="11" fill="#61666b">状态</text>
+  <text x="1240" y="249" font-size="11" fill="#61666b">开关</text>
+  <line x1="552" y1="258" x2="1388" y2="258" stroke="#d9dde3"/>
+  <!-- rows (narrower main) -->
+  <g font-size="12">
+  <rect x="552" y="258" width="836" height="58" fill="#ffffff"/><line x1="552" y1="316" x2="1388" y2="316" stroke="#eef0f3"/>
+  <rect x="562" y="279" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/>
+  <text x="600" y="278" font-size="13" font-weight="600" fill="#0f1115">coordinated-rearchitecture</text>
+  <rect x="820" y="265" width="48" height="18" rx="9" fill="#e8f7ee" stroke="#a6dcb9"/><text x="828" y="278" font-size="10" fill="#145a31">已启用</text><text x="600" y="296" font-size="11" fill="#61666b">统筹式大型重构/架构治理流程：主 agent 只做统筹…</text>
+  <text x="1116" y="286" font-size="11" fill="#61666b">已启用</text><rect x="1318" y="274" width="36" height="20" rx="10" fill="#0f1115"/><circle cx="1344" cy="284" r="8" fill="#ffffff"/>
+  <rect x="552" y="316" width="836" height="58" fill="#ffffff"/><line x1="552" y1="374" x2="1388" y2="374" stroke="#eef0f3"/>
+  <rect x="562" y="337" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/>
+  <text x="600" y="336" font-size="13" font-weight="600" fill="#0f1115">sandbox-conflict-demo</text><rect x="770" y="323" width="66" height="18" rx="9" fill="#fdf1e3" stroke="#f2b36b"/><text x="778" y="336" font-size="10" fill="#7a4a12">同名冲突</text><text x="600" y="354" font-size="11" fill="#61666b">Sandbox fixture skill present in roots A and B…</text><text x="1116" y="344" font-size="11" fill="#61666b">已启用</text><rect x="1318" y="332" width="36" height="20" rx="10" fill="#0f1115"/><circle cx="1344" cy="342" r="8" fill="#ffffff"/>
+  <rect x="552" y="374" width="836" height="58" fill="#eef4fd"/><line x1="552" y1="432" x2="1388" y2="432" stroke="#eef0f3"/>
+  <rect x="562" y="395" width="14" height="14" rx="3" fill="#0f1115"/><path d="M565 402l3 3 5-6" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+  <text x="600" y="394" font-size="13" font-weight="600" fill="#0f1115">xag-tita</text><rect x="660" y="381" width="48" height="18" rx="9" fill="#e8f7ee" stroke="#a6dcb9"/><text x="668" y="394" font-size="10" fill="#145a31">已启用</text><text x="600" y="412" font-size="11" fill="#61666b">读写极飞 Tita（OKR/绩效）目标、KR、周报、季度自评…</text><text x="1116" y="402" font-size="11" fill="#61666b">已启用</text><rect x="1318" y="390" width="36" height="20" rx="10" fill="#0f1115"/><circle cx="1344" cy="400" r="8" fill="#ffffff"/>
+  <rect x="552" y="432" width="836" height="58" fill="#ffffff"/><line x1="552" y1="490" x2="1388" y2="490" stroke="#eef0f3"/>
+  <rect x="562" y="453" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/>
+  <text x="600" y="452" font-size="13" font-weight="600" fill="#0f1115">sandbox-only-a</text><rect x="706" y="439" width="48" height="18" rx="9" fill="#f5f6f7" stroke="#d9dde3"/><text x="714" y="452" font-size="10" fill="#61666b">已关闭</text><text x="600" y="470" font-size="11" fill="#61666b">Sandbox fixture skill present only in root A…</text><text x="1116" y="460" font-size="11" fill="#61666b">已关闭</text><rect x="1318" y="448" width="36" height="20" rx="10" fill="#c9ced6" stroke="#bfc4ca"/><circle cx="1328" cy="458" r="8" fill="#ffffff"/>
+  <rect x="552" y="490" width="836" height="58" fill="#ffffff"/><line x1="552" y1="548" x2="1388" y2="548" stroke="#eef0f3"/>
+  <rect x="562" y="511" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/>
+  <text x="600" y="510" font-size="13" font-weight="600" fill="#0f1115">delta</text><rect x="642" y="497" width="66" height="18" rx="9" fill="#fdf1e3" stroke="#f2b36b"/><text x="650" y="510" font-size="10" fill="#7a4a12">关闭未生效</text><text x="600" y="528" font-size="11" fill="#61666b">（关闭未生效；行内无说明行，解释在展开详情）</text><text x="1116" y="518" font-size="11" fill="#7a4a12">关闭未生效</text><rect x="1318" y="506" width="36" height="20" rx="10" fill="#c9ced6" stroke="#bfc4ca"/><circle cx="1328" cy="516" r="8" fill="#ffffff"/>
+  <rect x="552" y="548" width="836" height="58" fill="#ffffff"/><line x1="552" y1="606" x2="1388" y2="606" stroke="#eef0f3"/>
+  <rect x="562" y="569" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/><text x="600" y="568" font-size="13" font-weight="600" fill="#0f1115">dsh-wss-reconnect-diagnosis</text><rect x="834" y="555" width="48" height="18" rx="9" fill="#e8f7ee" stroke="#a6dcb9"/><text x="842" y="568" font-size="10" fill="#145a31">已启用</text><text x="600" y="586" font-size="11" fill="#61666b">Diagnose frequent wss reconnects in the DSH Web GUI…</text><text x="1116" y="576" font-size="11" fill="#61666b">已启用</text><rect x="1318" y="564" width="36" height="20" rx="10" fill="#0f1115"/><circle cx="1344" cy="574" r="8" fill="#ffffff"/>
+  <rect x="552" y="606" width="836" height="58" fill="#ffffff"/><line x1="552" y1="664" x2="1388" y2="664" stroke="#eef0f3"/>
+  <rect x="562" y="627" width="14" height="14" rx="3" fill="#ffffff" stroke="#bfc4ca"/><text x="600" y="626" font-size="13" font-weight="600" fill="#0f1115">gnss-public-data</text><rect x="722" y="613" width="48" height="18" rx="9" fill="#e8f7ee" stroke="#a6dcb9"/><text x="730" y="626" font-size="10" fill="#145a31">已启用</text><text x="600" y="644" font-size="11" fill="#61666b">获取公开 GNSS 数据与 UM982 板卡直采：武大 IGS 镜像…</text><text x="1116" y="634" font-size="11" fill="#61666b">已启用</text><rect x="1318" y="622" width="36" height="20" rx="10" fill="#0f1115"/><circle cx="1344" cy="632" r="8" fill="#ffffff"/>
+  </g>
+  <!-- footer / bulk / rail note -->
+  <text x="552" y="690" font-size="11" fill="#61666b">已显示 50 / 匹配 206 条</text><rect x="790" y="670" width="160" height="28" rx="9" fill="#ffffff" stroke="#d9dde3"/><text x="808" y="689" font-size="11" fill="#0f1115">显示更多（剩余 156）</text>
+  <rect x="552" y="720" width="836" height="48" rx="12" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="566" y="734" width="14" height="14" rx="3" fill="#0f1115"/><text x="580" y="748" font-size="11.5" font-weight="500" fill="#0f1115">已选 12 / 当前筛选 206</text>
+  <rect x="1094" y="728" width="104" height="30" rx="9" fill="#ffffff" stroke="#d9dde3"/><text x="1108" y="748" font-size="10.5" fill="#0f1115">启用所选（12）</text>
+  <rect x="1206" y="728" width="104" height="30" rx="9" fill="#ffffff" stroke="#d98a8a"/><text x="1218" y="748" font-size="10.5" fill="#8f1c1c">关闭所选（12）</text>
+  <rect x="1308" y="728" width="56" height="30" rx="9" fill="transparent"/><text x="1316" y="748" font-size="10.5" fill="#61666b">清除选择</text>
+  <rect x="324" y="802" width="1064" height="74" rx="12" fill="#f7f9fc" stroke="#d9dde3"/>
+  <text x="340" y="826" font-size="11" font-weight="600" fill="#1c4fa8">对照结论（概念 B）</text>
+  <text x="340" y="846" font-size="11" fill="#3f4a5a">✓ 分类/来源/智能视图一眼可达，适合「按目录/来源策展」的重度用户；✗ 960px tab/detail 下主表仅 (~744px) 列宽更紧，390 需把左栏折叠；多一套导航状态与键盘路径，维护成本高。</text>
+  <text x="340" y="864" font-size="11" fill="#3f4a5a">PM 决策：不采用常驻左栏（960 列 + 390 承受不了）；B 的意图由 A 的健康摘要条状态分段 + 告警 chip（冲突/未生效/来源健康）+ 分类/来源下拉承接；MVP 无快速视图 chips/分组控件（分组 P1）；仅 ≥1200 且用户研究证实分类浏览为主时才考虑渐进增强。</text>
+  <!-- annotation right -->
+  <g font-size="11" fill="#3f4a5a">
+  <circle cx="1446" cy="40" r="9" fill="#8a5a00"/><text x="1442" y="44" font-size="10" fill="#ffffff">B</text>
+  <text x="1462" y="38" fill="#0f1115" font-weight="600">与 A 的本质差异</text><text x="1462" y="54">左侧常驻 rail（216px）：智能视图 + 分类 + 来源健康；右侧仍是两行平铺表</text>
+  <circle cx="1446" cy="210" r="9" fill="#8a5a00"/><text x="1442" y="214" font-size="10" fill="#ffffff">1</text>
+  <text x="1462" y="208" fill="#0f1115" font-weight="600">智能视图</text><text x="1462" y="224">全部/需关注/启用/关闭/关闭未生效/同名冲突；在 A 中由健康摘要状态分段+告警 chip 承接</text>
+  <circle cx="1446" cy="392" r="9" fill="#8a5a00"/><text x="1442" y="396" font-size="10" fill="#ffffff">2</text>
+  <text x="1462" y="390" fill="#0f1115" font-weight="600">分类与来源</text><text x="1462" y="406">分类含 .archive(109) 可折叠；来源显示健康点+数量；选中即成为当前筛选（搜索/筛选变化清空选择）</text>
+  <circle cx="1446" cy="590" r="9" fill="#8a5a00"/><text x="1442" y="594" font-size="10" fill="#ffffff">3</text>
+  <text x="1462" y="588" fill="#0f1115" font-weight="600">主表不变</text><text x="1462" y="604">与 A 共享行组件、工具条与表格间的批量栏（确认同位置）、通知条撤销、行内展开；无第三列 Inspector；设置仍是全页模式</text>
+  </g>
+</svg>

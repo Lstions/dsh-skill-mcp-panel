@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1344" viewBox="0 0 1700 1344" font-family="PingFang SC, Microsoft YaHei, system-ui, sans-serif">
+  <rect width="1700" height="1344" fill="#e9ecf1"/>
+  <text x="32" y="38" font-size="20" font-weight="600" fill="#0f1115">技能页顶部 Chrome 概念 A · 双行工作台栏（Row1 含状态分段；对齐 PM 最终规范）</text>
+  <text x="32" y="60" font-size="11.5" fill="#61666b">1440×1000：内容宽 864；Row1 44px（h1+tabs+子导航+状态+操作）；Row2 44px（⚠+清除筛选（激活时 ~64）+搜索 flex（默认 ~506 / 激活 ~434）+分类 140+来源 150）；间距 8/12；顶部 128px；390 三行 ≤180。线框颜色为语义示意，实现仅用 Host tokens。</text>
+  <g transform="translate(0,84)">
+  <!-- host sidebar -->
+  <rect x="0" y="0" width="280" height="1260" fill="#f3f4f6"/>
+  <text x="28" y="38" font-size="11" fill="#61666b">DSH 宿主侧栏（示意，不改）</text>
+  <rect x="20" y="58" width="240" height="34" rx="10" fill="#ffffff" stroke="#d9dde3"/><text x="40" y="79" font-size="12" fill="#61666b">新会话</text>
+  <text x="36" y="126" font-size="12.5" fill="#61666b">插件</text><text x="36" y="156" font-size="12.5" fill="#61666b">自动化任务</text>
+  <rect x="24" y="170" width="232" height="34" rx="8" fill="#eef1f5"/><text x="40" y="192" font-size="12.5" font-weight="500" fill="#0f1115">技能与 MCP</text>
+  <!-- page column -->
+  <rect x="380" y="0" width="960" height="1260" fill="#ffffff"/>
+  <!-- Row1 -->
+  <rect x="428" y="20" width="864" height="44" rx="10" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="440" y="47" font-size="17" font-weight="600" fill="#0f1115">技能与 MCP 管理</text>
+  <line x1="586" y1="34" x2="586" y2="50" stroke="#d9dde3"/>
+  <rect x="596" y="26" width="94" height="32" rx="9" fill="#f1f3f5" stroke="#e2e5e9"/>
+  <rect x="598" y="28" width="40" height="28" rx="7" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="611" y="46" font-size="12" font-weight="600" fill="#0f1115">技能</text><text x="649" y="46" font-size="12" fill="#61666b">MCP</text>
+  <text x="708" y="46" font-size="12.5" font-weight="600" fill="#0f1115">技能清单</text>
+  <rect x="708" y="52" width="50" height="2" rx="1" fill="#2f6fed"/>
+  <text x="772" y="46" font-size="12.5" fill="#61666b">冲突</text>
+  <rect x="800" y="34" width="19" height="18" rx="9" fill="#eef1f5" stroke="#d9dde3"/><text x="806" y="47" font-size="10" fill="#52575e">1</text>
+  <line x1="830" y1="34" x2="830" y2="50" stroke="#d9dde3"/>
+  <rect x="842" y="28" width="252" height="28" rx="14" fill="#f5f6f7" stroke="#e2e5e9"/>
+  <rect x="844" y="30" width="64" height="24" rx="12" fill="#ffffff" stroke="#d9dde3"/>
+  <text x="853" y="46" font-size="10.5" font-weight="600" fill="#0f1115">全部 206</text>
+  <text x="912" y="46" font-size="10.5" fill="#3b4046">已启用 205</text>
+  <text x="980" y="46" font-size="10.5" fill="#3b4046">已关闭 1</text>
+  <text x="1042" y="46" font-size="10.5" fill="#3b4046">未生效 0</text>
+  <rect x="1160" y="26" width="82" height="32" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="1172" y="46" font-size="11" fill="#0f1115">来源与设置</text>
+  <rect x="1248" y="26" width="44" height="32" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="1259" y="46" font-size="11" fill="#0f1115">刷新</text>
+  <!-- Row2 (active-filter state: clear filter before search, DOM order too) -->
+  <rect x="428" y="72" width="864" height="44" rx="10" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="428" y="76" width="44" height="36" rx="8" fill="#fdf3e3" stroke="#f0d6aa"/><text x="438" y="99" font-size="11" fill="#8a5a14">⚠ 2</text>
+  <rect x="480" y="76" width="64" height="36" rx="8" fill="#eef4ff" stroke="#c7d5ee"/><text x="486" y="98" font-size="10.5" fill="#1c4fa8">清除筛选</text>
+  <rect x="552" y="76" width="434" height="36" rx="9" fill="#ffffff" stroke="#cfd5dd"/>
+  <circle cx="568" cy="91" r="4.5" fill="none" stroke="#61666b" stroke-width="1.3"/><line x1="571.5" y1="94.5" x2="575" y2="98" stroke="#61666b" stroke-width="1.3"/>
+  <text x="584" y="99" font-size="11.5" fill="#81858c">搜索名称、描述、分类、来源或路径</text>
+  <rect x="994" y="76" width="140" height="36" rx="9" fill="#ffffff" stroke="#cfd5dd"/><text x="1005" y="99" font-size="11.5" fill="#0f1115">全部分类</text><text x="1112" y="99" font-size="10" fill="#61666b">▾</text>
+  <rect x="1142" y="76" width="150" height="36" rx="9" fill="#ffffff" stroke="#cfd5dd"/><text x="1153" y="99" font-size="11.5" fill="#0f1115">全部来源</text><text x="1270" y="99" font-size="10" fill="#61666b">▾</text>
+  <!-- table -->
+  <rect x="428" y="128" width="864" height="32" fill="#f5f6f8"/>
+  <rect x="440" y="136" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="480" y="149" font-size="11" font-weight="600" fill="#2c3036">技能</text>
+  <text x="948" y="149" font-size="11" font-weight="600" fill="#2c3036">状态</text>
+  <text x="1068" y="149" font-size="11" font-weight="600" fill="#2c3036">来源 · 分类</text>
+  <text x="1244" y="149" font-size="11" font-weight="600" fill="#2c3036">开关</text>
+  <line x1="428" y1="160" x2="1292" y2="160" stroke="#dfe3e8"/>
+  <!-- rows simplified -->
+  <rect x="428" y="160" width="864" height="81" fill="#ffffff"/><line x1="428" y1="241" x2="1292" y2="241" stroke="#e8ebee"/>
+  <rect x="440" y="182" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="480" y="187" font-size="12.5" font-weight="600" fill="#0f1115">agent-teams</text>
+  <text x="480" y="204" font-size="10.5" fill="#61666b">Owner-Worker-Verifier 三角色独立 Agent 团队协作，基于 MiniMax Mavis 架构思想。</text>
+  <text x="480" y="218" font-size="10.5" fill="#61666b">每个角色是独立 Hermes 进程，拥有隔离的会话、上下文和记忆。</text>
+  <rect x="948" y="178" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="960" y="192" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1068" y="188" font-size="11" fill="#3b4046">.hermes/skills</text><text x="1068" y="204" font-size="10.5" fill="#61666b">autonomous-ai-agents</text>
+  <rect x="1238" y="178" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1264" cy="188" r="8" fill="#ffffff"/>
+  <rect x="428" y="241" width="864" height="61" fill="#ffffff"/><line x1="428" y1="302" x2="1292" y2="302" stroke="#e8ebee"/>
+  <rect x="440" y="263" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="480" y="268" font-size="12.5" font-weight="600" fill="#0f1115">airtable</text>
+  <text x="480" y="285" font-size="10.5" fill="#61666b">Airtable REST API via curl. Records CRUD, filters, upserts.</text>
+  <rect x="948" y="259" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="960" y="273" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1068" y="269" font-size="11" fill="#3b4046">.hermes/skills</text><text x="1068" y="285" font-size="10.5" fill="#61666b">.archive</text>
+  <rect x="1238" y="259" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1264" cy="269" r="8" fill="#ffffff"/>
+  <rect x="428" y="302" width="864" height="61" fill="#ffffff"/><line x1="428" y1="363" x2="1292" y2="363" stroke="#e8ebee"/>
+  <rect x="440" y="324" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="480" y="329" font-size="12.5" font-weight="600" fill="#0f1115">architecture-diagram</text>
+  <text x="480" y="346" font-size="10.5" fill="#61666b">Dark-themed SVG architecture/cloud/infra diagrams as HTML.</text>
+  <rect x="948" y="320" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="960" y="334" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1068" y="330" font-size="11" fill="#3b4046">.hermes/skills</text><text x="1068" y="346" font-size="10.5" fill="#61666b">.archive</text>
+  <rect x="1238" y="320" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1264" cy="330" r="8" fill="#ffffff"/>
+  <rect x="428" y="363" width="864" height="61" fill="#ffffff"/>
+  <rect x="440" y="385" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="480" y="390" font-size="12.5" font-weight="600" fill="#0f1115">arxiv</text>
+  <text x="480" y="407" font-size="10.5" fill="#61666b">Search arXiv papers by keyword, author, category, or ID.</text>
+  <rect x="948" y="381" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="960" y="395" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1068" y="391" font-size="11" fill="#3b4046">.hermes/skills</text><text x="1068" y="407" font-size="10.5" fill="#61666b">.archive</text>
+  <rect x="1238" y="381" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1264" cy="391" r="8" fill="#ffffff"/>
+  <text x="428" y="446" font-size="10.5" fill="#81858c">首屏 y≈160 起（1440×1000 约 10 行；行高 81 不变；批量栏出现时 46px 仍在 Row2 与表格之间、不新增带）。</text>
+  <text x="428" y="462" font-size="10.5" fill="#81858c">Row1 底部 64 → Row2 顶 72 = gap 8；Row2 底 116 → 表头 128 = gap 12；无整宽下划线；无健康条容器；无副标题。</text>
+  <!-- annotations right top -->
+  <g font-size="10.5" fill="#3b4046">
+    <text x="1352" y="38" font-size="12.5" font-weight="600" fill="#0f1115">设计要点（对齐 PM chrome spec / AC-C）</text>
+    <text x="1352" y="60" font-weight="600" fill="#0f1115">Row1 导航带（44；控件 32）</text>
+    <text x="1352" y="76">h1 18/24·600：仅 panel 且内容 ≥860 可见；</text>
+    <text x="1352" y="90">&lt;860 改 sr-only（保留语义）；tab/detail 无可见</text>
+    <text x="1352" y="104">h1；副标题移出可见（sr-only aria-describedby）。</text>
+    <text x="1352" y="118">主 tabs=胶囊分段 2 个 role=tab（技能|MCP；</text>
+    <text x="1352" y="132">roving ←→/Home/End；32 高）；子导航=文字+</text>
+    <text x="1352" y="146">2px 短下划线+冲突数字胶囊（aria-current；</text>
+    <text x="1352" y="160">count 仅数字 aria-label「N 处同名冲突」）。</text>
+    <text x="1352" y="174">状态分段：radiogroup 单 Tab 停靠；28 高，</text>
+    <text x="1352" y="188">padding 3/8、12/18、gap 2；整组 ~250（240–</text>
+    <text x="1352" y="202">260）；仅技能清单显示（冲突/MCP 无）；</text>
+    <text x="1352" y="216">计数口径不变（query+cat+source，不含 status）。</text>
+    <text x="1352" y="230">操作：来源与设置 80 + 刷新 44（32 高）；640–</text>
+    <text x="1352" y="244">699 图标 36×36；&lt;640 图标 44×44（aria 不变）。</text>
+    <text x="1352" y="258">Row1 占用 799/864=92.5%；spacer 弹性 ~65。</text>
+    <text x="1352" y="282" font-weight="600" fill="#0f1115">Row2 工具带（44；控件 36）</text>
+    <text x="1352" y="298">⚠ N（N&gt;0；~44；aria-label「N 个需要关注</text>
+    <text x="1352" y="312">的问题」；N=未生效+skipped/more+其他非 MCP</text>
+    <text x="1352" y="326">discovery+缺失来源；不含冲突/MCP）；点击</text>
+    <text x="1352" y="340">非 modal menu popover：首项聚焦、↑↓/Home/</text>
+    <text x="1352" y="354">End/Enter、Esc/外点关闭回焦；无焦点陷阱。</text>
+    <text x="1352" y="368">Row2 宽度：默认 44+8+搜索+8+140+8+150=864</text>
+    <text x="1352" y="382">→ 搜索 ≈506（现 360 固定+右空 100）；清除</text>
+    <text x="1352" y="396">激活：[⚠][清除 64][搜索 ≈434][分类][来源] ≥420</text>
+    <text x="1352" y="410">placeholder// 聚焦/原生 ×/高亮/相关度语义不变；</text>
+    <text x="1352" y="424">分类 140 + 来源 150 ×36；选项/计数/完整路径不变。</text>
+    <text x="1352" y="438">清除筛选（PM 定稿）：DOM+视觉都在搜索之前；</text>
+    <text x="1352" y="452">仅激活时显示；不放进 role=search 表单、不改</text>
+    <text x="1352" y="466">Enter 语义；aria-label=skills.filters.clear；</text>
+    <text x="1352" y="480">DOM 前置 → 筛选激活仍 6 Tab（不增加停靠）。</text>
+    <text x="1352" y="504" font-weight="600" fill="#0f1115">间距/层级/状态</text>
+    <text x="1352" y="520">root padding-top 20；Row1→Row2 8；Row2→表</text>
+    <text x="1352" y="534">12；bulk 时 Row2→bulk 8、bulk 46→表 12。</text>
+    <text x="1352" y="548">顶部 128px（现 284，-55%）；无整宽分隔线</text>
+    <text x="1352" y="562">（仅 Row2→表 1px 或表头底色）；亮暗仅 tokens。</text>
+    <text x="1352" y="586" font-weight="600" fill="#0f1115">键盘/Tab（AC-C10）</text>
+    <text x="1352" y="602">DOM=视觉：h1→tabs→子导航→状态→来源与设置</text>
+    <text x="1352" y="616">→刷新→⚠→清除(激活)→搜索→分类→来源→</text>
+    <text x="1352" y="630">全选→行复选→名称→开关 = 从搜索起 6 Tab。</text>
+    <text x="1352" y="644">390 Tab 6（从搜索起）：筛选按钮 → 状态 →</text>
+    <text x="1352" y="658">紧凑全选 → 行复选 → 名称 → 开关。</text>
+  </g>
+  <!-- bottom: width bars -->
+  <rect x="428" y="500" width="864" height="230" rx="12" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="444" y="524" font-size="13" font-weight="600" fill="#0f1115">宽度预算（内容 864，1440/1280 相同）</text>
+  <text x="444" y="546" font-size="10.5" fill="#61666b">Row1 799/864（92.5%）+ 弹性 spacer 65：</text>
+  <rect x="444" y="554" width="150" height="26" rx="5" fill="#eef4ff" stroke="#c7d7f5"/><text x="452" y="571" font-size="10" fill="#1c4fa8">h1 150</text>
+  <rect x="594" y="554" width="100" height="26" rx="5" fill="#e8f7ee" stroke="#a6dcb9"/><text x="604" y="571" font-size="10" fill="#145a31">tabs 100</text>
+  <rect x="694" y="554" width="136" height="26" rx="5" fill="#e8f7ee" stroke="#a6dcb9"/><text x="704" y="571" font-size="10" fill="#145a31">子导航 136</text>
+  <rect x="830" y="554" width="250" height="26" rx="5" fill="#fdf7ea" stroke="#f2d7a8"/><text x="840" y="571" font-size="10" fill="#7a4a12">状态分段 240–260</text>
+  <rect x="1080" y="554" width="131" height="26" rx="5" fill="#eef4ff" stroke="#c7d7f5"/><text x="1088" y="571" font-size="10" fill="#1c4fa8">操作 131</text>
+  <rect x="1211" y="554" width="65" height="26" rx="5" fill="#f5f6f8" stroke="#dfe3e8" stroke-dasharray="3 2"/><text x="1220" y="571" font-size="9.5" fill="#61666b">spacer 65</text>
+  <text x="444" y="606" font-size="10.5" fill="#61666b">Row2 864/864（100%；下图为清除筛选激活态；默认隐藏清除→搜索 506）：</text>
+  <rect x="444" y="614" width="43" height="26" rx="5" fill="#fdf7ea" stroke="#f2d7a8"/><text x="450" y="631" font-size="9" fill="#7a4a12">⚠44</text>
+  <rect x="495" y="614" width="62" height="26" rx="5" fill="#eef4ff" stroke="#c7d5ee"/><text x="501" y="631" font-size="9" fill="#1c4fa8">清除64</text>
+  <rect x="565" y="614" width="422" height="26" rx="5" fill="#eef4ff" stroke="#c7d7f5"/><text x="573" y="631" font-size="9.5" fill="#1c4fa8">搜索 ≈434（默认 506；≥420；768 293/221）</text>
+  <rect x="995" y="614" width="136" height="26" rx="5" fill="#e8f7ee" stroke="#a6dcb9"/><text x="1002" y="631" font-size="9" fill="#145a31">分类 140</text>
+  <rect x="1139" y="614" width="145" height="26" rx="5" fill="#e8f7ee" stroke="#a6dcb9"/><text x="1146" y="631" font-size="9" fill="#145a31">来源 150</text>
+  <text x="444" y="666" font-size="10.5" fill="#61666b">768（651）：Row1 隐藏 h1 + 图标操作 36/36 ≈600/651；Row2 固定 358 → 搜索 ≈293（清除 64 激活 ≈221，≥220）。</text>
+  <text x="444" y="682" font-size="10.5" fill="#61666b">700–859（详情 804）：h1 sr-only；Row1 ≈660/804；Row2 搜索 ≈446（清除激活 ≈374）。390：见下方线框。</text>
+  <text x="444" y="706" font-size="10.5" fill="#61666b">禁止：把状态放 Row2 —— 固定项 299+92+190+190 会让搜索只剩 61px，且 768 折两行。</text>
+  <!-- bottom-left 390 wireframe -->
+  <rect x="428" y="748" width="400" height="490" rx="14" fill="#f7f8fa" stroke="#cfd5dd"/>
+  <text x="444" y="772" font-size="13" font-weight="600" fill="#0f1115">390×844（容器 350）· 三行 chrome ≤180</text>
+  <rect x="452" y="784" width="350" height="44" rx="9" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="460" y="790" width="80" height="30" rx="8" fill="#f1f3f5" stroke="#e2e5e9"/><rect x="462" y="792" width="34" height="26" rx="6" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="473" y="809" font-size="10.5" font-weight="600" fill="#0f1115">技能</text><text x="502" y="809" font-size="10.5" fill="#61666b">MCP</text>
+  <text x="552" y="808" font-size="11" font-weight="600" fill="#0f1115">技能清单</text><rect x="552" y="814" width="44" height="2" fill="#2f6fed"/>
+  <text x="604" y="808" font-size="11" fill="#61666b">冲突</text><rect x="628" y="798" width="16" height="16" rx="8" fill="#eef1f5" stroke="#d9dde3"/><text x="633" y="810" font-size="9" fill="#52575e">1</text>
+  <rect x="704" y="784" width="44" height="44" rx="9" fill="#ffffff" stroke="#cfd5dd"/><text x="720" y="812" font-size="12" fill="#0f1115">⚙</text>
+  <rect x="754" y="784" width="44" height="44" rx="9" fill="#ffffff" stroke="#cfd5dd"/><text x="768" y="812" font-size="10.5" fill="#0f1115">↻</text>
+  <text x="452" y="846" font-size="10" fill="#81858c">Row1 44：tabs+子导航+44×44 图标按钮；h1 sr-only（不增行）</text>
+  <rect x="452" y="852" width="350" height="40" rx="9" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="458" y="856" width="44" height="32" rx="8" fill="#fdf3e3" stroke="#f0d6aa"/><text x="467" y="877" font-size="10.5" fill="#8a5a14">⚠ 2</text>
+  <rect x="510" y="856" width="224" height="32" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="520" y="877" font-size="10.5" fill="#81858c">搜索技能…</text>
+  <rect x="742" y="856" width="54" height="32" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="751" y="877" font-size="10.5" fill="#0f1115">筛选</text>
+  <text x="452" y="906" font-size="10" fill="#81858c">Row2 40：⚠44 + 搜索 flex ≈230 + 筛选 ~60</text>
+  <rect x="452" y="912" width="350" height="44" rx="9" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="456" y="922" width="240" height="24" rx="12" fill="#f5f6f7" stroke="#e2e5e9"/>
+  <rect x="458" y="924" width="58" height="20" rx="10" fill="#ffffff" stroke="#d9dde3"/><text x="464" y="938" font-size="9.5" font-weight="600" fill="#0f1115">全部 206</text>
+  <text x="520" y="938" font-size="9.5" fill="#3b4046">已启用 205</text><text x="582" y="938" font-size="9.5" fill="#3b4046">已关闭 1</text><text x="640" y="938" font-size="9.5" fill="#3b4046">未生效 0</text>
+  <text x="696" y="938" font-size="9.5" fill="#61666b">→ 横滚</text>
+  <rect x="754" y="912" width="44" height="44" rx="9" fill="#eef4ff" stroke="#2f6fed"/>
+  <rect x="769" y="921" width="14" height="14" rx="3" fill="#ffffff" stroke="#2f6fed"/><line x1="772" y1="928" x2="780" y2="928" stroke="#2f6fed" stroke-width="1.6"/>
+  <text x="767" y="948" font-size="9" font-weight="600" fill="#1c4fa8">全选</text>
+  <text x="452" y="972" font-size="10" fill="#81858c">Row3 44：状态横滚 + 紧凑全选 44×44（三态 indeterminate +</text>
+  <text x="452" y="984" font-size="10" fill="#81858c">aria-checked=mixed/true/false；&lt;640 表头全选隐藏、仅一个可见全选）</text>
+  <rect x="452" y="992" width="350" height="26" rx="8" fill="#eef4ff" stroke="#c7d5ee" stroke-dasharray="4 2"/><text x="460" y="1009" font-size="10" fill="#1c4fa8">（展开）筛选面板：分类▾ 140 | 来源▾ 150 | 清除 | 完成</text>
+  <rect x="452" y="1026" width="350" height="78" rx="10" fill="#ffffff" stroke="#e2e5e9"/>
+  <rect x="464" y="1040" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/><text x="488" y="1050" font-size="11.5" font-weight="600" fill="#0f1115">agent-teams</text><rect x="580" y="1034" width="50" height="18" rx="9" fill="#e9f6ed" stroke="#b9dfc8"/><text x="588" y="1047" font-size="9.5" fill="#1c6b3c">已启用</text><rect x="754" y="1034" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="780" cy="1044" r="8" fill="#ffffff"/>
+  <text x="488" y="1068" font-size="10" fill="#61666b">Owner-Worker-Verifier 三角色独立 Agent 团队协作，基于 MiniMax</text><text x="488" y="1081" font-size="10" fill="#61666b">Mavis 架构思想。每个角色是独立 Hermes 进程…</text>
+  <rect x="452" y="1112" width="350" height="68" rx="10" fill="#ffffff" stroke="#e2e5e9"/>
+  <rect x="464" y="1124" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/><text x="488" y="1134" font-size="11.5" font-weight="600" fill="#0f1115">airtable</text><rect x="546" y="1118" width="50" height="18" rx="9" fill="#e9f6ed" stroke="#b9dfc8"/><text x="554" y="1131" font-size="9.5" fill="#1c6b3c">已启用</text><rect x="754" y="1118" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="780" cy="1128" r="8" fill="#ffffff"/>
+  <text x="488" y="1152" font-size="10" fill="#61666b">Airtable REST API via curl. Records CRUD, filters, upserts.</text>
+  <text x="452" y="1198" font-size="10" fill="#81858c">Tab 6（从搜索起）：筛选 → 状态 → 紧凑全选 → 行复选 → 名称 → 开关。</text>
+  <text x="452" y="1214" font-size="10" fill="#81858c">chrome ≤180（20+44+8+40+6+44+12=174）；root 48 → 表顶/首行 ≈222；</text>
+  <text x="452" y="1228" font-size="10" fill="#81858c">首屏 ≥6 行；无横向溢出；容器 &lt;640；选中后批量栏在 Row2 下方原位。</text>
+  <!-- bottom-middle variants -->
+  <rect x="844" y="748" width="330" height="490" rx="12" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="860" y="772" font-size="13" font-weight="600" fill="#0f1115">其它视图 / 入口 Row 变体</text>
+  <text x="860" y="798" font-size="11" font-weight="600" fill="#0f1115">冲突视图</text>
+  <rect x="860" y="808" width="298" height="44" rx="8" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="868" y="822" width="236" height="16" rx="7" fill="#eef4ff" stroke="#c7d7f5"/><text x="876" y="835" font-size="10" fill="#1c4fa8">搜索冲突技能（flex）</text><text x="1112" y="835" font-size="10" fill="#61666b">共 1 处</text>
+  <text x="860" y="872" font-size="10" fill="#81858c">Row1 无状态；Row2=搜索 flex + 共 N 处同名冲突。</text>
+  <text x="860" y="900" font-size="11" font-weight="600" fill="#0f1115">MCP</text>
+  <rect x="860" y="910" width="298" height="44" rx="8" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="868" y="924" width="140" height="16" rx="7" fill="#eef4ff" stroke="#c7d7f5"/><text x="876" y="937" font-size="10" fill="#1c4fa8">搜索服务器 flex</text>
+  <rect x="1016" y="918" width="90" height="24" rx="12" fill="#f5f6f7" stroke="#e2e5e9"/><text x="1024" y="934" font-size="9.5" fill="#3b4046">全部 / 已连接 …</text><text x="1120" y="938" font-size="10" fill="#61666b">4 个服务器</text>
+  <text x="860" y="974" font-size="10" fill="#81858c">Row1 无子导航/状态；Row2=搜索 + MCP 状态 + 服务器数。</text>
+  <text x="860" y="1002" font-size="11" font-weight="600" fill="#0f1115">设置模式（仅 Row1）</text>
+  <rect x="860" y="1012" width="298" height="44" rx="8" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="868" y="1020" width="72" height="28" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="878" y="1039" font-size="10.5" fill="#0f1115">← 返回技能</text>
+  <text x="952" y="1040" font-size="14" font-weight="600" fill="#0f1115">来源与设置</text>
+  <rect x="1108" y="1020" width="44" height="28" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="1119" y="1039" font-size="10.5" fill="#0f1115">刷新</text>
+  <text x="860" y="1076" font-size="10" fill="#81858c">无 tabs/子导航/状态/Row2/触发按钮；返回记忆来源页。</text>
+  <text x="860" y="1104" font-size="11" font-weight="600" fill="#0f1115">plugins.tab / detail 表面</text>
+  <rect x="860" y="1114" width="298" height="36" rx="8" fill="#ffffff" stroke="#cfd5dd"/>
+  <rect x="866" y="1120" width="78" height="24" rx="7" fill="#f1f3f5" stroke="#e2e5e9"/><text x="878" y="1136" font-size="9.5" font-weight="600" fill="#0f1115">技能 | MCP</text>
+  <text x="952" y="1136" font-size="10" font-weight="600" fill="#0f1115">技能清单</text><text x="1002" y="1136" font-size="10" fill="#61666b">冲突 1</text>
+  <rect x="1056" y="1120" width="56" height="24" rx="9" fill="#f5f6f7" stroke="#e2e5e9"/><text x="1062" y="1136" font-size="9" fill="#3b4046">全部 206 …</text>
+  <text x="1118" y="1136" font-size="9.5" fill="#61666b">来源与设置 刷新</text>
+  <text x="860" y="1170" font-size="10" fill="#81858c">h1 sr-only；宿主已有标题；Row1 从 tabs 起；960 列。</text>
+  <text x="860" y="1196" font-size="10" fill="#81858c">通知条在 Chrome 上方 sticky（占位时推开）；</text>
+  <text x="860" y="1212" font-size="10" fill="#81858c">sticky Chrome 为 P1；通知条避免与 Chrome 叠两层 sticky。</text>
+  <!-- bottom-right tokens/notes -->
+  <rect x="1188" y="748" width="512" height="490" rx="12" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="1204" y="772" font-size="13" font-weight="600" fill="#0f1115">视觉规格 / 亮暗 / 命中 / 风险</text>
+  <g font-size="10.5" fill="#3b4046">
+    <text x="1204" y="796" font-weight="600" fill="#0f1115">排版</text>
+    <text x="1204" y="812">h1/h2 18/24·600；tabs 13/20·500/600；子导航 13/20；</text>
+    <text x="1204" y="826">状态 12/18；操作按钮 13/20；搜索/select 13/20·36；</text>
+    <text x="1204" y="840">告警 12/18；计数胶囊 11/16；表头 12/18。</text>
+    <text x="1204" y="866" font-weight="600" fill="#0f1115">颜色（仅 Host tokens）</text>
+    <text x="1204" y="882">Row1/Row2 无卡片阴影；tabs active bg-layer-1 +</text>
+    <text x="1204" y="896">border-l3；子导航短下划线 business；状态 active</text>
+    <text x="1204" y="910">bg-module-platform；告警 warn 10%底/35%边/55%</text>
+    <text x="1204" y="924">混色字；搜索/select bg-layer-1 + border-l4；</text>
+    <text x="1204" y="938">popover elevation-prominent；暗色自动翻转。</text>
+    <text x="1204" y="964" font-weight="600" fill="#0f1115">命中/焦点</text>
+    <text x="1204" y="980">桌面 Row1 32 / Row2 36 / 状态 28 视觉（32 命中）；</text>
+    <text x="1204" y="994">coarse 全部 ≥44×44（含告警/筛选/全选/图标）；</text>
+    <text x="1204" y="1008">焦点环 2px business 可见；/ 聚焦当前搜索；</text>
+    <text x="1204" y="1022">桌面 Tab：搜索→分类→来源→全选→复选→名称→开关</text>
+    <text x="1204" y="1036">=6（默认/筛选激活均 6；清除在搜索前 DOM）。</text>
+    <text x="1204" y="1062" font-weight="600" fill="#0f1115">响应式要点</text>
+    <text x="1204" y="1078">≥860：h1 可见；700–859：h1 sr-only；640–699：</text>
+    <text x="1204" y="1092">再加图标操作 36×36，Row1≈600/651（余 51，</text>
+    <text x="1204" y="1106">需实测 768 防溢出）；&lt;640：Row1 图标 44、</text>
+    <text x="1204" y="1120">Row2 筛选按钮、Row3 44 状态横滚+紧凑全选 44+面板。</text>
+    <text x="1204" y="1146" font-weight="600" fill="#0f1115">主要风险</text>
+    <text x="1204" y="1162">640–699 紧（字体/计数差异；768 首选两行，</text>
+    <text x="1204" y="1176">溢出退三行 ≤190，lead 定）；390 Row1 约</text>
+    <text x="1204" y="1190">284–300/350；MCP Row2 需整合；告警 popover；</text>
+    <text x="1204" y="1204">副标题移除/文案键/测试锚点重写。</text>
+  </g>
+  </g>
+</svg>

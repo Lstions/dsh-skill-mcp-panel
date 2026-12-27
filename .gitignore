@@ -14,3 +14,6 @@ node_modules/
 
 # Scratch output from the test helpers
 .verify/
+
+# Local sandbox/E2E reports (the workspace-level .sandbox/ is outside this repo)
+.sandbox/

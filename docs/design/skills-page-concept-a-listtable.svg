@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100" font-family="PingFang SC, Microsoft YaHei, system-ui, sans-serif">
+  <rect width="1600" height="1100" fill="#e9ecf1"/>
+  <text x="32" y="40" font-size="20" font-weight="600" fill="#0f1115">技能页新概念 A · 全宽技能库工作台（推荐主方案；对齐 PM spec）</text>
+  <text x="32" y="62" font-size="11.5" fill="#61666b">960 列布局；线框数字为示意（真实 206 技能/27 分类/·archive 109/冲突 1/发现错误 1）；颜色为语义近色示意，实现只用 Host --dsw-alias-* tokens。</text>
+  <!-- host shell -->
+  <rect x="0" y="0" width="280" height="1100" fill="#f3f4f6"/>
+  <text x="28" y="38" font-size="11" fill="#61666b">DSH 宿主侧栏（仅示意；宿主 shell 不改）</text>
+  <rect x="20" y="58" width="240" height="34" rx="10" fill="#ffffff" stroke="#d9dde3"/><text x="40" y="79" font-size="12" fill="#61666b">新会话</text>
+  <text x="36" y="126" font-size="12.5" fill="#61666b">插件</text><text x="36" y="156" font-size="12.5" fill="#61666b">自动化任务</text>
+  <rect x="24" y="170" width="232" height="34" rx="8" fill="#eef1f5"/><text x="40" y="192" font-size="12.5" font-weight="500" fill="#0f1115">技能与 MCP</text>
+  <!-- page column 960 -->
+  <rect x="380" y="0" width="960" height="1100" fill="#ffffff"/>
+  <!-- header -->
+  <text x="404" y="42" font-size="20" font-weight="600" fill="#0f1115">技能与 MCP 管理</text>
+  <text x="404" y="63" font-size="11.5" fill="#61666b">查看来源与状态，批量整理技能开关。</text>
+  <rect x="1124" y="24" width="126" height="32" rx="10" fill="#ffffff" stroke="#cfd5dd"/><text x="1138" y="44" font-size="11.5" fill="#0f1115">⚙ 来源与设置</text>
+  <rect x="1258" y="24" width="58" height="32" rx="10" fill="#ffffff" stroke="#cfd5dd"/><text x="1276" y="44" font-size="11.5" fill="#0f1115">刷新</text>
+  <!-- host page tabs (rendered only on panel) -->
+  <text x="404" y="105" font-size="12.5" font-weight="600" fill="#0f1115">技能</text>
+  <rect x="400" y="112" width="32" height="2" fill="#2f6fed"/>
+  <text x="456" y="105" font-size="12.5" fill="#61666b">MCP</text>
+  <line x1="380" y1="114" x2="1340" y2="114" stroke="#e6e9ed"/>
+  <!-- subnav -->
+  <text x="404" y="140" font-size="12.5" font-weight="600" fill="#0f1115">技能清单</text>
+  <rect x="400" y="147" width="54" height="2" fill="#2f6fed"/>
+  <text x="482" y="140" font-size="12.5" fill="#61666b">冲突</text>
+  <rect x="514" y="127" width="20" height="18" rx="9" fill="#eef1f5" stroke="#d9dde3"/><text x="520" y="140" font-size="10.5" fill="#52575e">1</text>
+  <line x1="380" y1="149" x2="1340" y2="149" stroke="#e6e9ed"/>
+  <!-- health summary strip -->
+  <rect x="404" y="162" width="912" height="44" rx="12" fill="#f7f8fa" stroke="#e2e5e9"/>
+  <rect x="416" y="170" width="336" height="28" rx="14" fill="#eceff3"/>
+  <rect x="418" y="172" width="82" height="24" rx="12" fill="#ffffff"/>
+  <text x="430" y="188" font-size="11" font-weight="600" fill="#0f1115">全部 204</text>
+  <text x="506" y="188" font-size="11" fill="#3b4046">已启用 202</text>
+  <text x="584" y="188" font-size="11" fill="#3b4046">已关闭 1</text>
+  <text x="656" y="188" font-size="11" fill="#3b4046">未生效 1</text>
+  <rect x="770" y="170" width="130" height="28" rx="14" fill="#fdf3e3" stroke="#f0d6aa"/><text x="784" y="188" font-size="10.5" fill="#8a5a14">⚠ 1 处同名冲突</text>
+  <rect x="910" y="170" width="186" height="28" rx="14" fill="#fdf3e3" stroke="#f0d6aa"/><text x="924" y="188" font-size="10.5" fill="#8a5a14">⚠ 1 个技能文件无法读取</text>
+  <!-- toolbar -->
+  <rect x="404" y="220" width="352" height="34" rx="10" fill="#ffffff" stroke="#cfd5dd"/>
+  <circle cx="421" cy="236" r="4.5" fill="none" stroke="#61666b" stroke-width="1.4"/><line x1="424.5" y1="239.5" x2="428" y2="243" stroke="#61666b" stroke-width="1.4"/>
+  <text x="436" y="241" font-size="11.5" fill="#81858c">搜索名称、描述、分类、来源或路径</text>
+  <rect x="768" y="220" width="128" height="34" rx="10" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="780" y="241" font-size="11.5" fill="#0f1115">全部分类</text><text x="878" y="241" font-size="10" fill="#61666b">▾</text>
+  <rect x="906" y="220" width="178" height="34" rx="10" fill="#ffffff" stroke="#cfd5dd"/>
+  <text x="918" y="241" font-size="11.5" fill="#0f1115">全部来源</text><text x="1070" y="241" font-size="10" fill="#61666b">▾</text>
+  <rect x="1094" y="220" width="76" height="34" rx="10" fill="#ffffff" stroke="#cfd5dd"/><text x="1108" y="241" font-size="11" fill="#3b4046">清除筛选</text>
+  <!-- notice strip -->
+  <rect x="404" y="266" width="912" height="34" rx="10" fill="#eaf6ee" stroke="#b9dfc8"/>
+  <text x="418" y="288" font-size="12" fill="#1c6b3c">✓</text>
+  <text x="436" y="288" font-size="11.5" font-weight="500" fill="#0f1115">已关闭「xag-tita」</text>
+  <text x="584" y="288" font-size="10.5" fill="#61666b">不自动消失 · 仅一层撤销</text>
+  <rect x="1230" y="272" width="48" height="22" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="1239" y="287" font-size="10.5" fill="#0f1115">撤销</text>
+  <text x="1290" y="288" font-size="12" fill="#61666b">×</text>
+  <!-- bulk bar between toolbar and table -->
+  <rect x="404" y="310" width="912" height="44" rx="12" fill="#eef4ff" stroke="#c7d7f5"/>
+  <text x="420" y="337" font-size="11.5" font-weight="600" fill="#0f1115">已选 12 / 当前筛选 204</text>
+  <text x="590" y="337" font-size="10" fill="#61666b">aria-live=polite</text>
+  <rect x="860" y="318" width="112" height="28" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="870" y="336" font-size="10.5" fill="#0f1115">启用所选（12）</text>
+  <rect x="980" y="318" width="112" height="28" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="990" y="336" font-size="10.5" fill="#0f1115">关闭所选（12）</text>
+  <rect x="1100" y="318" width="76" height="28" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="1110" y="336" font-size="10.5" fill="#3b4046">清除选择</text>
+  <!-- table -->
+  <rect x="404" y="366" width="912" height="32" fill="#f5f6f8"/>
+  <rect x="416" y="374" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/><line x1="420" y1="382" x2="428" y2="382" stroke="#2f6fed" stroke-width="2"/>
+  <text x="460" y="390" font-size="11" font-weight="600" fill="#2c3036">技能</text>
+  <text x="900" y="390" font-size="11" font-weight="600" fill="#2c3036">状态</text>
+  <text x="1000" y="390" font-size="11" font-weight="600" fill="#2c3036">来源 · 分类</text>
+  <text x="1256" y="390" font-size="11" font-weight="600" fill="#2c3036">开关</text>
+  <line x1="404" y1="398" x2="1316" y2="398" stroke="#dfe3e8"/>
+  <!-- row 1 enabled -->
+  <rect x="404" y="398" width="912" height="58" fill="#ffffff"/>
+  <line x1="404" y1="456" x2="1316" y2="456" stroke="#e8ebee"/>
+  <rect x="416" y="419" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="446" y="424" font-size="10" fill="#81858c">▸</text><text x="462" y="424" font-size="12.5" font-weight="600" fill="#0f1115">agent-reach</text>
+  <text x="456" y="440" font-size="10.5" fill="#61666b">跨渠道营销与增长动作库，覆盖内容发布、线索运营与投放复盘。</text>
+  <text x="456" y="451" font-size="10.5" fill="#61666b">支持按渠道选择动作并输出可执行清单…</text>
+  <rect x="900" y="415" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="912" y="429" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1000" y="425" font-size="11" fill="#3b4046">.hermes/skills</text>
+  <text x="1000" y="441" font-size="10.5" fill="#61666b">未分类</text>
+  <rect x="1256" y="416" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1282" cy="426" r="8" fill="#ffffff"/>
+  <!-- row 2 conflict + selected? normal enabled with conflict chip -->
+  <rect x="404" y="456" width="912" height="58" fill="#ffffff"/>
+  <line x1="404" y1="514" x2="1316" y2="514" stroke="#e8ebee"/>
+  <rect x="416" y="477" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="446" y="482" font-size="10" fill="#81858c">▸</text><text x="462" y="482" font-size="12.5" font-weight="600" fill="#0f1115">github</text>
+  <rect x="514" y="467" width="62" height="18" rx="9" fill="#fdf3e3" stroke="#f0d6aa"/><text x="522" y="480" font-size="10" fill="#8a5a14">同名冲突</text>
+  <text x="456" y="498" font-size="10.5" fill="#61666b">通过 gh API 操作 issue、PR 与 workflow；与同名冲突技能并列展示。</text>
+  <text x="456" y="509" font-size="10.5" fill="#61666b">当前生效的是靠前来源中的文件…</text>
+  <rect x="900" y="473" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="912" y="487" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1000" y="483" font-size="11" fill="#3b4046">.hermes/skills</text>
+  <text x="1000" y="499" font-size="10.5" fill="#61666b">分类 engineering</text>
+  <rect x="1256" y="474" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1282" cy="484" r="8" fill="#ffffff"/>
+  <!-- row 3 selected enabled -->
+  <rect x="404" y="514" width="912" height="58" fill="#f2f6ff"/>
+  <rect x="404" y="514" width="2" height="58" fill="#2f6fed"/>
+  <line x1="404" y1="572" x2="1316" y2="572" stroke="#e3eaf5"/>
+  <rect x="416" y="535" width="16" height="16" rx="4" fill="#2f6fed" stroke="#2f6fed"/><text x="419" y="547" font-size="11" fill="#ffffff">✓</text>
+  <text x="446" y="540" font-size="10" fill="#81858c">▸</text><text x="462" y="540" font-size="12.5" font-weight="600" fill="#0f1115">xag-tita</text>
+  <text x="456" y="556" font-size="10.5" fill="#61666b">读写 Tita 目标、KR、周报与绩效复盘；示例选择行。</text>
+  <text x="456" y="567" font-size="10.5" fill="#61666b">按账号与组织信息定位目标并输出中文总结…</text>
+  <rect x="900" y="531" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="912" y="545" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1000" y="541" font-size="11" fill="#3b4046">.hermes/skills</text>
+  <text x="1000" y="557" font-size="10.5" fill="#61666b">分类 office</text>
+  <rect x="1256" y="532" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1282" cy="542" r="8" fill="#ffffff"/>
+  <!-- row 4 selected disabled -->
+  <rect x="404" y="572" width="912" height="58" fill="#f2f6ff"/>
+  <rect x="404" y="572" width="2" height="58" fill="#2f6fed"/>
+  <line x1="404" y1="630" x2="1316" y2="630" stroke="#e3eaf5"/>
+  <rect x="416" y="593" width="16" height="16" rx="4" fill="#2f6fed" stroke="#2f6fed"/><text x="419" y="605" font-size="11" fill="#ffffff">✓</text>
+  <text x="446" y="598" font-size="10" fill="#81858c">▸</text><text x="462" y="598" font-size="12.5" font-weight="600" fill="#0f1115">xag-cloud-config</text>
+  <text x="456" y="614" font-size="10.5" fill="#61666b">读写云端配置服务与模块版本；示例已关闭且被选中行。</text>
+  <text x="456" y="625" font-size="10.5" fill="#61666b">包含登录变更与掩码纪律…</text>
+  <rect x="900" y="589" width="72" height="20" rx="10" fill="#f0f1f3" stroke="#d6d9de"/><text x="912" y="603" font-size="10.5" fill="#52575e">已关闭</text>
+  <text x="1000" y="599" font-size="11" fill="#3b4046">.hermes/skills</text>
+  <text x="1000" y="615" font-size="10.5" fill="#61666b">分类 xag-cloud-config</text>
+  <rect x="1256" y="590" width="36" height="20" rx="10" fill="#c9cdd3"/><circle cx="1266" cy="600" r="8" fill="#ffffff"/>
+  <!-- row 5 ineffective -->
+  <rect x="404" y="630" width="912" height="58" fill="#ffffff"/>
+  <line x1="404" y1="688" x2="1316" y2="688" stroke="#e8ebee"/>
+  <rect x="416" y="651" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="446" y="656" font-size="10" fill="#81858c">▸</text><text x="462" y="656" font-size="12.5" font-weight="600" fill="#0f1115">sandbox-only-a</text>
+  <text x="456" y="672" font-size="10.5" fill="#61666b">Sandbox fixture skill present only in root A（示例：关闭未生效）。</text>
+  <text x="456" y="683" font-size="10.5" fill="#61666b">行内不解释原因；展开详情说明仍由更近注册表层提供。</text>
+  <rect x="900" y="647" width="84" height="20" rx="10" fill="#fdf3e3" stroke="#f0d6aa"/><text x="908" y="661" font-size="10.5" fill="#8a5a14">关闭未生效</text>
+  <text x="1000" y="657" font-size="11" fill="#3b4046">fixtures/skills-a</text>
+  <text x="1000" y="673" font-size="10.5" fill="#61666b">未分类</text>
+  <rect x="1256" y="648" width="36" height="20" rx="10" fill="#f0c36a"/><circle cx="1266" cy="658" r="8" fill="#ffffff"/>
+  <!-- row 6 enabled normal -->
+  <rect x="404" y="688" width="912" height="58" fill="#ffffff"/>
+  <line x1="404" y1="746" x2="1316" y2="746" stroke="#e8ebee"/>
+  <rect x="416" y="709" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="446" y="714" font-size="10" fill="#81858c">▸</text><text x="462" y="714" font-size="12.5" font-weight="600" fill="#0f1115">xag-weekly-report</text>
+  <text x="456" y="730" font-size="10.5" fill="#61666b">写/改/提交 Tita 工作周总结，含风格提炼、事实取证与定时提交。</text>
+  <text x="456" y="741" font-size="10.5" fill="#61666b">支持周报草稿与历史周报对齐…</text>
+  <rect x="900" y="705" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="912" y="719" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1000" y="715" font-size="11" fill="#3b4046">.hermes/skills</text>
+  <text x="1000" y="731" font-size="10.5" fill="#61666b">分类 office</text>
+  <rect x="1256" y="706" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1282" cy="716" r="8" fill="#ffffff"/>
+  <!-- row 7 enabled normal -->
+  <rect x="404" y="746" width="912" height="58" fill="#ffffff"/>
+  <line x1="404" y1="804" x2="1316" y2="804" stroke="#e8ebee"/>
+  <rect x="416" y="767" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="446" y="772" font-size="10" fill="#81858c">▸</text><text x="462" y="772" font-size="12.5" font-weight="600" fill="#0f1115">xag-cloudlog-cpu-analysis</text>
+  <text x="456" y="788" font-size="10.5" fill="#61666b">按 DeviceID 分析设备云日志 CPU/资源使用与负载，不依赖云 SSH。</text>
+  <text x="456" y="799" font-size="10.5" fill="#61666b">输出时间窗内资源趋势与异常点…</text>
+  <rect x="900" y="763" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="912" y="777" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1000" y="773" font-size="11" fill="#3b4046">.hermes/skills</text>
+  <text x="1000" y="789" font-size="10.5" fill="#61666b">分类 xag-cloudlog</text>
+  <rect x="1256" y="764" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1282" cy="774" r="8" fill="#ffffff"/>
+  <!-- row 8 enabled normal -->
+  <rect x="404" y="804" width="912" height="58" fill="#ffffff"/>
+  <line x1="404" y1="862" x2="1316" y2="862" stroke="#e8ebee"/>
+  <rect x="416" y="825" width="16" height="16" rx="4" fill="#ffffff" stroke="#9aa1aa"/>
+  <text x="446" y="830" font-size="10" fill="#81858c">▸</text><text x="462" y="830" font-size="12.5" font-weight="600" fill="#0f1115">official-plugins</text>
+  <text x="456" y="846" font-size="10.5" fill="#61666b">查询 DSH 插件能力与来源；支持飞书、钉钉、腾讯会议等接入。</text>
+  <text x="456" y="857" font-size="10.5" fill="#61666b">第 8 行（1440×1000 首屏目标 ≥8 行）…</text>
+  <rect x="900" y="821" width="72" height="20" rx="10" fill="#e9f6ed" stroke="#b9dfc8"/><text x="912" y="835" font-size="10.5" fill="#1c6b3c">已启用</text>
+  <text x="1000" y="831" font-size="11" fill="#3b4046">.hermes/skills</text>
+  <text x="1000" y="847" font-size="10.5" fill="#61666b">分类 official</text>
+  <rect x="1256" y="822" width="36" height="20" rx="10" fill="#2f6fed"/><circle cx="1282" cy="832" r="8" fill="#ffffff"/>
+  <!-- footer -->
+  <line x1="404" y1="872" x2="1316" y2="872" stroke="#e6e9ed"/>
+  <text x="404" y="895" font-size="11" fill="#61666b">已显示 50 / 206</text>
+  <text x="860" y="895" font-size="10.5" fill="#81858c">（全 206 条渲染 50 行，其余通过显示更多 +50；不虚拟滚动）</text>
+  <rect x="1124" y="878" width="160" height="28" rx="8" fill="#ffffff" stroke="#cfd5dd"/><text x="1136" y="896" font-size="10.5" fill="#0f1115">显示更多（剩余 156 个）</text>
+  <text x="404" y="930" font-size="10.5" fill="#81858c">展开详情行（仅展开时渲染，位置在行后）：tr.skn-detail-row &gt; td[colspan=5]；两列网格：文件路径+复制路径+复制技能名 ｜ 来源目录/分类/提供方+优先级(次要)/模型与用户可调用/冲突摘要+[查看冲突]/关闭未生效解释。</text>
+  <text x="404" y="946" font-size="10.5" fill="#81858c">表头全选=当前 query+状态+分类+来源 全部 N（含未渲染）；两行式行：复选28 ｜ 名称+冲突chip+2行描述 ｜ 状态96 ｜ 来源短标签+分类第二行 ｜ 开关52；390 ≤500 容器转卡片式行。</text>
+  <text x="404" y="962" font-size="10.5" fill="#81858c">告警计数：N 个技能文件无法读取只计 skipped+more；其他非 MCP 发现错误另显示 N 个发现错误；MCP inventory 只在设置健康检查显示；通知条实际在滚动内容顶部 sticky（本图仅展示在工具条下）。</text>
+  <!-- annotation column -->
+  <text x="1356" y="42" font-size="12.5" font-weight="600" fill="#0f1115">设计说明（与 PM spec 对齐）</text>
+  <g font-size="10.5" fill="#3b4046">
+    <text x="1356" y="70" font-weight="600" fill="#0f1115">1 页头与导航</text>
+    <text x="1356" y="86">页头 [⚙ 来源与设置] [刷新]（按钮顺序同 spec）；</text>
+    <text x="1356" y="100">panel 有 h1+副标题；tab 无大标题有副标题；</text>
+    <text x="1356" y="114">detail 不重复标题/副标题；旧 settings 无标题。</text>
+    <text x="1356" y="128">Skills 子导航只剩 技能清单 | 冲突 (1)。</text>
+    <text x="1356" y="142">设置=全页模式（components.svg）：隐藏本组件</text>
+    <text x="1356" y="156">tabs/子导航，返回技能/返回 MCP，回源页。</text>
+    <text x="1356" y="184" font-weight="600" fill="#0f1115">2 健康摘要条 data-skn-health</text>
+    <text x="1356" y="200">状态分段在条内（radiogroup 单 Tab 停靠）；</text>
+    <text x="1356" y="214">计数=当前 查询+分类+来源 范围，不含状态过滤</text>
+    <text x="1356" y="228">本身；三态相加=全部；告警 chip 仅 &gt;0、全量：</text>
+    <text x="1356" y="242">冲突→冲突视图；无法读取→设置健康检查；</text>
+    <text x="1356" y="256">缺失来源→设置来源目录；未生效→状态筛选。</text>
+    <text x="1356" y="270">技能告警仅计 skipped+more；MCP 不计入。</text>
+    <text x="1356" y="284" font-weight="600" fill="#0f1115">3 工具条 role=search</text>
+    <text x="1356" y="300">搜索(type=search, id skn-skills-search, / 聚焦,</text>
+    <text x="1356" y="314">原生 ×)；分类下拉（全部分类+名称（数量））；</text>
+    <text x="1356" y="328">来源下拉（全部来源+短标签（数量））。</text>
+    <text x="1356" y="342">清除筛选仅 query/分类/来源/状态任一非默认显示。</text>
+    <text x="1356" y="356">MVP 无排序/分组控件（分组 P1）。</text>
+    <text x="1356" y="384" font-weight="600" fill="#0f1115">4 通知条</text>
+    <text x="1356" y="400">sticky 滚动内容顶部（页头下、tabs/健康条上）；</text>
+    <text x="1356" y="414">线框仅展示在工具条下方；role=status/alert；</text>
+    <text x="1356" y="428">不自动消失；一层撤销共享（单条/批量/roots，</text>
+    <text x="1356" y="442">含来源目录保存）；仅 lastWrite 匹配时显示撤销。</text>
+    <text x="1356" y="470" font-weight="600" fill="#0f1115">5 批量栏（工具条与表格之间）</text>
+    <text x="1356" y="486">仅 selected&gt;0 渲染；已选 N / 当前筛选 M；</text>
+    <text x="1356" y="500">启用所选（N）；关闭所选（N）；清除选择。</text>
+    <text x="1356" y="514">关闭总需确认→同位置 inline 确认条（非 modal）：</text>
+    <text x="1356" y="528">标题+跳过数+不改 SKILL.md 说明+[确认关闭 N 个]</text>
+    <text x="1356" y="542">[取消]；默认焦点取消；Enter 不默认确认；</text>
+    <text x="1356" y="556">Esc 取消回焦关闭所选；批量启用无确认。</text>
+    <text x="1356" y="584" font-weight="600" fill="#0f1115">6 原生表格</text>
+    <text x="1356" y="600">table+caption sr-only+th scope；表头全选三态</text>
+    <text x="1356" y="614">indeterminate（全选当前筛选 N 含未渲染）。</text>
+    <text x="1356" y="628">列宽：复选28/名称≥320/状态96/来源150/开关52；</text>
+    <text x="1356" y="642">行高 56–66；每行 3 个 Tab 停靠。</text>
+    <text x="1356" y="670" font-weight="600" fill="#0f1115">7 行内信息</text>
+    <text x="1356" y="686">名称按钮 aria-expanded+controls 仅详情存在；</text>
+    <text x="1356" y="700">同名冲突=非交互徽章（任何冲突行）；描述 2 行</text>
+    <text x="1356" y="714">截断+&lt;mark&gt;；来源=末两级路径+title 完整+</text>
+    <text x="1356" y="728">分类第二行 muted；关闭未生效行内无说明行，</text>
+    <text x="1356" y="742">解释只在展开详情；开关 aria-label 三态。</text>
+    <text x="1356" y="770" font-weight="600" fill="#0f1115">8 展开详情与分页</text>
+    <text x="1356" y="786">详情行 colspan=5；文件+复制路径+复制技能名、</text>
+    <text x="1356" y="800">来源目录、分类、提供方+优先级、可调用性、</text>
+    <text x="1356" y="814">冲突摘要+[查看冲突]、关闭未生效解释；按名称</text>
+    <text x="1356" y="828">保持可多行；列表尾 已显示 shown/total+显示更多</text>
+    <text x="1356" y="842">（剩余 N，+50）；筛选变化→limit 50+清空选择。</text>
+    <text x="1356" y="870" font-weight="600" fill="#0f1115">9 键盘/焦点</text>
+    <text x="1356" y="886">搜索→分类→来源→[清除筛选]→表头全选→首行</text>
+    <text x="1356" y="900">复选→首行开关 = 5/6 步（≤6）；/ 聚焦当前搜索；</text>
+    <text x="1356" y="914">Esc 关确认/预览/还原；单条成功/失败留开关；</text>
+    <text x="1356" y="928">确认成功→通知条撤销（无撤销则容器聚焦）；</text>
+    <text x="1356" y="942">设置返回→来源与设置按钮；保存→留保存按钮。</text>
+    <text x="1356" y="970" font-weight="600" fill="#0f1115">10 响应式/视觉</text>
+    <text x="1356" y="986">960 列；≤500 容器卡片式行（第一行名称+状态+</text>
+    <text x="1356" y="1000">开关，第二行描述 2 行；来源/分类隐藏仅详情；</text>
+    <text x="1356" y="1014">复选在行首、命中 ≥44）；390/768/1280/1440</text>
+    <text x="1356" y="1028">无横向溢出；仅 Host tokens；亮暗自动。</text>
+    <text x="1356" y="1042">无左栏/无 Inspector/无折叠分类；设置见 components.svg。</text>
+    <text x="1356" y="1054" font-weight="600" fill="#0f1115">11 批量结果（spec §4.4）</text>
+    <text x="1356" y="1068">refused 留选；未生效计已处理/可撤销；</text>
+    <text x="1356" y="1082">启用全成功 ok；有失败 resultPartialEnabled</text>
+    <text x="1356" y="1096">（warn，不得出现已关闭）；详见 §2.2/§6。</text>
+  </g>
+</svg>

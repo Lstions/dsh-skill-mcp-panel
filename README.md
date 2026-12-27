@@ -244,14 +244,29 @@ below), so the page deliberately does not use it. It fetches
 Host serves over whatever address the Web server is bound to. It has four
 sections:
 
-- **Skills** — grouped by category with every group **collapsed by default**
-  (a real tree here has 135 skills, which must not all render at once).
-  Searching or filtering opens the matching groups automatically, because a
-  filtered list the user cannot see reads as "no results". Each row shows name,
-  description, path, root, provider, rank and both invocation flags, and carries
-  one switch.
-- **Conflicts** — every name claimed by more than one file, with the winner and
-  all losers (path, root, provider, rank) and the policy in force.
+- **Skills** — a flat workbench (no category groups): health strip with status
+  radiogroup (All / On / Off / Not applied) and alert chips, search across
+  name/description/category/source/path with highlights, category and source
+  filters, and a table of 50 rows by default with “Show more” for the rest.
+  Rows carry a token-styled 18px selection checkbox (native input over the label
+  hit target, with indeterminate select-all), an expandable detail row (path copy, root,
+  category, provider/rank, invocation flags, conflict explanation), a status
+  badge and one switch. Selection drives a bulk bar: “Turn off selected” asks
+  for an accessible inline confirmation (never `window.confirm`), then sends one
+  `skill.bulk` op; every single/bulk write leaves a notice with a one-level
+  Undo.
+- **Conflicts** (sub-view of Skills) — searchable cards with winner/loser paths,
+  policy explanation, “Use this file” quick fix with a preview of the root move
+  (confirmation, no silent reorder), and resolvable/unresolvable hints. The badge follows
+  quick-fix eligibility: “Resolvable” only when “Use this file” is offered, “Policy change
+  needed” when the duplicate policy is error, and “Cannot be changed here” otherwise.
+- **Sources & settings** — a distinct settings mode opened from the header:
+  health check (localized discovery errors, raw host message behind
+  `<details>`, copy path), source directory draft editor (add/remove/reorder,
+  inline validation, save failure keeps the draft, server-drift banner with
+  Reload / Keep my changes, `beforeunload` guard), nine discovery fields
+  (draft-then-commit inputs, immediate selects/checkboxes, Reset, advanced
+  folded in `<details>`, no-op edits never write) and the page entry radiogroup.
 - **MCP servers** — every server this **DSH composition** knows about: the ones
   this plugin declared, plus any `@deepseek-ai/dsh-mcp-client` row an outer
   Cordis layer inserted. Each row shows transport, target, the user's note, live
@@ -595,21 +610,33 @@ preset would make it visible only to sessions on that preset.
 Inside the plugin package (this folder):
 
 ```
-package.json        the package MANIFEST: dsh.bundle.patch + dsh.client
+package.json        the package MANIFEST: dsh.bundle.patch + dsh.client + scripts
 cordis.patch.yml    the BUNDLE LAYER: inserts this plugin's row (neutral defaults)
-lib/index.js        host half: the skill provider, settings namespace, wiring
+src/client/         modular browser source: index/runtime, api/, store/, i18n/,
+                    components/, styles/ (bundled into lib/client.js)
+lib/index.js        host entry: wiring only (config, discovery, watch, state, apply split below)
+lib/config.js       config schema, volatile-holder unwrapping, live ConfigStore
+lib/provider.js     recursive multi-root discovery snapshot + registry projection
+lib/watcher.js      root watcher: bounded debounce, missing-root retry, re-watch
 lib/toggle.js       suppression mechanics + read-back verdicts
 lib/state.js        the state document: skills, conflicts, roots, masking
 lib/http.js         the two management endpoints and their write gate
-lib/mcp.js          MCP server inventory, toggling and lifecycle
-lib/contract.js     frozen wire contract shared by every surface and the tests
-lib/client.js       browser half: the management page, registered into the
-                    sidebar main panel (main + sidebar.panellist), the Plugins page
-                    tab (plugins.tab), the plugin detail section
-                    (plugins.detail.section), and legacy settings.plugins.tab
+lib/operations.js   apply-op handlers (skill toggle/bulk, config) + dispatch
+lib/mcp-manager.js  MCP declarations, live mounts, tool snapshots, apply handlers
+lib/mcp.js          MCP public facade (re-exports manager/format/import)
+lib/mcp-format.js   pure MCP validation, URL redaction, masking helpers
+lib/mcp-import.js   pasted MCP document parsing
+lib/mask.js         shared deep secret masking
+lib/concurrency.js  shared serial queue / timeout primitives
+lib/contract.js     frozen wire contract shared by host, browser build and tests
+lib/pages.js        page directory registry (skills/mcp + future pages)
+lib/bundle.js       bundle group wrapper (engine + page components)
+lib/pages/          page component rows (skills.js, mcp.js)
+lib/client.js       BUILT browser bundle (generated from src/client/**; committed)
 locale/*.json       display title/description for the Plugins list (en + zh)
 icon.svg            the plugin icon shown in the Plugins list
-docs/               requirements, UX notes, the zh/en copy table, acceptance record
+docs/               requirements, UX notes, zh/en copy table, design docs, acceptance
+scripts/            build-client.mjs (esbuild -> lib/client.js) + freshness check
 tests/verify/       the independent adversarial acceptance suite
 ```
 
@@ -629,31 +656,133 @@ versioning; the plugin never reads them as code. Pointing a profile at
 `../skills` is a machine-local configuration choice
 (`~/.dsh/profiles/web/cordis.patch.yml`).
 
-`lib/client.js` is a hand-written `window.__ModuleLoader__.load({ id, factory })`
-bundle (the format `tsdown` emits), so no build step is needed. **Its `id` must
-equal the package name** — the browser module table keys on it. It requires only
-`react` from the platform seed; styles are injected as a scoped `<style>` tag and
-UI text comes from the locale dictionaries.
+`lib/client.js` is a **built artifact**: the browser source lives under
+`src/client/**` and `scripts/build-client.mjs` bundles it with esbuild (a
+devDependency, `esbuild@0.28.2`; the script locks that exact version — when
+`node_modules` is absent it looks for `esbuild@0.28.2` in a DSH checkout's
+`.pnpm` store (a sibling/workspace-parent `deepseek-harness`, or `DSH_CHECKOUT`
+when set; an explicit `DSH_ESBUILD` path also works) and rejects a different
+esbuild version) into the same self-contained CJS factory format,
+`window.__ModuleLoader__.load({ id, factory })`. The generated file is committed,
+so CI, publishing and consumers need no build tool; after editing
+`src/client/**` run `npm run build:client`, and `npm run check:client` rebuilds
+in memory and fails if `lib/client.js` is stale. **Its `id` must equal the package
+name** — the browser module table keys on it. The factory requires only `react`
+from the platform seed, has no static import or relative `require`, and injects
+one `<style>` tag (updated in place on hot reload) built from
+`src/client/styles/client.css` using host tokens only. UI text comes from the
+locale dictionaries.
 
-A client bundle cannot `import` a sibling file — the module system resolves
-package specifiers, not relative paths — so the page's copy of the wire names and
-its dictionaries live inside the bundle. They are generated from `lib/contract.js`
-and `docs/copy-zh-en.md` and kept honest by `test/ui-page.mjs`. Do not hand-edit
-one without the other.
+At build time `src/client/**` may import relative modules and `lib/contract.js`;
+esbuild inlines both into the bundle, so the runtime format stays self-contained
+(the browser module system resolves package specifiers, not relative paths).
+Copy lives in `src/client/i18n/page.en.js` / `page.zh.js` plus the legacy card
+dictionaries, mirrored in `docs/copy-zh-en.md`; `test/i18n-keys.mjs`,
+`test/ui-page.mjs` and `test/build-check.mjs` keep them and the built artifact in
+sync. Do not hand-edit `lib/client.js`.
 
 `dsh.client.inject` lists the client packages that must be registered **before**
 this bundle (the module graph loads a row's declared inject entries first), hence
 `@deepseek-ai/dsh-client-locale` alongside `@deepseek-ai/dsh-client-ui-settings`:
-the page renders every string through `ctx.locale`.
+the page renders every string through `ctx.locale`. The client entry still
+injects only `['slots', 'locale']` and registers five slots: `plugins.tab`,
+`settings.plugins.tab` (legacy hosts), `plugins.detail.section` (ownership-checked
+for bundle/row subjects), keyed `main` (`skill-mcp-panel`), and the dynamic
+`sidebar.panellist` row toggled by the configured entry location.
+
+### Browser UI structure
+
+- **Workbench chrome (two-row toolbar)**: `<header data-skn-chrome>` replaces
+  the five stacked bands. **Row 1 (44px, `data-skn-nav-band`)**: `h1` (visible on
+  the panel surface, 17px, never truncated; sr-only on tab/detail/settings and
+  hidden below an 860px container), 1px dividers, host page-directory tabs
+  (`role=tab`, roving arrow/Home/End, `aria-controls`/`aria-labelledby`,
+  `tabIndex=0` panels), the Skills sub-nav (`<nav aria-label="技能子视图 / Skills
+  views">`, skill list + conflicts with count badge, `aria-current`), the
+  compact status radiogroup (all/enabled/disabled/ineffective with scope
+  counts, single Tab stop, arrow/Home/End; visible “Not applied” with
+  aria-label “Off — not applied”; Row 1 on wide containers, Row 3 below 640px),
+  and the actions (`#skn-settings-trigger` with unsaved dot + `Refresh`; labels
+  collapse to icon buttons below 700px, 44×44 on coarse pointers).
+  The subtitle is removed visually but kept for screen readers
+  (`#skn-page-subtitle` + `aria-describedby`).
+- **Tool band (Row 2, `data-skn-tool-band`)**: context driven. Skills list:
+  one attention button (`data-skn-alert-button`, hidden at zero; `aria-haspopup=
+  "menu"`, opens the non-modal `#skn-alerts-popover` menu listing unreadable
+  skill files, other discovery errors, missing roots and ineffective rows —
+  conflicts are not duplicated, MCP inventory errors are excluded; Esc/outside
+  click closes and returns focus), clear-filters (before search), search
+  (`#skn-skills-search`, flex), category/source selects, compact select-all and
+  the narrow-screen filter button; below 640px a 3-row grid keeps attention +
+  search + filter button on Row 2 and the horizontally scrollable status group +
+  compact select-all + filter button on Row 3, with the category/source/clear
+  inline non-modal panel (`#skn-filters-panel`, Esc closes and restores focus;
+  clear buttons carry an explicit `aria-label`).
+  Conflicts: search (`#skn-conflicts-search`) + filtered total. MCP: search
+  (`#skn-mcp-search`) + MCP status radiogroup + server count. Settings mode
+  renders only Row 1 (back + `h2 来源与设置` + Refresh).
+  Rows are separated by 8px, tool band to table by 12px, and the chrome is
+  theme-token only (light/dark).
+- **Skills**: flat table with 50-row pagination, search with multi-term AND
+  scoring and `<mark>` highlights on both the skill name and description,
+  category/source filters, select-all across the whole filtered scope
+  (including unrendered rows), per-row detail expansion, bulk confirm + undo,
+  and notices (`role=status/alert`, technical detail in `<details>` only for
+  failures/warnings, Undo). Row/header/compact checkboxes are custom 18×18 token
+  boxes (5px radius, brand fill, currentColor tick/bar) drawn over the native
+  input, which covers the full 28px/44px hit label; bulk partial failures omit
+  the generic “Not saved” sentence and keep the raw host detail in Technical details.
+- **Conflicts**: searchable cards with winner/loser paths, root order, policy
+  explanation, resolvable/unresolvable / cross-provider hints, copy actions,
+  “Use this file” preview (move to top + affected names + confirm/cancel, Esc
+  restores focus), undoable root move, and “Open Sources & settings” deep link.
+- **MCP**: server search/status filter, per-row derived state (connected,
+  connecting, failed, disconnected/not-connected, disabled, connected-with-no-
+  tools), localized phase labels, `lastError` diagnostic rendering, two-step inline
+  delete confirmation (no `window.confirm`), and one-step add/edit/import forms
+  that stay open with an inline error and focus on refusal/HTTP errors while
+  preserving typed input. Editing preserves `toolCallTimeoutMs`,
+  `failOnStartupError`, `reconnect` and `expandTemplates`; imports forward the raw
+  JSON verbatim. Tool lists keep a 300px scroll container, show a filter above 10
+  tools, and render progressively (20 initial, +40 per show-more) above 20 while
+  keeping `mcp.tools.count` as the main label and appending `mcp.tools.showing`.
+- **Sources & settings**: health check, source-directory draft editor (save
+  failure keeps the draft; external root changes show a Reload / Keep banner),
+  nine discovery fields — `roots` moved out into the source editor — with
+  draft-then-commit text/number inputs (client validation, Enter/blur commit,
+  Escape revert), immediate selects/checkboxes, per-field Restore default,
+  advanced fields folded in `<details>`, and read-only disabling of every write
+  control (including source editing and conflict quick fix).
+- **Data layer**: same-origin `GET /skill-mcp-panel/state` and
+  `POST /skill-mcp-panel/apply`; revision fence with exactly one 409 retry,
+  serialized write queue per-target pending states, stale-read protection with
+  request sequence + `AbortController`, no optimistic writes, and no polling —
+  manual Refresh plus quiet focus/visibility refresh only after 10s with no write
+  or open form. UI preferences persist in sessionStorage and degrade silently
+  when unavailable. Optional host fields (`lastError`, `detailCode`,
+  `detailParams`) are read defensively; hyphenated `detailCode` values are mapped
+  to camelCase locale keys with raw `detail` always kept as the fallback.
+- **Accessibility/robustness**: host-token styling with light/dark support,
+  container-query breakpoints (≥721 / ≤720 / ≤500 / ≤480 and coarse pointer), one
+  inline live feedback region, checkbox `role=switch` controls with a host-style
+  visual wrapper, focus-visible rings, reduced-motion handling, class error
+  boundaries at page and content level, unknown-page/empty/read-only/skeleton
+  states, and a single injected style tag.
 
 ## Tests
 
 ```sh
 npm test                              # all suites, non-zero on any failure
+npm run build:client                  # rebuild lib/client.js from src/client/** (esbuild)
+npm run check:client                  # fail when committed lib/client.js is stale
 node test/run.js                      # provider: discovery, dedupe, policy, config
 node test/watch.mjs                   # watcher invalidation and re-watch
-node test/client.mjs                  # client bundle contract: inject, slot, format
-node test/ui-page.mjs                 # management page: sections, N3, three-state, i18n
+node test/client.mjs                  # client bundle contract: inject, 5 slots, single style, format
+node test/build-check.mjs             # src/client/** and lib/client.js are in sync
+node test/ui-page.mjs                 # management page: skills workbench, bulk/undo, conflicts, settings, MCP regression, i18n
+node test/selectors.mjs               # pure helpers: skills/conflict/settings/health selectors, MCP status, detailCode mapping
+node test/panel-api.mjs               # revision fence, single 409 retry, error envelope
+node test/i18n-keys.mjs               # zh/en parity, placeholders, referenced keys, copy-doc count
 node test/namespace-check.mjs         # namespace against the REAL settings provider
 node test/realtree.mjs [root ...]     # report what the real tree yields
 
@@ -666,6 +795,9 @@ node test/host-live.mjs               # toggle end to end + real-tree scale and 
 # MCP (real Cordis tree, real MCP stdio server)
 node test/mcp-inventory.mjs           # discovery, masking, validation, status mapping, JSON import
 node test/mcp-live.mjs                # mount, tool registration, dispose, dead servers, JSON import
+
+# Browser E2E against a sandbox instance (when .sandbox is available)
+node test/e2e/run.mjs --mode sandbox --case smoke --out .sandbox/reports/e2e/smoke
 ```
 
 `npm test` also runs the independent adversarial suite in `tests/verify`, which
@@ -695,19 +827,31 @@ profile if needed. It locates the package through the profile and then the pnpm
 content store, so it does not silently self-skip when a profile symlink dangles —
 a skip there once made "9/9 passed" a green that never executed.
 
-`test/ui-page.mjs` loads the real browser bundle under a minimal React, locale,
-and slot harness. It drives the page as a user would — open a category, type a
-new depth, flip a switch — and asserts collapsed-by-default disclosure,
-draft-then-commit editing, `config.unset` on Reset, that a non-writable host
-disables the controls, that both dictionaries are complete and resolve under a
-locale switch, and (the load-bearing one) that the **page renders and still
-writes with no usable settings scope**, which is what a non-loopback page gets.
+`test/ui-page.mjs` loads the real browser bundle under a minimal React harness
+(deps-aware effects with cleanup, class error boundaries, `useSyncExternalStore`),
+a fetch double, fake document/window focus tracking and a locale double. It
+drives the new workbench as a user would — health counts and status radios
+(arrow keys, aria-labels), multi-term search with highlights, filters, 50-row
+pagination, selection and select-all beyond rendered rows, bulk confirm / Esc /
+undo and result variants (partial, ineffective, refused, unknown), single-toggle
+notices and undo, 409 retry, conflict preview / move / undo / policy-error /
+unresolvable, settings mode, health-panel raw details, the source draft
+editor (validation, save, failure retry, drift banner, beforeunload guard), the
+nine config fields (no-op blur, invalid values, Enter/Escape, Reset, entry mode),
+read-only disabling, MCP add/import/edit/remove/re-register/tool progressive
+rendering/detailCode, detail surfaces, load/refresh failure and retry, and both
+dictionaries under a locale switch. It also keeps the load-bearing N3 check: the
+page renders and still writes with **no usable settings scope**, which is what a
+non-loopback page gets.
 
 `test/client.mjs` asserts the bundle **contract** that decides whether the client
 half activates at all: the `inject` list names no service the host lacks (a
-pending inject silently unactivates the whole entry), exactly one slot is
-claimed, the bundle id equals the package name, and the bundle stays a
-self-contained CJS factory requiring only `react`.
+pending inject silently unactivates the whole entry), the five expected slots are
+claimed (`plugins.tab`, `plugins.detail.section`, legacy `settings.plugins.tab`,
+keyed `main` and `sidebar.panellist`), the bundle id equals the package name, the
+bundle stays a self-contained CJS factory requiring only `react` with no static
+import or relative `require`, and exactly one scoped style tag carrying the
+required theme tokens is injected.
 
 `test/namespace-check.mjs` asserts the settings **integration** against the real
 `@deepseek-ai/dsh-settings`: that the API this plugin calls still exists, and that
