@@ -43,6 +43,10 @@ const suites = [
   // asserts the N3 requirement: the page must work with NO usable settings
   // scope, which is exactly what a non-loopback page gets.
   { name: 'management page (sections, N3, three-state, i18n)', file: join(here, 'ui-page.mjs') },
+  { name: 'client build freshness (src/client -> lib/client.js)', file: join(here, 'build-check.mjs') },
+  { name: 'frontend i18n keys (zh/en parity, placeholders, copy doc)', file: join(here, 'i18n-keys.mjs') },
+  { name: 'frontend selectors (pure skills/MCP/tool/config helpers)', file: join(here, 'selectors.mjs') },
+  { name: 'frontend API (revision fence, 409 retry, error envelope)', file: join(here, 'panel-api.mjs') },
   { name: 'bundle group + page directory', file: join(here, 'bundle.mjs') },
   { name: 'settings namespace (real provider)', file: join(here, 'namespace-check.mjs') },
   // Host-side suites (devA / devB). Each exits non-zero on any failed check, so
@@ -53,6 +57,14 @@ const suites = [
   { name: 'host live (real instance: toggle, HTTP, files untouched)', file: join(here, 'host-live.mjs') },
   { name: 'mcp inventory (offline: masking, validation, status mapping)', file: join(here, 'mcp-inventory.mjs') },
   { name: 'mcp live (real Cordis tree + real stdio server)', file: join(here, 'mcp-live.mjs'), slow: true },
+  // Backend refactor acceptance (task-6). Structural/reliability assertions are
+  // hard gates; backend-perf keeps its caches/counts hard and only the timing
+  // budgets relaxed unless DSH_PERF_STRICT=1 is set (used for acceptance runs).
+  { name: 'backend exports (legacy paths, export names, live apply handle)', file: join(here, 'backend-exports.mjs') },
+  { name: 'backend http (serialized fence, ApplyResult codes, read-only)', file: join(here, 'backend-http.mjs') },
+  { name: 'backend mcp (detailCode, lastError, mount timeout, serial adds)', file: join(here, 'backend-mcp.mjs') },
+  { name: 'backend watcher (missing root retry, rewatch, debounce, runtime toggles)', file: join(here, 'backend-watcher.mjs') },
+  { name: 'backend perf (structural counts + loose timings unless strict)', file: join(here, 'backend-perf.mjs') },
 ]
 
 // Host suites that exist but are not assertion suites: probe scripts print
