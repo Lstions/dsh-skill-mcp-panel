@@ -346,6 +346,7 @@ summary.skn_settingsTitle{cursor:pointer}
 .skn_bulkCount{font-size:13px;line-height:20px}
 .skn_skillTable{width:100%;border-collapse:collapse;table-layout:auto;font-size:13px;line-height:20px;min-width:0}
 .skn_skillTable .skn_colCheck{width:44px;text-align:center;padding:0 4px}
+.skn_skillTable tbody td.skn_colCheck{vertical-align:middle}
 .skn_skillTable .skn_colStatus{width:118px}
 .skn_skillTable .skn_colSource{width:170px}
 .skn_skillTable .skn_colToggle{width:56px;text-align:center}
@@ -412,7 +413,7 @@ summary.skn_settingsTitle{cursor:pointer}
   .skn_skillTable tbody tr.skn_skillRow{display:grid;grid-template-columns:40px minmax(0,1fr) 48px;grid-template-areas:"check skill toggle" "check desc toggle";align-items:start;gap:4px 8px;padding:10px 4px;border-top:1px solid var(--dsw-alias-border-l1)}
   .skn_skillTable tbody tr.skn_skillRow:first-child{border-top:0}
   .skn_skillTable tbody tr.skn_skillRow>th,.skn_skillTable tbody tr.skn_skillRow>td{padding:0;border:0;display:block}
-  .skn_skillTable tbody tr.skn_skillRow>.skn_colCheck{grid-area:check}
+  .skn_skillTable tbody tr.skn_skillRow>.skn_colCheck{grid-area:check;align-self:center}
   .skn_skillTable tbody tr.skn_skillRow>.skn_colSkill{grid-area:skill}
   .skn_skillTable tbody tr.skn_skillRow>.skn_colToggle{grid-area:toggle;justify-self:center}
   .skn_skillTable tbody tr.skn_skillRow>.skn_colStatus,.skn_skillTable tbody tr.skn_skillRow>.skn_colSource{display:none}

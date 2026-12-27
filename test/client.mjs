@@ -126,6 +126,10 @@ checkTrue(
   styleTags[0].textContent.includes('.skn_compactSelectAll > span:not(.skn_checkBox){display:none}'),
 )
 checkTrue(
+  'the check column centers its checkbox in table and card rows',
+  styleTags[0].textContent.includes('.skn_skillTable tbody td.skn_colCheck{vertical-align:middle}') && styleTags[0].textContent.includes('.skn_skillTable tbody tr.skn_skillRow>.skn_colCheck{grid-area:check;align-self:center}'),
+)
+checkTrue(
   'narrow coarse rows tighten padding for six visible rows',
   styleTags[0].textContent.includes('.skn_skillTable tbody tr.skn_skillRow{padding:8px 4px}'),
 )

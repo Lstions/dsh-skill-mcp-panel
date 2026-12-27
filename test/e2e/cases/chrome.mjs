@@ -274,6 +274,46 @@ async function checkboxBoxState(root, which) {
   }, which)
 }
 
+async function auditCheckCenter(root) {
+  return await root.evaluate((node) => {
+    const all = [...node.querySelectorAll('[data-skn-skills-table] tbody tr[data-skn-skill]')]
+    const rows = all.map((row) => {
+      const rr = row.getBoundingClientRect()
+      const hit = row.querySelector('.skn_checkHit')
+      const span = row.querySelector('.skn_checkBox')
+      const hr = hit ? hit.getBoundingClientRect() : null
+      const sr = span ? span.getBoundingClientRect() : null
+      const rowCy = rr.top + rr.height / 2
+      return {
+        h: rr.height,
+        spanOffset: sr ? (sr.top + sr.height / 2) - rowCy : null,
+        hitOffset: hr ? (hr.top + hr.height / 2) - rowCy : null,
+      }
+    }).filter((r) => r.h > 0)
+    const th = node.querySelector('[data-skn-skills-table] thead th.skn_colCheck')
+    const hHit = node.querySelector('[data-skn-skills-table] thead .skn_checkHit')
+    const hSpan = node.querySelector('[data-skn-skills-table] thead .skn_checkBox')
+    const tr = th ? th.getBoundingClientRect() : null
+    const hr = hHit ? hHit.getBoundingClientRect() : null
+    const sr = hSpan ? hSpan.getBoundingClientRect() : null
+    const thCy = tr ? tr.top + tr.height / 2 : null
+    const headerVisible = !!(tr && tr.height > 2)
+    return {
+      rowCount: rows.length,
+      maxSpanOffset: rows.length ? Math.max(...rows.map((r) => Math.abs(r.spanOffset ?? 0))) : null,
+      maxHitOffset: rows.length ? Math.max(...rows.map((r) => Math.abs(r.hitOffset ?? 0))) : null,
+      rowHeights: rows.slice(0, 8).map((r) => Math.round(r.h * 10) / 10),
+      headerVisible,
+      header: headerVisible ? {
+        thH: tr.height,
+        hitH: hr ? hr.height : 0,
+        hitOffset: hr ? (hr.top + hr.height / 2) - thCy : null,
+        spanOffset: sr ? (sr.top + sr.height / 2) - thCy : null,
+      } : null,
+    }
+  })
+}
+
 export async function run(ctx) {
   const { page, session, t, outDir } = ctx
   const stateRes = await readState(session)
@@ -340,6 +380,9 @@ export async function run(ctx) {
   t.ok('checkboxes: fine-pointer row/header labels and transparent inputs both cover 28×28', Math.abs(cbLight.row.label.w - 28) <= 0.6 && Math.abs(cbLight.row.label.h - 28) <= 0.6 && Math.abs(cbLight.row.input.w - 28) <= 0.6 && Math.abs(cbLight.row.input.h - 28) <= 0.6 && Math.abs(cbLight.header.label.w - 28) <= 0.6 && Math.abs(cbLight.header.input.w - 28) <= 0.6, JSON.stringify({ rowLabel: cbLight.row.label, rowInput: cbLight.row.input, headerLabel: cbLight.header.label, headerInput: cbLight.header.input }))
   t.eq('checkboxes: 1440 row heights stay unchanged after the restyle', cbLight.rowHeights.map((h) => Math.round(h)), [83, 63, 63, 83, 63, 83, 63, 63])
   t.ok('checkboxes: table top stays 128px at 1440', cbLight.tableTopFromRoot !== null && Math.abs(cbLight.tableTopFromRoot - 128) <= 1, 'tableTop=' + cbLight.tableTopFromRoot)
+  const ctr1440 = await auditCheckCenter(root)
+  t.ok('checkboxes: 1440 every row center matches the visible checkbox center (<=1.5px vertical)', ctr1440.rowCount === 50 && ctr1440.maxSpanOffset !== null && ctr1440.maxSpanOffset <= 1.5 && ctr1440.maxHitOffset !== null && ctr1440.maxHitOffset <= 1.5, JSON.stringify({ rowCount: ctr1440.rowCount, maxSpanOffset: ctr1440.maxSpanOffset, maxHitOffset: ctr1440.maxHitOffset, rowHeights: ctr1440.rowHeights }))
+  t.ok('checkboxes: 1440 header select-all center matches th.skn_colCheck center (<=1px vertical)', ctr1440.headerVisible && ctr1440.header && Math.abs(ctr1440.header.hitOffset) <= 1 && Math.abs(ctr1440.header.spanOffset) <= 1 && ctr1440.header.hitH === 28, JSON.stringify(ctr1440.header))
   t.eq('AC-C1: 1440×1000 shows 11 complete rows in the first screen', m1440.fullRows, 11)
   const hdrBefore = await checkboxBoxState(root, 'header')
   await root.locator('[data-skn-skills-table] thead .skn_checkHit').hover()
@@ -357,6 +400,7 @@ export async function run(ctx) {
   const hdrCleared = await checkboxBoxState(root, 'header')
   t.ok('checkboxes: unchecking restores the empty box and hides the tick', hdrCleared && hdrCleared.bg !== 'rgb(15, 17, 21)' && hdrCleared.after === '0' && hdrCleared.ariaChecked === 'false', JSON.stringify(hdrCleared))
   await rowCheckbox(skRows(root).nth(0)).click()
+  await page.mouse.move(2, 2)
   await page.waitForTimeout(400)
   const hdrMixed = await checkboxBoxState(root, 'header')
   t.ok('checkboxes: selecting one row gives header mixed state (indeterminate + aria-checked=mixed + horizontal bar)', hdrMixed && hdrMixed.indeterminate === true && hdrMixed.ariaChecked === 'mixed' && hdrMixed.bg === 'rgb(15, 17, 21)' && hdrMixed.before === '1' && hdrMixed.after === '0', JSON.stringify(hdrMixed))
@@ -824,6 +868,8 @@ export async function run(ctx) {
   t.ok('AC-C9: 390 fine compact select-all is an icon-only ~44×44 target with no visible text', nFine390.compact && nFine390.compact.w >= 40 && nFine390.compact.w <= 48 && nFine390.compact.h >= 40 && nFine390.compact.h <= 48 && nFine390.compact.text === '' && nFine390.compact.textVisible === false && /全选当前筛选结果/.test(nFine390.compact.aria), JSON.stringify(nFine390.compact))
   t.ok('AC-C9: 390 fine Row3 status keeps >=120px visible width and stays in bounds', nFine390.status && nFine390.status.w >= 120 && nFine390.statusInsideRoot && nFine390.row3SameLine, JSON.stringify({ status: nFine390.status, statusInsideRoot: nFine390.statusInsideRoot, row3SameLine: nFine390.row3SameLine }))
   t.ok('AC-C9: 390 fine Row1 tabs/subnav/actions rectangles do not intersect', !nFine390.overlapTabsSubnav && !nFine390.overlapSubnavActions && !nFine390.overlapTabsActions, JSON.stringify({ tabs: nFine390.tabs, subnav: nFine390.subnav, actions: nFine390.actions }))
+  const ctrFine390 = await auditCheckCenter(root)
+  t.ok('checkboxes: 390 fine every card row center matches the visible checkbox center (<=1.5px vertical)', ctrFine390.rowCount === 50 && ctrFine390.maxSpanOffset !== null && ctrFine390.maxSpanOffset <= 1.5 && ctrFine390.maxHitOffset !== null && ctrFine390.maxHitOffset <= 1.5 && ctrFine390.headerVisible === false, JSON.stringify({ rowCount: ctrFine390.rowCount, maxSpanOffset: ctrFine390.maxSpanOffset, maxHitOffset: ctrFine390.maxHitOffset, rowHeights: ctrFine390.rowHeights }))
   t.ok('AC-C9: 390 shows the compact tri-state select-all and hides the table header select-all', await visible(root.locator('[data-skn-select-all-compact]').first()) && !(await visible(selectAllCheckbox(root))), JSON.stringify({ compact: await visible(root.locator('[data-skn-select-all-compact]').first()), headerSelectAll: await visible(selectAllCheckbox(root)) }))
   const cb390 = await auditCheckboxes(root)
   t.ok('checkboxes: 390 compact select-all label/input hit area is 44×44 with an 18×18 visible box and no visible text', cb390.compact && Math.abs(cb390.compact.label.w - 44) <= 0.6 && Math.abs(cb390.compact.label.h - 44) <= 0.6 && Math.abs(cb390.compact.input.w - 44) <= 0.6 && Math.abs(cb390.compact.input.h - 44) <= 0.6 && Math.abs(cb390.compact.span.w - 18) <= 0.6 && Math.abs(cb390.compact.span.h - 18) <= 0.6 && cb390.compact.spanCs && cb390.compact.spanCs.opacity === '1' && cb390.compact.text === '', JSON.stringify(cb390.compact))
@@ -959,6 +1005,8 @@ export async function run(ctx) {
   const ovCoarse = await overflowInfo(page)
   t.ok('AC-C2: 390 coarse pointer layout stays within <=180px chrome height and no overflow', coarseM.chromeHeight !== null && coarseM.chromeHeight <= 180.5 && !ovCoarse.horizontalOverflow && !ovCoarse.rootOverflow && !ovCoarse.rootScrollOverflow && ovCoarse.clippedCount === 0, JSON.stringify({ chromeHeight: coarseM.chromeHeight, visibleRows: coarseM.visibleRows, fullRows: coarseM.fullRows, ov: { h: ovCoarse.horizontalOverflow, ro: ovCoarse.rootOverflow, rso: ovCoarse.rootScrollOverflow, cc: ovCoarse.clippedCount, examples: ovCoarse.clippedExamples } }))
   t.eq('AC-C2: 390×900 coarse shows 6 complete rows in the first screen', coarseM.fullRows, 6)
+  const ctrCoarse390 = await auditCheckCenter(root)
+  t.ok('checkboxes: 390 coarse every card row center matches the visible checkbox center (<=1.5px vertical)', ctrCoarse390.rowCount === 50 && ctrCoarse390.maxSpanOffset !== null && ctrCoarse390.maxSpanOffset <= 1.5 && ctrCoarse390.maxHitOffset !== null && ctrCoarse390.maxHitOffset <= 1.5 && ctrCoarse390.headerVisible === false, JSON.stringify({ rowCount: ctrCoarse390.rowCount, maxSpanOffset: ctrCoarse390.maxSpanOffset, maxHitOffset: ctrCoarse390.maxHitOffset, rowHeights: ctrCoarse390.rowHeights }))
   const coarseHits = await root.evaluate((node) => {
     const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) } }
     const rows = [...node.querySelectorAll('[data-skn-skills-table] tbody tr[data-skn-skill]')].filter((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight })
