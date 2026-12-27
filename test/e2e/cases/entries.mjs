@@ -89,6 +89,29 @@ export async function run(ctx) {
     await shot(page, outDir, shotName)
   }
 
+  // The plugin stylesheet trims the extra gap the host's empty settings slot leaves above its components block.
+  const hostDetail = page.locator('[data-plugin-detail="@lstions/dsh-skill-mcp-panel"]').first()
+  const hostTabs = hostDetail.locator('[role="tab"]')
+  const settingsTab = hostTabs.filter({ hasText: /^(设置|Settings)$/ })
+  const overviewTab = hostTabs.filter({ hasText: /^(概述|Overview)$/ })
+  if ((await hostDetail.count()) > 0 && (await settingsTab.count()) > 0 && (await overviewTab.count()) > 0) {
+    const gapFor = async (tab, suffix) => {
+      await tab.first().click()
+      await page.waitForTimeout(350)
+      return await hostDetail.evaluate((node, suffix) => {
+        const nav = node.querySelector(':scope > [data-tabs="visible"]')
+        const panel = node.querySelector('[role="tabpanel"][id$="' + suffix + '"]')
+        if (!nav || !panel || panel.hidden) return null
+        return Math.round((panel.getBoundingClientRect().top - nav.getBoundingClientRect().bottom) * 10) / 10
+      }, suffix)
+    }
+    const settingsGap = await gapFor(settingsTab, '-settings-panel')
+    const overviewGap = await gapFor(overviewTab, '-overview-panel')
+    t.ok('host detail settings tab keeps the same gap below its tabs as overview', settingsGap !== null && overviewGap !== null && Math.abs(settingsGap - overviewGap) <= 1.5, JSON.stringify({ settingsGap, overviewGap }))
+  } else {
+    t.note('host detail settings/overview tabs not present; host gap check skipped')
+  }
+
   const diag = session.diag.summary()
   t.eq('no console errors across entry surfaces', diag.consoleErrors.length, 0, JSON.stringify(diag.consoleErrors))
   t.eq('no page errors across entry surfaces', diag.pageErrors.length, 0, JSON.stringify(diag.pageErrors))

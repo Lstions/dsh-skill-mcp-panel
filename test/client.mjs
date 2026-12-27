@@ -130,6 +130,10 @@ checkTrue(
   styleTags[0].textContent.includes('.skn_skillTable tbody td.skn_colCheck{vertical-align:middle}') && styleTags[0].textContent.includes('.skn_skillTable tbody tr.skn_skillRow>.skn_colCheck{grid-area:check;align-self:center}'),
 )
 checkTrue(
+  'the plugin detail settings tab trims the empty slot gap before the host components block',
+  styleTags[0].textContent.includes('[data-plugin-detail="@lstions/dsh-skill-mcp-panel"] [role="tabpanel"][id$="-settings-panel"] > [data-slot="plugins.bundle.settings"]:first-child:not(:has([data-slot-item]:not(:empty))) + div:has(> [data-plugin-rows="true"]){margin-top:0;border-top:0;padding-top:0}'),
+)
+checkTrue(
   'narrow coarse rows tighten padding for six visible rows',
   styleTags[0].textContent.includes('.skn_skillTable tbody tr.skn_skillRow{padding:8px 4px}'),
 )
