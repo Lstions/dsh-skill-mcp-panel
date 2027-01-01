@@ -13,7 +13,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHttpRoutes } from '../lib/http.js'
 import { OP, ROUTE_APPLY, ROUTE_STATE, STATUS } from '../lib/contract.js'
-import { apply } from '../lib/index.js'
+import { createSkillMcpPanel } from '../lib/index.js'
 import { makeCtx, makeFsService } from './harness.mjs'
 import { makeRequest } from '../tests/verify/lib/http-harness.mjs'
 
@@ -183,7 +183,7 @@ function makeRoutes(options = {}) {
 {
   // no settings service -> read-only operations refuse with provider-unwritable
   const readOnlyHarness = makeCtx(makeFsService())
-  const readOnly = apply(readOnlyHarness.ctx, { roots: [], maxDepth: 4, rank: 300, duplicatePolicy: 'first-wins', providerName: 'nested-filesystem', skills: {}, mcpServers: [] })
+  const readOnly = createSkillMcpPanel(readOnlyHarness.ctx, { roots: [], maxDepth: 4, rank: 300, duplicatePolicy: 'first-wins', providerName: 'nested-filesystem', skills: {}, mcpServers: [] })
   const skillRefused = await readOnly.applyOps([{ kind: OP.SKILL_TOGGLE, name: 'alpha', enabled: false }])
   check('skill toggle without writable settings is refused', skillRefused[0].status, STATUS.REFUSED)
   check('skill toggle refusal carries provider-unwritable', skillRefused[0].detailCode, 'provider-unwritable')
@@ -216,7 +216,7 @@ function makeRoutes(options = {}) {
     },
   }
   const harness = makeCtx(makeFsService(), { settings: { settings: settingsService } })
-  const handle = apply(harness.ctx, { ...resolvedBase })
+  const handle = createSkillMcpPanel(harness.ctx, { ...resolvedBase })
   const badRange = await handle.applyOps([{ kind: OP.CONFIG_SET, path: ['maxDepth'], value: 0 }])
   check('invalid config.set value is refused', badRange[0].status, STATUS.REFUSED)
   check('invalid config.set carries config-invalid', badRange[0].detailCode, 'config-invalid')

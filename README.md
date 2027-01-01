@@ -944,6 +944,7 @@ The optional `@deepseek-ai/dsh-settings` peer is documented separately for pnpm
 | 0.3.0-rc.1 / 0.3.0 | yes | same 0.3.0 range; accepted without a separate deployment run |
 | 0.3.1 | no | gap between the 0.3.0 and 0.4.0 lines; not verified |
 | 0.4.0-alpha.1 | yes | plugin page UI re-checked: tab, detail section, sidebar panel, MCP inventory and HTTP routes verified on the source checkout |
+| 0.4.1-alpha.2 | yes | Cordis 4.3.1-alpha.3 function-plugin return semantics re-checked: `apply()` returns nothing; other APIs unchanged |
 | ≥ 0.5.0 | no | not yet verified |
 
 ### Verifying on a new DSH

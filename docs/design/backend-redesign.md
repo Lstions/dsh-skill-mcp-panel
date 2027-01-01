@@ -894,7 +894,7 @@ JSDoc typedef 字段不删不改；client.js 内联 CONTRACT 的漂移检查继�
 
 | 模块 | 必须保留的导出 |
 |---|---|
-| lib/index.js | name、inject、SETTINGS_NAMESPACE、Config、apply；apply 返回值包含 { provider, state, http, mcp, applyOps, readWriteAccess, isWritable, readMcp, currentConfig }（测试/探针使用 live handle） |
+| lib/index.js | name、inject、SETTINGS_NAMESPACE、Config、apply、createSkillMcpPanel；createSkillMcpPanel 返回值包含 { provider, state, http, mcp, applyOps, readWriteAccess, isWritable, readMcp, currentConfig }（测试/探针使用 live handle），apply 不返回值 |
 | lib/state.js | createStateBuilder、maskDeep、categoryOf、relativeTo、UNKNOWN_RANK、allowsWrite；deps 形状保持（新增依赖仅可选） |
 | lib/toggle.js | SUPPRESS_RANK、INVOCATION_OFF、SHADOW_NEARER_LAYER、SHADOW_UNNAMED、readToggles、togglesSignature、planToggle、Suppressor、discoverScopes、readCatalog、readOne、judgeHidden、verifyDisabled、verifyEnabled、describeVerdict |
 | lib/http.js | refusal、createHttpRoutes（deps 增加可选 readRevision） |

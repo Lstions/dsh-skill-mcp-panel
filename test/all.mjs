@@ -60,7 +60,7 @@ const suites = [
   // Backend refactor acceptance (task-6). Structural/reliability assertions are
   // hard gates; backend-perf keeps its caches/counts hard and only the timing
   // budgets relaxed unless DSH_PERF_STRICT=1 is set (used for acceptance runs).
-  { name: 'backend exports (legacy paths, export names, live apply handle)', file: join(here, 'backend-exports.mjs') },
+  { name: 'backend exports (legacy paths, export names, live setup handle)', file: join(here, 'backend-exports.mjs') },
   { name: 'backend http (serialized fence, ApplyResult codes, read-only)', file: join(here, 'backend-http.mjs') },
   { name: 'backend mcp (detailCode, lastError, mount timeout, serial adds)', file: join(here, 'backend-mcp.mjs') },
   { name: 'backend watcher (missing root retry, rewatch, debounce, runtime toggles)', file: join(here, 'backend-watcher.mjs') },

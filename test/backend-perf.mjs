@@ -21,7 +21,7 @@ import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { performance } from 'node:perf_hooks'
-import { apply } from '../lib/index.js'
+import { createSkillMcpPanel } from '../lib/index.js'
 import { createMcpManager, MCP_CLIENT_MODULE } from '../lib/mcp.js'
 import { createStateBuilder } from '../lib/state.js'
 import { OP, ROUTE_STATE, ROUTE_APPLY, STATUS } from '../lib/contract.js'
@@ -146,7 +146,7 @@ async function boot(extra = {}) {
           return () => routes.delete(route.path)
         },
       })
-      handle = apply(pluginCtx, base)
+      handle = createSkillMcpPanel(pluginCtx, base)
     },
   }, {})
   async function getState() {

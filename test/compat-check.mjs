@@ -103,7 +103,10 @@ check('evaluatePluginCompatibility is exported', typeof evaluatePluginCompatibil
 //   plugins.detail.section 不再由宿主包间距容器，改由条目自己画分节间距；
 //   Host 控件与标签的圆角/色调 tokens 更新，警告色 token 改为
 //   --dsw-alias-state-warn-primary（旧 --dsw-alias-state-warning-primary 已不存在）。
-const SUPPORTED = ['0.1.7-alpha.1', '0.1.7-rc.2', '0.2.0-rc.1', '0.2.2-rc.1', '0.2.2', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0', '0.4.0-alpha.1']
+// 0.4.1-alpha.2（2027-01-01 在源码核对）：
+//   Cordis 4.3.1-alpha.3 把函数插件的返回值按 effect 校验，apply() 必须返回空值；
+//   其余用到的 skills/settings/webServer/ctx.get/ctx.on 接口未变。
+const SUPPORTED = ['0.1.7-alpha.1', '0.1.7-rc.2', '0.2.0-rc.1', '0.2.2-rc.1', '0.2.2', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0', '0.4.0-alpha.1', '0.4.1-alpha.2']
 // 已知不支持：0.1.6 及更早用的是 installSection（0.1.7 已移除）；
 // 0.3.1 是 0.3.0 与 0.4.0 之间的空档、0.5.0 及以后尚未验证。
 const UNSUPPORTED = ['0.1.6-alpha.2', '0.3.1', '0.5.0']

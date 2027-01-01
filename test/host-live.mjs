@@ -14,7 +14,7 @@ import { createServer } from 'node:http'
 import { mkdtemp, mkdir, writeFile, rm, readdir, readFile, realpath, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir, homedir } from 'node:os'
-import { apply } from '../lib/index.js'
+import { createSkillMcpPanel } from '../lib/index.js'
 import { ROUTE_APPLY, ROUTE_STATE, STATUS } from '../lib/contract.js'
 import { readToggles } from '../lib/toggle.js'
 import { bootRegistry, loadCordis, makeChecker, makeFsService, makeSettingsStub, skillFile } from './host-harness.mjs'
@@ -60,7 +60,7 @@ async function boot(roots, extra = {}) {
             return () => routes.delete(route.path)
           },
         })
-        handle = apply(pluginCtx, base)
+        handle = createSkillMcpPanel(pluginCtx, base)
       },
     },
     {},
@@ -393,7 +393,7 @@ const modelNames = async (booted) =>
             return () => routes.delete(route.path)
           },
         })
-        handle = apply(pluginCtx, base)
+        handle = createSkillMcpPanel(pluginCtx, base)
       },
     },
     {},

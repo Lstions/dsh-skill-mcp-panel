@@ -4,7 +4,7 @@
  *
  * Ensures splitting the implementation into config/provider/watcher/mcp-*
  * modules preserved every legacy module path and export the shipped tests and
- * acceptance suite import, and that the live apply() handle keeps its keys.
+ * acceptance suite import, and that the live setup handle keeps its keys.
  */
 import { pathToFileURL } from 'node:url'
 import { join, dirname } from 'node:path'
@@ -28,7 +28,7 @@ function hasAll(moduleExports, names, label) {
 }
 
 const index = await load('index.js')
-hasAll(index, ['name', 'inject', 'Config', 'SETTINGS_NAMESPACE', 'apply'], 'index.js exports')
+hasAll(index, ['name', 'inject', 'Config', 'SETTINGS_NAMESPACE', 'apply', 'createSkillMcpPanel'], 'index.js exports')
 check('index name unchanged', index.name, 'skill-mcp-panel')
 check('index inject unchanged', index.inject, ['skills'])
 check('SETTINGS_NAMESPACE unchanged', index.SETTINGS_NAMESPACE, 'skill-mcp-panel')
@@ -61,14 +61,18 @@ hasAll(concurrency, ['RevisionClock', 'SerialQueue', 'KeyedMutex', 'withTimeout'
 const mask = await load('mask.js')
 hasAll(mask, ['maskDeep'], 'mask.js exports')
 
-// Live apply() handle shape preserved.
+// Live setup handle shape preserved; the Cordis entry itself must return no
+// effect, otherwise DSH 0.4.1's Cordis fails the plugin with "Invalid effect".
 {
   const { makeCtx, makeFsService } = await load('../test/harness.js').catch(async () => import(pathToFileURL(join(here, 'harness.mjs')).href))
   const harness = makeCtx(makeFsService())
-  const handle = index.apply(harness.ctx, { roots: [] })
-  hasAll(handle, ['provider', 'state', 'http', 'mcp', 'applyOps', 'readWriteAccess', 'isWritable', 'readMcp', 'currentConfig'], 'apply() live handle keys')
+  const handle = index.createSkillMcpPanel(harness.ctx, { roots: [] })
+  hasAll(handle, ['provider', 'state', 'http', 'mcp', 'applyOps', 'readWriteAccess', 'isWritable', 'readMcp', 'currentConfig'], 'createSkillMcpPanel() live handle keys')
   checkTrue('handle.state exposes build/invalidate/markChanged/readRevision', typeof handle.state.build === 'function' && typeof handle.state.invalidate === 'function' && typeof handle.state.markChanged === 'function' && typeof handle.state.readRevision === 'function')
   checkTrue('legacy state exports remain the same implementation', state.maskDeep(await import(pathToFileURL(join(here, '..', 'lib', 'mask.js')).href)).maskDeep === state.maskDeep)
+
+  const entryHarness = makeCtx(makeFsService())
+  check('apply() returns no effect value', index.apply(entryHarness.ctx, { roots: [] }), undefined)
 }
 
 console.log('\n' + (failures === 0 ? 'PASS backend-exports (all checks passed)' : 'FAIL backend-exports (' + failures + ' failed)'))

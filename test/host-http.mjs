@@ -13,7 +13,7 @@ import { mkdtemp, mkdir, writeFile, rm, readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { apply } from '../lib/index.js'
+import { createSkillMcpPanel } from '../lib/index.js'
 import { createHttpRoutes } from '../lib/http.js'
 import { createStateBuilder } from '../lib/state.js'
 import { HTTP_PREFIX, ROUTE_APPLY, ROUTE_STATE, SECRET_MASK, STATUS, WRITE_ACCESS } from '../lib/contract.js'
@@ -72,7 +72,7 @@ async function boot(overrides = {}) {
             },
           })
         }
-        handle = apply(pluginCtx, base)
+        handle = createSkillMcpPanel(pluginCtx, base)
         if (overrides.mcp !== undefined && overrides.noWebServer !== true) {
           // Sections that need a populated MCP inventory mount the SAME shipped
           // route factory over the SAME shipped state builder; only the

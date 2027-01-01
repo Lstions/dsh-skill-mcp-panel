@@ -9,7 +9,7 @@
 import { mkdtemp, mkdir, writeFile, rm, symlink, chmod } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { apply } from '../lib/index.js'
+import { createSkillMcpPanel } from '../lib/index.js'
 import { createStateBuilder } from '../lib/state.js'
 import { STATE_VERSION, WRITE_ACCESS } from '../lib/contract.js'
 import { readToggles } from '../lib/toggle.js'
@@ -73,7 +73,7 @@ async function bootAndBuild(config, mcp) {
       inject: ['skills'],
       apply: (pluginCtx) => {
         pluginCtx.provide('settings', settings.settings)
-        apply(pluginCtx, base)
+        createSkillMcpPanel(pluginCtx, base)
         // A builder over the EXACT provider the registry is serving, so the
         // document is assembled from the same object the model reads through.
         builder = createStateBuilder({
@@ -413,7 +413,7 @@ async function bootAndBuild(config, mcp) {
       inject: ['skills'],
       apply: (pluginCtx) => {
         pluginCtx.provide('settings', settings.settings)
-        handle = apply(pluginCtx, base)
+        handle = createSkillMcpPanel(pluginCtx, base)
       },
     },
     {},
